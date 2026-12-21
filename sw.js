@@ -1,9 +1,10 @@
-const CACHE_NAME = 'austin-fc-pwa-v5';
+const CACHE_NAME = 'austin-fc-pwa-v6';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './meta.js',
+  './diagrams.js',
   './app.js',
   './manifest.json',
   './apple-touch-icon.png',

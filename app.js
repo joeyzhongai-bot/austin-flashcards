@@ -678,56 +678,185 @@
     renderActiveMode();
   }
 
+  // --- EDITORIAL TEXT FORMATTER (Paragraphs, Steps, Labels, Ask Austin, Pipes) ---
+  function normalizeArrows(str) {
+    return String(str || '').replace(/\s*->\s*/g, ' → ');
+  }
+
+  function splitLongParagraph(text, isZh) {
+    const clean = text.trim();
+    const threshold = isZh ? 115 : 230;
+    if (clean.length <= threshold) return [clean];
+
+    // Split on sentence endings while keeping punctuation attached
+    const re = isZh ? /(?<=[。！？])/g : /(?<=[.!?])\s+/g;
+    const sentences = clean.split(re).map(s => s.trim()).filter(Boolean);
+    if (sentences.length <= 2) return [clean];
+
+    // Group into balanced 2-3 sentence paragraphs
+    const out = [];
+    let buf = '';
+    const targetLen = Math.ceil(clean.length / (clean.length > threshold * 2 ? 3 : 2));
+    for (const s of sentences) {
+      if (buf && (buf.length + s.length) > targetLen * 1.15) {
+        out.push(buf.trim());
+        buf = s;
+      } else {
+        buf = buf ? (isZh ? buf + s : buf + ' ' + s) : s;
+      }
+    }
+    if (buf.trim()) out.push(buf.trim());
+    return out;
+  }
+
+  function appendFormattedLine(parent, line, isZh) {
+    const t = normalizeArrows(line).trim();
+    if (!t) return;
+
+    // 1) Step 1: / Step 2: / Step 3:
+    const stepM = t.match(/^(Step\s*\d+|第[一二三四五六1-6]步)\s*[:：]\s*([\s\S]+)$/i);
+    if (stepM) {
+      const row = document.createElement('div');
+      row.className = 'fmt-step';
+      const badge = document.createElement('span');
+      badge.className = 'fmt-step-badge';
+      badge.textContent = stepM[1];
+      const txt = document.createElement('div');
+      txt.textContent = stepM[2];
+      row.appendChild(badge);
+      row.appendChild(txt);
+      parent.appendChild(row);
+      return;
+    }
+
+    // 2) Short labeled prefix like Wrong: / Right: / Persuade: / 原句赏析：
+    const kvM = t.match(/^([A-Za-z][A-Za-z0-9\s\-\/()]{1,24}|[\u4e00-\u9fff]{2,8})\s*[:：]\s*([\s\S]+)$/);
+    if (kvM && !/^https?$/i.test(kvM[1])) {
+      const p = document.createElement('p');
+      p.className = 'fmt-kv';
+      const keySpan = document.createElement('span');
+      const kText = kvM[1].trim();
+      const kLow = kText.toLowerCase();
+      keySpan.className = 'fmt-key' +
+        (/^(wrong|mistake|trap|error|avoid|错例|易错)$/.test(kLow) ? ' bad' :
+          /^(right|correct|fix|answer|正例|正确)$/.test(kLow) ? ' good' : '');
+      keySpan.textContent = kText + (isZh ? '：' : ': ');
+      p.appendChild(keySpan);
+      p.appendChild(document.createTextNode(kvM[2]));
+      parent.appendChild(p);
+      return;
+    }
+
+    // 3) Plain paragraph (split if too long)
+    for (const para of splitLongParagraph(t, isZh)) {
+      const p = document.createElement('p');
+      p.className = 'fmt-p';
+      p.textContent = para;
+      parent.appendChild(p);
+    }
+  }
+
+  function buildFormattedBody(text, isZh) {
+    const wrap = document.createElement('div');
+    wrap.className = 'fmt-body';
+    const norm = normalizeArrows(text);
+    // Break inline "Step 1:" / "Step 2:" / "Step 3:" into separate lines even if inside one paragraph
+    const expanded = norm.replace(/\s+(?=Step\s*[1-9]\s*:)/g, '\n');
+    const lines = expanded.split('\n').map(l => l.trim()).filter(Boolean);
+    for (const line of lines) appendFormattedLine(wrap, line, isZh);
+    return wrap;
+  }
+
+  function renderBackLead(el, text) {
+    el.innerHTML = '';
+    const norm = normalizeArrows(text).trim();
+    if (!norm) return;
+    // If pipe-separated glossary list ("A = x | B = y | C = z" or "拼音：... ｜ 部首：..."), render cleanly!
+    const parts = norm.split(/\s*[|｜]\s*/).filter(Boolean);
+    if (parts.length >= 3) {
+      const ul = document.createElement('ul');
+      ul.className = 'back-bullets';
+      for (const p of parts) {
+        const li = document.createElement('li');
+        li.textContent = p;
+        ul.appendChild(li);
+      }
+      el.appendChild(ul);
+    } else {
+      el.textContent = norm;
+    }
+  }
+
+  function updateScrollFade() {
+    const body = $('backBody');
+    const fade = $('backScrollFade');
+    if (!body || !fade) return;
+    const more = body.scrollHeight - body.clientHeight - body.scrollTop > 18;
+    fade.classList.toggle('show', more && state.flipped);
+  }
+
   // --- PARSE PRACTICE QUESTIONS FOR TAP-TO-REVEAL ---
   function parsePracticeItems(raw) {
     if (!raw) return [];
     if (Array.isArray(raw)) return raw;
     const text = String(raw).trim();
     if (!text) return [];
-    // Split on Q1:/Q2:/Q3: or 例题1：/例题2：
     const chunks = text.split(/\n(?=(?:Q\d+:|例题\d+[：:]))/g).map(s => s.trim()).filter(Boolean);
     const items = [];
-    for (const ch of chunks) {
+    for (let i = 0; i < chunks.length; i++) {
+      const ch = chunks[i];
       const m = ch.match(/([\s\S]*?)\n(?:Answer:|→\s*答案[：:])\s*([\s\S]*)/i);
-      if (m) {
-        items.push({ q: m[1].trim(), a: m[2].trim() });
-      } else {
-        items.push({ q: ch, a: '' });
-      }
+      const rawQ = m ? m[1].trim() : ch;
+      const rawA = m ? m[2].trim() : '';
+      const qBadgeM = rawQ.match(/^(Q\d+|例题\d+)\s*[:：]\s*([\s\S]*)$/);
+      items.push({
+        badge: qBadgeM ? qBadgeM[1] : `Q${i + 1}`,
+        q: normalizeArrows(qBadgeM ? qBadgeM[2].trim() : rawQ),
+        a: normalizeArrows(rawA)
+      });
     }
     return items;
   }
 
-  // --- SHARED COACH BOX RENDERER ---
+  // --- SHARED EDITORIAL COACH BOX RENDERER ---
   function renderRichBoxes(container, card) {
     container.innerHTML = '';
     const isZh = card.subject === 'Chinese';
 
-    const addTextBox = (cls, label, text) => {
+    // Crisp offline SVG diagram at top of explanations when available!
+    if (typeof window.getCardDiagram === 'function') {
+      const svg = window.getCardDiagram(card);
+      if (svg) {
+        const dBox = document.createElement('div');
+        dBox.className = 'diagram-box';
+        dBox.innerHTML = svg;
+        container.appendChild(dBox);
+      }
+    }
+
+    const addSection = (cls, label, text) => {
       if (!text) return;
       const box = document.createElement('div');
       box.className = 'rich-box' + (cls ? ' ' + cls : '');
       const lbl = document.createElement('div');
       lbl.className = 'rich-label';
       lbl.textContent = label;
-      const body = document.createElement('div');
-      body.textContent = text;
       box.appendChild(lbl);
-      box.appendChild(body);
+      box.appendChild(buildFormattedBody(text, isZh));
       container.appendChild(box);
     };
 
-    addTextBox('', isZh ? '💡 详细讲解' : '💡 Explanation', card.explain);
-    addTextBox('ex', isZh ? '📝 举例示范' : '📝 Example', card.example);
+    addSection('', isZh ? '💡 详细讲解' : '💡 How It Works', card.explain);
+    addSection('ex', isZh ? '📝 举例示范' : '📝 Example', card.example);
 
-    // Interactive Tap-to-Reveal Practice Questions!
+    // Interactive Tap-to-Reveal Practice Questions
     const pracItems = parsePracticeItems(card.practice);
     if (pracItems.length) {
       const box = document.createElement('div');
       box.className = 'rich-box prac';
       const lbl = document.createElement('div');
       lbl.className = 'rich-label';
-      lbl.textContent = isZh ? '✏️ 实战例题（先想再看解析）' : '✏️ Try It Yourself (Tap to Reveal)';
+      lbl.textContent = isZh ? '✏️ 实战例题（先想再点解析）' : '✏️ Try It Yourself';
       box.appendChild(lbl);
 
       const list = document.createElement('div');
@@ -735,10 +864,18 @@
       for (const item of pracItems) {
         const row = document.createElement('div');
         row.className = 'prac-item';
+
+        const qRow = document.createElement('div');
+        qRow.className = 'prac-q-row';
+        const badge = document.createElement('span');
+        badge.className = 'prac-badge';
+        badge.textContent = item.badge;
         const qEl = document.createElement('div');
         qEl.className = 'prac-q';
         qEl.textContent = item.q;
-        row.appendChild(qEl);
+        qRow.appendChild(badge);
+        qRow.appendChild(qEl);
+        row.appendChild(qRow);
 
         if (item.a) {
           const btn = document.createElement('button');
@@ -747,13 +884,28 @@
           btn.textContent = isZh ? '👁 查看解析' : '👁 Show Answer';
           const aEl = document.createElement('div');
           aEl.className = 'prac-a';
-          aEl.textContent = item.a;
+
+          // Split bold short answer headline from explanation if separated by " (" / "（" / ". "
+          const ansSplit = item.a.match(/^([^.!?。！？(（]{1,42}[.!?。！？]?)\s*(?:[（(]([\s\S]*)[）)]|([\s\S]+))$/);
+          if (ansSplit && (ansSplit[2] || ansSplit[3])) {
+            const lead = document.createElement('div');
+            lead.className = 'prac-a-lead';
+            lead.textContent = ansSplit[1].trim();
+            const rest = document.createElement('div');
+            rest.textContent = (ansSplit[2] || ansSplit[3]).trim();
+            aEl.appendChild(lead);
+            aEl.appendChild(rest);
+          } else {
+            aEl.textContent = item.a;
+          }
+
           btn.onclick = ev => {
             ev.stopPropagation();
             const open = aEl.classList.toggle('open');
             btn.textContent = open
               ? (isZh ? '隐藏解析' : 'Hide Answer')
               : (isZh ? '👁 查看解析' : '👁 Show Answer');
+            requestAnimationFrame(updateScrollFade);
           };
           row.appendChild(btn);
           row.appendChild(aEl);
@@ -764,7 +916,35 @@
       container.appendChild(box);
     }
 
-    addTextBox('tip', isZh ? '🎯 记忆口诀 & 避坑' : '🎯 Tip & Watch Out', card.tip);
+    // Tip + dedicated "Ask Austin" oral parent-check callout!
+    if (card.tip) {
+      const box = document.createElement('div');
+      box.className = 'rich-box tip';
+      const lbl = document.createElement('div');
+      lbl.className = 'rich-label';
+      lbl.textContent = isZh ? '🎯 记忆口诀 & 避坑' : '🎯 Tip & Watch Out';
+      box.appendChild(lbl);
+
+      const askMatch = card.tip.match(/([\s\S]*?)(?:Ask Austin\s*[:：]|问问\s*Austin\s*[:：])\s*([\s\S]+)$/i);
+      if (askMatch) {
+        const tipPart = askMatch[1].trim();
+        const askPart = normalizeArrows(askMatch[2].trim());
+        if (tipPart) box.appendChild(buildFormattedBody(tipPart, isZh));
+        const askBox = document.createElement('div');
+        askBox.className = 'ask-austin';
+        const askLbl = document.createElement('div');
+        askLbl.className = 'ask-austin-lbl';
+        askLbl.textContent = isZh ? '💬 问问 Austin' : '💬 Ask Austin';
+        const askTxt = document.createElement('div');
+        askTxt.textContent = askPart;
+        askBox.appendChild(askLbl);
+        askBox.appendChild(askTxt);
+        box.appendChild(askBox);
+      } else {
+        box.appendChild(buildFormattedBody(card.tip, isZh));
+      }
+      container.appendChild(box);
+    }
   }
 
   // --- RENDER ACTIVE MODE ---
@@ -832,15 +1012,19 @@
     $('frontChunk').textContent = card.chunk || '';
     $('frontChunk').style.display = card.chunk ? 'inline-block' : 'none';
     $('backTitle').textContent = card.front || '';
-    $('backText').textContent = card.back || '';
+    renderBackLead($('backText'), card.back || '');
 
     const richWrap = $('backRich');
     const backBody = $('backBody');
-    const hasRich = Boolean(card.explain || card.example || card.practice || card.tip);
+    const hasDiagram = typeof window.getCardDiagram === 'function' && Boolean(window.getCardDiagram(card));
+    const hasRich = Boolean(hasDiagram || card.explain || card.example || card.practice || card.tip);
     backBody.classList.toggle('rich', hasRich);
+    backBody.classList.toggle('lang-zh', cardZh);
+    $('scrollCueLabel').textContent = cardZh ? '向下滑动查看更多 ↓' : 'Scroll for more ↓';
     if (hasRich) renderRichBoxes(richWrap, card);
     else richWrap.innerHTML = '';
     backBody.scrollTop = 0;
+    requestAnimationFrame(updateScrollFade);
 
     const stLabel = progress[card.id] === 'good'
       ? (cardZh ? '已掌握' : 'Mastered')
@@ -1589,7 +1773,9 @@
     state.flipped = !state.flipped;
     $('cardWrap').classList.toggle('flipped', state.flipped);
     if (state.flipped) $('backBody').scrollTop = 0;
+    requestAnimationFrame(updateScrollFade);
   }
+  $('backBody').addEventListener('scroll', updateScrollFade, { passive: true });
 
   let startX = 0, startY = 0, touchMoved = false, lastTouchEnd = 0;
   $('cardWrap').onclick = () => {
