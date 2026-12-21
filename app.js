@@ -322,7 +322,7 @@
     $('tabFlash').textContent = zh ? '翻卡' : 'Cards';
     $('tabQuiz').textContent = zh ? '4选1快测' : 'Quiz';
     $('tabSpell').textContent = zh ? '拼写' : 'Spell';
-    $('tabSpell').style.display = zh ? 'none' : 'inline-block';
+    $('tabSpell').style.display = (zh || (quest.active && quest.kind !== 'spelling')) ? 'none' : 'inline-block';
     $('filterBtnLabel').textContent = zh ? '筛选' : 'Filters';
     $('searchInput').placeholder = zh ? '搜索课文、字词、知识点...' : 'Search words, concepts, or traps...';
     $('lblAll').textContent = zh ? '全部' : 'All';
@@ -688,9 +688,11 @@
     const threshold = isZh ? 115 : 230;
     if (clean.length <= threshold) return [clean];
 
-    // Split on sentence endings while keeping punctuation attached
-    const re = isZh ? /(?<=[。！？])/g : /(?<=[.!?])\s+/g;
-    const sentences = clean.split(re).map(s => s.trim()).filter(Boolean);
+    // Safari-universal sentence splitter (no regex lookbehind needed!)
+    const rawParts = isZh
+      ? (clean.match(/[^。！？]+[。！？]+|[^。！？]+$/g) || [clean])
+      : (clean.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || [clean]);
+    const sentences = rawParts.map(s => s.trim()).filter(Boolean);
     if (sentences.length <= 2) return [clean];
 
     // Group into balanced 2-3 sentence paragraphs

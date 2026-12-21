@@ -801,58 +801,69 @@
     'KP-CH-023': 'zh_punct', 'KP-CH-024': 'zh_punct', 'KP-CH-025': 'zh_note'
   };
 
-  // Keyword matcher so matching Traps & Glossary words ALSO get crisp diagrams!
-  const KEYWORD_RULES = [
-    [/\b(perimeter|area)\b/i, 'perimeter_area'],
-    [/\b(polygon|pentagon|hexagon|quadrilateral|triangle)\b/i, 'polygons_2d'],
-    [/\b(cube|cylinder|cone|pyramid|prism|3d|vertices|edges)\b/i, 'solids_3d'],
-    [/\b(fraction|halves|thirds|fourths|equal shares)\b/i, 'fractions'],
-    [/\b(penny|nickel|dime|quarter|half-dollar|coins?)\b/i, 'coins'],
-    [/\b(clock|quarter past|half past|quarter to|hour hand|minute hand)\b/i, 'clock'],
-    [/\b(place value|hundreds|expanded form|base-?10)\b/i, 'place_value'],
-    [/\b(array|rows? and columns?)\b/i, 'array'],
-    [/\b(even|odd)\b/i, 'even_odd'],
-    [/\b(regroup|carry|borrow)\b/i, 'regrouping'],
-    [/\b(fact family)\b/i, 'fact_family'],
-    [/\b(number line|skip count)\b/i, 'number_line'],
-    [/\b(bar graph|picture graph)\b/i, 'bar_graph'],
-    [/\b(line plot)\b/i, 'line_plot'],
-    [/\b(ruler|centimeter|inch|measure)\b/i, 'ruler'],
-    [/\b(weathering|erosion|glacier)\b/i, 'earth_changes'],
-    [/\b(food chain|herbivore|carnivore|omnivore|producer)\b/i, 'food_chain'],
-    [/\b(photosynthesis|roots|stem|seed coat|plant parts)\b/i, 'plant_parts'],
-    [/\b(metamorphosis|butterfly|larva|pupa)\b/i, 'butterfly_cycle'],
-    [/\b(tadpole|frog)\b/i, 'frog_cycle'],
-    [/\b(parachute|drag|gravity|air resistance)\b/i, 'parachute_forces'],
-    [/\b(fair test|variable)\b/i, 'fair_test'],
-    [/\b(hand lens|balance|thermometer|inquiry)\b/i, 'inquiry_tools'],
-    [/\b(engineer|design process|technology)\b/i, 'engineering_cycle'],
-    [/\b(mammal|reptile|amphibian|insect|bird)\b/i, 'animal_groups'],
-    [/\b(reduce|reuse|recycle)\b/i, 'three_rs'],
-    [/\b(primary source|secondary source)\b/i, 'primary_secondary'],
-    [/\b(timeline)\b/i, 'timeline'],
-    [/\b(urban|suburban|rural)\b/i, 'communities'],
-    [/\b(compass|map key|continent|ocean)\b/i, 'compass_map'],
-    [/\b(budget|needs? vs\.? wants?)\b/i, 'budget_bar'],
-    [/\b(supply|demand|scarcity|profit)\b/i, 'supply_demand'],
-    [/\b(goods|services)\b/i, 'goods_services'],
-    [/\b(author'?s purpose|persuade|entertain)\b/i, 'pie_purpose'],
-    [/\b(central idea|main idea)\b/i, 'central_idea'],
-    [/\b(cause|effect)\b/i, 'cause_effect'],
-    [/\b(compare|contrast|venn)\b/i, 'venn_compare'],
-    [/\b(inference|infer)\b/i, 'inference_eq'],
-    [/\b(oreo)\b/i, 'oreo_writing'],
-    [/\b(open syllable|closed syllable)\b/i, 'open_closed_syllable']
-  ];
+  // Subject-scoped keyword matcher so diagrams NEVER leak across subjects!
+  const KEYWORD_RULES = {
+    Math: [
+      [/\b(clock|quarter past|half past|quarter to|hour hand|minute hand|a\.m\.|p\.m\.|noon|midnight)\b/i, 'clock'],
+      [/\b(perimeter|area|square units)\b/i, 'perimeter_area'],
+      [/\b(polygon|pentagon|hexagon|octagon|quadrilateral|triangle)\b/i, 'polygons_2d'],
+      [/\b(cube|cylinder|cone|pyramid|prism|3d|vertices|edges|faces)\b/i, 'solids_3d'],
+      [/\b(fraction|halves|thirds|fourths|equal shares|partition)\b/i, 'fractions'],
+      [/\b(penny|nickel|dime|quarter|half-dollar|coins?|cents?)\b/i, 'coins'],
+      [/\b(place vs\.? value|place value|hundreds|expanded form|base-?10)\b/i, 'place_value'],
+      [/\b(array|rows? [×x]|rows? and columns?|rows \/ columns)\b/i, 'array'],
+      [/\b(even|odd)\b/i, 'even_odd'],
+      [/\b(regroup|regrouping|carry|borrow)\b/i, 'regrouping'],
+      [/\b(fact family)\b/i, 'fact_family'],
+      [/\b(number line|skip count)\b/i, 'number_line'],
+      [/\b(bar graph|picture graph)\b/i, 'bar_graph'],
+      [/\b(line plot)\b/i, 'line_plot'],
+      [/\b(ruler|centimeter|inch|yard|meter)\b/i, 'ruler']
+    ],
+    Science: [
+      [/\b(weathering|erosion|glacier)\b/i, 'earth_changes'],
+      [/\b(food chain|herbivore|carnivore|omnivore)\b/i, 'food_chain'],
+      [/\b(photosynthesis|roots|stem|seed coat|plant parts|nutrients)\b/i, 'plant_parts'],
+      [/\b(metamorphosis|butterfly|larva|pupa)\b/i, 'butterfly_cycle'],
+      [/\b(tadpole|frog)\b/i, 'frog_cycle'],
+      [/\b(parachute|drag|gravity|air resistance)\b/i, 'parachute_forces'],
+      [/\b(fair test|variable)\b/i, 'fair_test'],
+      [/\b(hand lens|balance|thermometer|inquiry)\b/i, 'inquiry_tools'],
+      [/\b(engineer|design process|technology)\b/i, 'engineering_cycle'],
+      [/\b(mammal|reptile|amphibian|insect)\b/i, 'animal_groups'],
+      [/\b(reduce|reuse|recycle|3 rs)\b/i, 'three_rs']
+    ],
+    SS: [
+      [/\b(primary vs\.? secondary|primary source|secondary source)\b/i, 'primary_secondary'],
+      [/\b(timeline)\b/i, 'timeline'],
+      [/\b(urban|suburb|suburban|rural)\b/i, 'communities'],
+      [/\b(compass|map key|continent|ocean)\b/i, 'compass_map'],
+      [/\b(budget|need vs\.? want|needs? vs\.? wants?)\b/i, 'budget_bar'],
+      [/\b(supply|demand|scarcity|opportunity cost|profit)\b/i, 'supply_demand'],
+      [/\b(goods|service|services|producer vs\.? consumer|barter)\b/i, 'goods_services']
+    ],
+    English: [
+      [/\b(author'?s purpose|p-i-e|\bpie\b)\b/i, 'pie_purpose'],
+      [/\b(central idea|main idea)\b/i, 'central_idea'],
+      [/\b(cause vs\.? effect)\b/i, 'cause_effect'],
+      [/\b(compare vs\.? contrast|venn)\b/i, 'venn_compare'],
+      [/\b(oreo)\b/i, 'oreo_writing'],
+      [/\b(open syllable|closed syllable|open vs\.? closed)\b/i, 'open_closed_syllable']
+    ]
+  };
 
   window.getCardDiagram = function (card) {
     if (!card) return '';
     const direct = ID_MAP[card.id];
     if (direct && DIAGRAMS[direct]) return DIAGRAMS[direct];
-    // For Chinese subject, only match Chinese diagrams
-    if (card.subject === 'Chinese') return '';
+    const rules = KEYWORD_RULES[card.subject];
+    if (!rules) return '';
+    // For English, only match multi-word terms/concepts/traps (never bare single sight words)
+    if (card.subject === 'English' && card.type === 'word' && !/\s/.test((card.front || '').trim())) {
+      return '';
+    }
     const hay = `${card.front || ''} ${card.chunk || ''}`;
-    for (const [re, key] of KEYWORD_RULES) {
+    for (const [re, key] of rules) {
       if (re.test(hay) && DIAGRAMS[key]) return DIAGRAMS[key];
     }
     return '';
