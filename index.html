@@ -6,363 +6,117 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Flashcards">
-<meta name="theme-color" content="#f6f7f9">
+<meta name="theme-color" content="#f4f6fb">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<title>Austin Flashcards (G1–G2)</title>
-<style>
-  :root {
-    --bg: #f5f7fb;
-    --surface: #ffffff;
-    --text: #181c23;
-    --muted: #606c7c;
-    --border: #e3e8f0;
-    --accent: #2563eb;
-    --accent-soft: #eff6ff;
-    --good: #16a34a;
-    --good-soft: #f0fdf4;
-    --again: #dc2626;
-    --again-soft: #fef2f2;
-    --warn: #d97706;
-    --warn-soft: #fffbeb;
-    --shadow: 0 12px 32px rgba(15, 23, 42, 0.07), 0 2px 8px rgba(15, 23, 42, 0.04);
-    --en: #2563eb; --en-bg: #eff6ff;
-    --zh: #ea580c; --zh-bg: #fff7ed;
-    --math: #7c3aed; --math-bg: #f5f3ff;
-    --sci: #0f766e; --sci-bg: #f0fdfa;
-    --ss: #b45309; --ss-bg: #fffbeb;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    margin: 0; padding: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Helvetica Neue", "PingFang SC", sans-serif;
-    min-height: 100dvh;
-    overscroll-behavior: none;
-  }
-  .shell {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: max(14px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-  }
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-  .brand {
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .brand small {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 3px 9px;
-    border-radius: 999px;
-  }
-  .btn-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
-  .icon-btn {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    border-radius: 11px;
-    padding: 8px 12px;
-    font-size: 13px;
-    font-weight: 650;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .icon-btn:active { transform: scale(0.97); }
-  .icon-btn:disabled { opacity: 0.42; cursor: not-allowed; }
-  .icon-btn.active { background: var(--accent-soft); color: var(--accent); border-color: #bfdbfe; }
-
-  /* HOME SCREEN */
-  .summary-banner {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
-    box-shadow: 0 4px 16px rgba(15,23,42,0.03);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .sum-stats { display: flex; gap: 22px; flex-wrap: wrap; }
-  .stat-box .num { font-size: 24px; font-weight: 800; line-height: 1.1; }
-  .stat-box .lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 3px; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 14px;
-  }
-  .subj-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 18px 20px;
-    cursor: pointer;
-    box-shadow: 0 4px 16px rgba(15,23,42,0.03);
-    transition: transform 0.14s ease, box-shadow 0.14s ease;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .subj-card:active { transform: scale(0.985); }
-  .subj-top { display: flex; align-items: center; justify-content: space-between; }
-  .subj-icon {
-    width: 42px; height: 42px;
-    border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 21px;
-  }
-  .subj-count { font-size: 13px; font-weight: 700; color: var(--muted); }
-  .subj-title { font-size: 19px; font-weight: 800; margin: 0; }
-  .subj-sub { font-size: 12.5px; color: var(--muted); font-weight: 600; }
-  .mini-bar { height: 7px; background: #edf1f7; border-radius: 999px; overflow: hidden; }
-  .mini-fill { height: 100%; border-radius: 999px; transition: width 0.3s; }
-  .subj-foot { display: flex; justify-content: space-between; font-size: 12px; font-weight: 650; color: var(--muted); }
-  .pwa-tip {
-    margin-top: 18px;
-    text-align: center;
-    font-size: 12.5px;
-    color: var(--muted);
-    background: #eef2f8;
-    padding: 10px 14px;
-    border-radius: 12px;
-  }
-
-  /* STUDY VIEW */
-  #studyView { display: none; flex: 1; flex-direction: column; gap: 11px; }
-  .row-scroll {
-    display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
-  }
-  .row-scroll::-webkit-scrollbar { display: none; }
-  .tpill {
-    flex: 0 0 auto;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--muted);
-    border-radius: 10px;
-    padding: 6px 12px;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .tpill.active { background: var(--accent-soft); color: var(--accent); border-color: #93c5fd; }
-  .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  select, .search-input {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    border-radius: 11px;
-    padding: 9px 12px;
-    font-size: 13.5px;
-    outline: none;
-  }
-  select { flex: 1 1 210px; min-width: 150px; }
-  .search-input { flex: 1 1 150px; min-width: 130px; }
-  .status-tabs { display: flex; gap: 6px; width: 100%; overflow-x: auto; scrollbar-width: none; }
-  .status-tabs::-webkit-scrollbar { display: none; }
-  .stab {
-    border: none; background: transparent; color: var(--muted);
-    font-size: 12.5px; font-weight: 650; padding: 6px 11px; border-radius: 9px; cursor: pointer; white-space: nowrap;
-  }
-  .stab.active { background: #e2e8f0; color: var(--text); }
-  .progress-wrap {
-    display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); font-weight: 650;
-  }
-  .progress-bar { flex: 1; height: 7px; background: #e5e9f0; border-radius: 999px; overflow: hidden; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--good)); width: 0%; transition: width 0.25s; }
-
-  .stage {
-    flex: 1; display: flex; align-items: center; justify-content: center;
-    perspective: 1200px; min-height: 320px; padding: 4px 0;
-  }
-  .card-wrap {
-    width: 100%; min-height: 360px; max-height: 600px; height: clamp(380px, 56vh, 580px);
-    position: relative; cursor: pointer; touch-action: pan-y;
-  }
-  .card-inner {
-    width: 100%; height: 100%; position: relative;
-    transform-style: preserve-3d;
-    transition: transform 0.42s cubic-bezier(.22,.68,0,1.1);
-  }
-  .card-wrap.flipped .card-inner { transform: rotateY(180deg); }
-  .face {
-    position: absolute; inset: 0;
-    backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 24px; box-shadow: var(--shadow);
-    padding: 18px 22px; display: flex; flex-direction: column; justify-content: space-between;
-    overflow: hidden;
-  }
-  .face.back { transform: rotateY(180deg); background: #fcfdff; }
-  .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
-  .badges-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .badge {
-    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: var(--muted);
-  }
-  .badge.English { background: var(--en-bg); color: var(--en); }
-  .badge.Chinese { background: var(--zh-bg); color: var(--zh); }
-  .badge.Math { background: var(--math-bg); color: var(--math); }
-  .badge.Science { background: var(--sci-bg); color: var(--sci); }
-  .badge.SS { background: var(--ss-bg); color: var(--ss); }
-  .badge.type-word { background: #f1f5f9; color: #334155; }
-  .badge.type-concept { background: #e0e7ff; color: #3730a3; }
-  .badge.type-trap { background: #fee2e2; color: #b91c1c; }
-  .deck-label { font-size: 12px; color: var(--muted); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 56%; }
-  .card-body {
-    flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 14px 4px; gap: 14px;
-  }
-  .card-body.rich {
-    align-items: stretch; justify-content: flex-start; text-align: left;
-    gap: 10px; padding: 12px 2px 6px;
-  }
-  .card-body.rich .front-text.long {
-    font-size: clamp(18px, 2.8vw, 22px); line-height: 1.35; color: var(--text);
-  }
-  .card-body.rich .back-text {
-    max-width: 100%; font-size: clamp(15px, 2.2vw, 17.5px); font-weight: 650; line-height: 1.52;
-    background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px;
-  }
-  .rich-sections { display: flex; flex-direction: column; gap: 9px; width: 100%; }
-  .rich-box {
-    border-radius: 13px; padding: 10px 13px; border-left: 4px solid var(--accent);
-    background: #eff6ff; font-size: clamp(14px, 2vw, 15.5px); line-height: 1.58;
-    color: var(--text); white-space: pre-line; word-break: break-word;
-  }
-  .rich-box.ex { border-left-color: var(--good); background: #f0fdf4; }
-  .rich-box.tip { border-left-color: var(--warn); background: #fffbeb; }
-  .rich-label {
-    font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; margin-bottom: 4px;
-    display: flex; align-items: center; gap: 5px; color: var(--accent);
-  }
-  .rich-box.ex .rich-label { color: var(--good); }
-  .rich-box.tip .rich-label { color: #b45309; }
-  .front-text { font-size: clamp(26px, 5.5vw, 44px); font-weight: 800; line-height: 1.28; word-break: break-word; }
-  .front-text.long { font-size: clamp(19px, 3.2vw, 25px); font-weight: 750; line-height: 1.45; }
-  .chunk-text { font-size: clamp(13.5px, 2.5vw, 16px); color: var(--muted); background: #f3f5f8; padding: 6px 14px; border-radius: 999px; font-weight: 600; }
-  .back-text { font-size: clamp(17px, 3vw, 22px); line-height: 1.56; color: var(--text); max-width: 96%; word-break: break-word; }
-  .card-footer { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); gap: 8px; flex-shrink: 0; padding-top: 8px; border-top: 1px solid #f1f5f9; }
-  .speak-btn {
-    border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 650; cursor: pointer; flex-shrink: 0;
-  }
-  .actions { display: grid; grid-template-columns: 0.9fr 1fr 0.9fr 1fr; gap: 9px; }
-  .act-btn {
-    border: none; border-radius: 15px; padding: 14px 10px; font-size: 15px; font-weight: 750;
-    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
-  }
-  .act-btn:active { transform: scale(0.98); }
-  .act-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .btn-undo { background: var(--warn-soft); color: var(--warn); border: 1px solid #fde68a; }
-  .btn-again { background: var(--again-soft); color: var(--again); border: 1px solid #fecaca; }
-  .btn-flip { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-  .btn-good { background: var(--good-soft); color: var(--good); border: 1px solid #bbf7d0; }
-  .nav-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted); }
-  .nav-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 11px; padding: 8px 15px; font-size: 13px; font-weight: 650; cursor: pointer; }
-  .empty { background: var(--surface); border: 1px dashed var(--border); border-radius: 22px; padding: 40px 24px; text-align: center; color: var(--muted); width: 100%; }
-  .empty h3 { margin: 0 0 8px; color: var(--text); }
-
-  /* Modal & Toast */
-  .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.42); display: none; align-items: flex-end; justify-content: center; z-index: 50; }
-  .modal-backdrop.open { display: flex; }
-  .modal {
-    background: var(--surface); width: 100%; max-width: 740px; max-height: 78vh;
-    border-radius: 22px 22px 0 0; padding: 18px 18px max(22px, env(safe-area-inset-bottom));
-    display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -10px 40px rgba(0,0,0,0.18);
-  }
-  .modal-head { display: flex; align-items: center; justify-content: space-between; }
-  .modal-head h2 { margin: 0; font-size: 17px; }
-  .hist-list { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; max-height: 55vh; }
-  .hist-item { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fafbfc; }
-  .hist-info { min-width: 0; flex: 1; }
-  .hist-front { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .hist-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-  .hist-restore { border: 1px solid #bfdbfe; background: var(--accent-soft); color: var(--accent); border-radius: 9px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
-  .toast {
-    position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom));
-    transform: translateX(-50%) translateY(20px); background: rgba(24,28,35,0.94); color: #fff;
-    padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 650;
-    opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 60; white-space: nowrap;
-  }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  @media (max-width: 500px) { .actions { grid-template-columns: 1fr 1fr; } }
-</style>
+<link rel="stylesheet" href="./styles.css">
+<title>Austin Flashcards (G1–G2 Mastery)</title>
 </head>
 <body>
 <div class="shell">
   <!-- HOME VIEW -->
   <div id="homeView">
     <div class="topbar">
-      <div class="brand">Austin Flashcards <small>Grade 1–2</small></div>
+      <div class="brand">⚽ Austin Flashcards <small>G1–G2 Mastery</small></div>
       <div class="btn-row">
+        <button class="icon-btn" id="openDiagBtn">📊 家长诊断</button>
+        <button class="icon-btn" id="openBadgesBtn">🏆 徽章 <span id="badgeCountTop">0/7</span></button>
         <button class="icon-btn" id="exportBtn">⬇ Backup</button>
         <button class="icon-btn" id="importBtn">⬆ Restore</button>
         <input type="file" id="importFile" accept="application/json" style="display:none;" />
       </div>
     </div>
 
+    <!-- DAILY QUEST HERO -->
+    <div class="quest-hero">
+      <div class="quest-top">
+        <div>
+          <h2 class="quest-title" id="questHeroTitle">🎯 今日 15 题闯关包</h2>
+          <div class="quest-sub" id="questHeroSub">自动按间隔记忆调度：先清到期复习 &amp; 顽固错题，再学新概念与易错坑</div>
+        </div>
+        <div class="quest-pills">
+          <span class="q-stat-pill" id="streakPill">🔥 0 天连胜</span>
+          <span class="q-stat-pill" id="starsPill">⭐ 0 星星</span>
+          <span class="q-stat-pill" id="duePill">⏰ 0 待复习</span>
+        </div>
+      </div>
+
+      <div class="quest-bar-row">
+        <span id="dailyGoalText">今日进度 0 / 15</span>
+        <div class="quest-bar"><div class="quest-fill" id="dailyGoalFill" style="width:0%;"></div></div>
+        <span id="dailyGoalPct">0%</span>
+      </div>
+
+      <div class="quest-actions">
+        <select class="quest-subj-select" id="questSubjectSelect" aria-label="Daily quest subject">
+          <option value="ALL">全部 5 科混刷</option>
+          <option value="English">📘 英语 English</option>
+          <option value="Chinese">🏮 语文 Chinese</option>
+          <option value="Math">📐 数学 Math</option>
+          <option value="Science">🔬 科学 Science</option>
+          <option value="SS">🌍 社科 Social Studies</option>
+        </select>
+        <button class="quest-cta" id="startDailyQuestBtn">🚀 开始今日 15 题闯关</button>
+        <button class="quest-cta secondary" id="startStubbornBtn">🔥 顽固错题急救 (<span id="stubbornCount">0</span>)</button>
+        <button class="quest-cta secondary" id="startSpellingQuickBtn">⌨️ 英语听写闯关</button>
+      </div>
+    </div>
+
     <div class="summary-banner">
       <div class="sum-stats">
-        <div class="stat-box"><div class="num" id="sumTotal">0</div><div class="lbl">Total Cards</div></div>
-        <div class="stat-box"><div class="num" style="color:var(--good);" id="sumGood">0</div><div class="lbl">Mastered</div></div>
-        <div class="stat-box"><div class="num" style="color:var(--again);" id="sumAgain">0</div><div class="lbl">Practice Again</div></div>
+        <div class="stat-box"><div class="num" id="sumTotal">0</div><div class="lbl">总卡片数</div></div>
+        <div class="stat-box"><div class="num" style="color:var(--good);" id="sumGood">0</div><div class="lbl">已掌握 (Box 1+)</div></div>
+        <div class="stat-box"><div class="num" style="color:var(--accent);" id="sumSolid">0</div><div class="lbl">稳固牢记 (Box 3–4)</div></div>
+        <div class="stat-box"><div class="num" style="color:var(--again);" id="sumAgain">0</div><div class="lbl">待攻克 (Again)</div></div>
       </div>
-      <div style="font-size:13px;color:var(--muted);font-weight:600;">Pick a subject to start swiping →</div>
+      <div style="font-size:12.5px;color:var(--muted);font-weight:650;">点选科目自由刷，或直接点上方今日闯关 →</div>
     </div>
 
     <div class="grid" id="subjectGrid"></div>
 
     <div class="pwa-tip">
-      💡 <strong>iPad Tip:</strong> In Safari, tap <strong>Share → Add to Home Screen</strong> for a full-screen offline app!
+      💡 <strong>iPad 使用建议：</strong>在 Safari 点 <strong>分享 → 添加到主屏幕</strong> 后固定从桌面图标进入，进度、间隔复习与徽章自动保存在本机！
     </div>
   </div>
 
   <!-- STUDY VIEW -->
   <div id="studyView">
-    <div class="topbar" style="margin-bottom:4px;">
+    <div class="topbar" style="margin-bottom:2px;">
       <div class="btn-row">
-        <button class="icon-btn" id="homeBtn">← Subjects</button>
+        <button class="icon-btn" id="homeBtn">← 首页</button>
         <div class="brand" id="studyTitle" style="font-size:17px;">English</div>
       </div>
       <div class="btn-row">
+        <button class="icon-btn" id="speedToggleBtn" title="切换朗读语速">🐢 1.0×</button>
         <button class="icon-btn" id="historyBtn">🕘 History <span id="histCount">0</span></button>
         <button class="icon-btn" id="shuffleBtn">🔀 Shuffle</button>
         <button class="icon-btn" id="resetBtn">↺ Reset</button>
       </div>
     </div>
 
+    <!-- 3-MODE SWITCHER -->
+    <div class="mode-bar" id="modeBar">
+      <button class="mode-tab active" data-mode="flashcard">🃏 翻卡学习</button>
+      <button class="mode-tab" data-mode="quiz">🧪 4选1快测</button>
+      <button class="mode-tab" data-mode="spelling">⌨️ 听写拼写</button>
+    </div>
+
+    <!-- ACTIVE QUEST MINI BANNER -->
+    <div class="quest-banner-mini" id="questBannerMini">
+      <span id="questMiniText">🎯 今日闯关：第 1 / 15 题</span>
+      <span id="questMiniScore">✅ 0 · ❌ 0</span>
+    </div>
+
     <div class="row-scroll" id="typeBar"></div>
 
-    <div class="controls-row">
+    <div class="controls-row" id="studyControls">
       <select id="deckSelect" aria-label="Select deck"></select>
-      <input class="search-input" id="searchInput" type="search" placeholder="Search word, concept, or trap..." />
+      <input class="search-input" id="searchInput" type="search" placeholder="搜索单词、概念、讲解或易错坑..." />
       <div class="status-tabs" id="statusTabs">
         <button class="stab active" data-status="all">All <span id="cntAll">0</span></button>
+        <button class="stab" data-status="due">⏰ Due <span id="cntDue">0</span></button>
         <button class="stab" data-status="new">New <span id="cntNew">0</span></button>
-        <button class="stab" data-status="again">Practice Again <span id="cntAgain">0</span></button>
+        <button class="stab" data-status="again">Again <span id="cntAgain">0</span></button>
         <button class="stab" data-status="good">Mastered <span id="cntGood">0</span></button>
       </div>
     </div>
@@ -374,6 +128,7 @@
     </div>
 
     <div class="stage">
+      <!-- FLASHCARD MODE -->
       <div class="card-wrap" id="cardWrap">
         <div class="card-inner">
           <div class="face front">
@@ -381,6 +136,8 @@
               <div class="badges-left">
                 <span class="badge" id="frontSubject">English</span>
                 <span class="badge" id="frontType">Word</span>
+                <span class="badge srs-pill" id="frontSrs" style="display:none;"></span>
+                <span class="badge miss-pill" id="frontMiss" style="display:none;"></span>
               </div>
               <span class="deck-label" id="frontDeck">Deck</span>
             </div>
@@ -389,8 +146,10 @@
               <div class="chunk-text" id="frontChunk"></div>
             </div>
             <div class="card-footer">
-              <span>Tap to flip · Swipe left: Again · Swipe right: Got it</span>
-              <button class="speak-btn" id="speakFrontBtn" type="button">🔊 Audio</button>
+              <span>点卡片翻面 · 左滑再练 · 右滑已会</span>
+              <div class="audio-group">
+                <button class="speak-btn" id="speakFrontBtn" type="button">🔊 读正面</button>
+              </div>
             </div>
           </div>
           <div class="face back">
@@ -398,6 +157,7 @@
               <div class="badges-left">
                 <span class="badge" id="backSubject">English</span>
                 <span class="badge" id="backType">Word</span>
+                <span class="badge srs-pill" id="backSrs" style="display:none;"></span>
               </div>
               <span class="deck-label" id="backDeck">Deck</span>
             </div>
@@ -408,18 +168,76 @@
             </div>
             <div class="card-footer">
               <span id="cardIdLabel">ID</span>
-              <button class="speak-btn" id="speakBackBtn" type="button">🔊 Audio</button>
+              <div class="audio-group">
+                <button class="speak-btn" id="speakBackWordBtn" type="button">🔊 读词</button>
+                <button class="speak-btn" id="speakBackExplainBtn" type="button">🗣️ 读例句/解说</button>
+              </div>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- QUIZ MODE -->
+      <div class="interactive-card" id="quizWrap" style="display:none;">
+        <div class="card-meta">
+          <div class="badges-left">
+            <span class="badge" id="quizSubject">English</span>
+            <span class="badge" id="quizType">Concept</span>
+            <span class="badge srs-pill" id="quizSrs" style="display:none;"></span>
+          </div>
+          <div class="audio-group">
+            <button class="speak-btn" id="quizSpeakBtn" type="button">🔊 朗读题目</button>
+          </div>
+        </div>
+        <div class="quiz-prompt" id="quizPrompt"></div>
+        <div class="chunk-text" id="quizChunk" style="align-self:flex-start;"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback">
+          <div class="feedback-banner" id="quizFeedbackBanner"></div>
+          <div class="rich-sections" id="quizRich"></div>
+          <button class="act-btn btn-good" id="quizNextBtn" style="width:100%;">下一题 →</button>
+        </div>
+      </div>
+
+      <!-- SPELLING / DICTATION MODE -->
+      <div class="interactive-card" id="spellWrap" style="display:none;">
+        <div class="card-meta">
+          <div class="badges-left">
+            <span class="badge" id="spellSubject">English</span>
+            <span class="badge type-word" id="spellDeckBadge">Dictation</span>
+            <span class="badge srs-pill" id="spellSrs" style="display:none;"></span>
+          </div>
+          <span class="deck-label" id="spellEligibleNote"></span>
+        </div>
+        <div class="spell-audio-row">
+          <button class="spell-play-btn" id="spellPlayBtn" type="button">🔊 听发音</button>
+          <button class="spell-play-btn slow" id="spellSlowBtn" type="button">🐢 慢速听</button>
+          <button class="spell-play-btn hint" id="spellPeekBtn" type="button">💡 提示字母</button>
+        </div>
+        <div class="spell-hint-box" id="spellHint"></div>
+        <div class="spell-slots" id="spellSlots"></div>
+        <form class="spell-input-row" id="spellForm" autocomplete="off">
+          <input class="spell-input" id="spellInput" type="text" placeholder="听发音拼写单词..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+          <button class="act-btn btn-good" id="spellCheckBtn" type="submit" style="padding:12px 20px;">检查 ✓</button>
+        </form>
+        <div class="quiz-feedback" id="spellFeedback">
+          <div class="feedback-banner" id="spellFeedbackBanner"></div>
+          <div class="spell-diff" id="spellDiff"></div>
+          <div class="rich-sections" id="spellRich"></div>
+          <div style="display:flex;gap:8px;">
+            <button class="act-btn btn-again" id="spellRetryBtn" style="flex:1;display:none;">✍️ 再拼一遍巩固</button>
+            <button class="act-btn btn-good" id="spellNextBtn" style="flex:1;">下一个词 →</button>
+          </div>
+        </div>
+      </div>
+
       <div class="empty" id="emptyState" style="display:none;">
-        <h3>All done in this set! 🎉</h3>
-        <p>Tap <strong>Undo</strong> to bring back your last card, check <strong>History</strong>, or switch filters above.</p>
+        <h3 id="emptyTitle">这一组已经全部完成啦！🎉</h3>
+        <p id="emptyDesc">点 <strong>Undo</strong> 撤回上一张，或者切换上方筛选/模式继续刷。</p>
       </div>
     </div>
 
-    <div class="actions">
+    <div class="actions" id="flashActions">
       <button class="act-btn btn-undo" id="undoBtn" disabled>↩ Undo</button>
       <button class="act-btn btn-again" id="againBtn">← Again</button>
       <button class="act-btn btn-flip" id="flipBtn">Flip</button>
@@ -427,520 +245,92 @@
     </div>
 
     <div class="nav-row">
-      <button class="nav-btn" id="prevBtn">Previous</button>
+      <button class="nav-btn" id="prevBtn">← 上一张</button>
       <span id="posLabel">1 / 1</span>
-      <button class="nav-btn" id="nextBtn">Next</button>
+      <button class="nav-btn" id="nextBtn">下一张 →</button>
+    </div>
+  </div>
+
+  <!-- PARENT DIAGNOSTICS VIEW -->
+  <div id="diagView">
+    <div class="topbar" style="margin-bottom:2px;">
+      <div class="btn-row">
+        <button class="icon-btn" id="diagHomeBtn">← 返回首页</button>
+        <div class="brand" style="font-size:18px;">📊 家长薄弱点诊断</div>
+      </div>
+      <div class="btn-row">
+        <button class="icon-btn primary" id="diagPracticeWrongBtn">🔥 一键专攻顽固错题</button>
+      </div>
+    </div>
+
+    <div class="diag-kpi-grid" id="diagKpis"></div>
+
+    <div class="diag-section">
+      <div class="diag-head">
+        <h3>🔴 顽固错题榜（按出错次数排序）</h3>
+        <span style="font-size:12px;color:var(--muted);" id="stubbornSummary"></span>
+      </div>
+      <div class="diag-list" id="stubbornList"></div>
+    </div>
+
+    <div class="diag-section">
+      <div class="diag-head">
+        <h3>📚 分单元红黄绿掌握热力图（最弱优先）</h3>
+        <div class="row-scroll" id="diagSubjTabs"></div>
+      </div>
+      <div class="diag-list" id="deckHeatmap"></div>
     </div>
   </div>
 </div>
 
-<!-- History Modal -->
+<!-- HISTORY MODAL -->
 <div class="modal-backdrop" id="historyModal">
   <div class="modal">
     <div class="modal-head">
-      <h2>Recently Swiped Cards</h2>
+      <h2>🕘 最近刷过的卡片</h2>
       <button class="icon-btn" id="closeHistBtn">Close</button>
     </div>
-    <input class="search-input" id="histSearch" type="search" placeholder="Filter swiped history..." style="flex:0 0 auto;width:100%;" />
+    <input class="search-input" id="histSearch" type="search" placeholder="搜索历史卡片..." style="flex:0 0 auto;width:100%;" />
     <div class="hist-list" id="histList"></div>
+  </div>
+</div>
+
+<!-- BADGES MODAL -->
+<div class="modal-backdrop" id="badgesModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>🏆 Austin 足球 &amp; 金卡成就馆</h2>
+      <button class="icon-btn" id="closeBadgesBtn">Close</button>
+    </div>
+    <div style="font-size:13px;color:var(--muted);" id="badgesSubtext">完成每日闯关、掌握概念与拼写听写即可解锁专属金卡徽章！</div>
+    <div class="badge-grid" id="badgeGrid" style="overflow-y:auto;max-height:60vh;"></div>
+  </div>
+</div>
+
+<!-- QUEST CELEBRATION MODAL -->
+<canvas id="confettiCanvas"></canvas>
+<div class="celebrate-backdrop" id="celebrateModal">
+  <div class="celebrate-card">
+    <div style="font-size:48px;line-height:1;">⚽🏆🎉</div>
+    <h2 id="celTitle">闯关成功！太棒了 Austin！</h2>
+    <div style="font-size:14px;color:var(--muted);" id="celSub">本轮 15 题已全部完成，记忆力 +100%</div>
+    <div class="celebrate-stats">
+      <div class="cel-stat"><div class="v" id="celAcc">100%</div><div class="l">本轮正确率</div></div>
+      <div class="cel-stat"><div class="v" id="celStars">+15</div><div class="l">获得星星 ⭐</div></div>
+      <div class="cel-stat"><div class="v" id="celStreak">1天</div><div class="l">连续打卡 🔥</div></div>
+    </div>
+    <div id="celNewBadges" style="display:none;background:#fffbeb;border:1px solid #fcd34d;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:750;color:#b45309;"></div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button class="act-btn btn-again" id="celRetryMissedBtn" style="display:none;">🔥 立刻复盘本轮错题</button>
+      <button class="act-btn btn-good" id="celAnotherBtn">🚀 再来一局 15 题</button>
+      <button class="act-btn btn-flip" id="celHomeBtn">返回首页</button>
+    </div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
-<script>
-const SUBJECT_META = {"English": {"total": 941, "word": 878, "concept": 43, "trap": 20, "file": "data/english.json", "ids": ["FC-E1-01", "FC-E1-02", "FC-E1-03", "FC-E1-04", "FC-E1-05", "FC-E1-06", "FC-E1-07", "FC-E1-08", "FC-E1-09", "FC-E1-10", "FC-E1-11", "FC-E1-12", "FC-E1-13", "FC-E1-14", "FC-E2-01", "FC-E2-02", "FC-E2-03", "FC-E2-04", "FC-E2-05", "FC-E2-06", "FC-E2-07", "FC-E2-08", "FC-E2-09", "FC-E2-10", "FC-E2-11", "FC-E2-12", "FC-E2-13", "FC-E2-14", "FC-E2-15", "FC-E2-16", "FC-E2-17", "FC-E2-18", "FC-E2-19", "FC-E2-20", "FC-E2-21", "FC-E2-22", "FC-E2-23", "FC-E2-24", "FC-E2-25", "FC-E3-01", "FC-E3-02", "FC-E3-03", "FC-E3-04", "FC-E3-05", "FC-E3-06", "FC-E3-07", "FC-E3-08", "FC-E3-09", "FC-E3-10", "FC-E3-11", "FC-E3-12", "FC-E3-13", "FC-E3-14", "FC-EHFW-001", "FC-EHFW-002", "FC-EHFW-003", "FC-EHFW-004", "FC-EHFW-005", "FC-EHFW-006", "FC-EHFW-007", "FC-EHFW-008", "FC-EHFW-009", "FC-EHFW-010", "FC-EHFW-011", "FC-EHFW-012", "FC-EHFW-013", "FC-EHFW-014", "FC-EHFW-015", "FC-EHFW-016", "FC-EHFW-017", "FC-EHFW-018", "FC-EHFW-019", "FC-EHFW-020", "FC-EHFW-021", "FC-EHFW-022", "FC-EHFW-023", "FC-EHFW-024", "FC-EHFW-025", "FC-EHFW-026", "FC-EHFW-027", "FC-EHFW-028", "FC-EHFW-029", "FC-EHFW-030", "FC-EHFW-031", "FC-EHFW-032", "FC-EHFW-033", "FC-EHFW-034", "FC-EHFW-035", "FC-EHFW-036", "FC-EHFW-037", "FC-EHFW-038", "FC-EHFW-039", "FC-EHFW-040", "FC-EHFW-041", "FC-EHFW-042", "FC-EHFW-043", "FC-EHFW-044", "FC-EHFW-045", "FC-EHFW-046", "FC-EHFW-047", "FC-EHFW-048", "FC-EHFW-049", "FC-EHFW-050", "FC-EHFW-051", "FC-EHFW-052", "FC-EHFW-053", "FC-EHFW-054", "FC-EHFW-055", "FC-EHFW-056", "FC-EHFW-057", "FC-EHFW-058", "FC-EHFW-059", "FC-EHFW-060", "FC-EHFW-061", "FC-EHFW-062", "FC-EHFW-063", "FC-EHFW-064", "FC-EHFW-065", "FC-EHFW-066", "FC-EHFW-067", "FC-EHFW-068", "FC-EHFW-069", "FC-EHFW-070", "FC-EHFW-071", "FC-EHFW-072", "FC-EHFW-073", "FC-EHFW-074", "FC-EHFW-075", "FC-EHFW-076", "FC-EHFW-077", "FC-EHFW-078", "FC-EHFW-079", "FC-EHFW-080", "FC-EHFW-081", "FC-EHFW-082", "FC-EHFW-083", "FC-EHFW-084", "FC-EHFW-085", "FC-EHFW-086", "FC-EHFW-087", "FC-EHFW-088", "FC-EHFW-089", "FC-EHFW-090", "FC-EHFW-091", "FC-EHFW-092", "FC-EHFW-093", "FC-EHFW-094", "FC-EHFW-095", "FC-EHFW-096", "FC-EHFW-097", "FC-EHFW-098", "FC-EHFW-099", "FC-EHFW-100", "FC-EHFW-101", "FC-EHFW-102", "FC-EHFW-103", "FC-EHFW-104", "FC-EHFW-105", "FC-EHFW-106", "FC-EHFW-107", "FC-EHFW-108", "FC-EHFW-109", "FC-EHFW-110", "FC-EHFW-111", "FC-EHFW-112", "FC-EHFW-113", "FC-EHFW-114", "FC-EHFW-115", "FC-EHFW-116", "FC-EHFW-117", "FC-EHFW-118", "FC-EHFW-119", "FC-EHFW-120", "FC-EHFW-121", "FC-EHFW-122", "FC-EHFW-123", "FC-EHFW-124", "FC-EHFW-125", "FC-EHFW-126", "FC-EHFW-127", "FC-EHFW-128", "FC-EHFW-129", "FC-EHFW-130", "FC-EHFW-131", "FC-EHFW-132", "FC-EHFW-133", "FC-EHFW-134", "FC-EHFW-135", "FC-EHFW-136", "FC-EHFW-137", "FC-EHFW-138", "FC-EHFW-139", "FC-EHFW-140", "FC-EHFW-141", "FC-EHFW-142", "FC-EHFW-143", "FC-EHFW-144", "FC-EHFW-145", "FC-EHFW-147", "FC-EHFW-148", "FC-EHFW-149", "FC-EHFW-150", "FC-EHFW-151", "FC-EHFW-152", "FC-EHFW-153", "FC-EHFW-154", "FC-EHFW-155", "FC-EHFW-156", "FC-EHFW-157", "FC-EHFW-158", "FC-EHFW-159", "FC-EHFW-160", "FC-EHFW-161", "FC-EHFW-162", "FC-EHFW-163", "FC-EHFW-164", "FC-EHFW-165", "FC-EHFW-166", "FC-EHFW-167", "FC-EHFW-168", "FC-EHFW-169", "FC-EHFW-170", "FC-EHFW-171", "FC-EHFW-172", "FC-EHFW-174", "FC-EHFW-175", "FC-EHFW-176", "FC-EHFW-177", "FC-EHFW-178", "FC-EHFW-179", "FC-EHFW-180", "FC-EHRT-185", "FC-EHRT-186", "FC-EHRT-187", "FC-EHRT-188", "FC-EHRT-190", "FC-EHRT-191", "FC-EHRT-192", "FC-EHRT-193", "FC-EHRT-194", "FC-EHRT-195", "FC-EHRT-196", "FC-EHRT-197", "FC-EHRT-198", "FC-EHRT-199", "FC-EHRT-200", "FC-EHRT-201", "FC-EHRT-202", "FC-EHRT-203", "FC-EST-01", "FC-EST-02", "FC-EST-03", "FC-EST-04", "FC-EST-05", "FC-EST-06", "FC-EST-07", "FC-EST-09", "FC-EST-10", "FC-EST-11", "FC-EST-12", "FC-EST-13", "FC-EST-14", "FC-EST-15", "FC-EST-16", "FC-EST-18", "FC-EST-19", "FC-EST-20", "FC-EST-21", "FC-EST-22", "FC-EST-26", "FC-EST-28", "FC-EST-29", "FC-EPW-01", "FC-EPW-02", "FC-EPW-04", "FC-EPW-06", "FC-EPW-07", "FC-EPW-08", "FC-EPW-09", "FC-EPW-10", "FC-EPW-11", "FC-EPW-12", "FC-EPW-13", "FC-EPW-14", "FC-EPW-15", "FC-EPW-16", "FC-EPW-17", "FC-EPW-18", "FC-EPW-19", "FC-E1HFW-001", "FC-E1HFW-005", "FC-E1HFW-006", "FC-E1HFW-007", "FC-E1HFW-008", "FC-E1HFW-009", "FC-E1HFW-011", "FC-E1HFW-012", "FC-E1HFW-013", "FC-E1HFW-015", "FC-E1HFW-017", "FC-E1HFW-019", "FC-E1HFW-020", "FC-E1HFW-022", "FC-E1HFW-024", "FC-E1HFW-025", "FC-E1HFW-028", "FC-E1HFW-029", "FC-E1HFW-030", "FC-E1HFW-032", "FC-E1HFW-033", "FC-E1HFW-034", "FC-E1HFW-036", "FC-E1HFW-040", "FC-E1HFW-041", "FC-E1HFW-043", "FC-E1HFW-044", "FC-E1HFW-045", "FC-E1HFW-046", "FC-E1HFW-048", "FC-E1HFW-049", "FC-E1HFW-050", "FC-E1HFW-051", "FC-E1HFW-055", "FC-E1HFW-056", "FC-E1HFW-057", "FC-E1HFW-058", "FC-E1HFW-059", "FC-E1HFW-061", "FC-E1HFW-063", "FC-E1HFW-066", "FC-E1HFW-069", "FC-E1HFW-070", "FC-E1HFW-072", "FC-E1HFW-074", "FC-E1HFW-075", "FC-E1HFW-077", "FC-E1HFW-080", "FC-E1HFW-082", "FC-E1HFW-083", "FC-E1HFW-084", "FC-E1HFW-085", "FC-E1HFW-086", "FC-E1HFW-087", "FC-E1HFW-089", "FC-E1HFW-093", "FC-E1HFW-094", "FC-E1HFW-095", "FC-E1HFW-096", "FC-E1HFW-097", "FC-E1HFW-099", "FC-E1HFW-100", "FC-E1HFW-102", "FC-E1HFW-103", "FC-E1HFW-104", "FC-E1HFW-105", "FC-E1HFW-106", "FC-E1HFW-107", "FC-E1HFW-110", "FC-E1HFW-114", "FC-E1HFW-115", "FC-E1HFW-119", "FC-E1HFW-120", "FC-E1HFW-122", "FC-E1HFW-123", "FC-E1HFW-125", "FC-E1HFW-128", "FC-E1HFW-129", "FC-E1HFW-130", "FC-E1HFW-131", "FC-E1HFW-134", "FC-E1HFW-136", "FC-E1HFW-137", "FC-E1HFW-140", "FC-E1HFW-142", "FC-E1HFW-143", "FC-E1HFW-144", "FC-E1HFW-147", "FC-E1HFW-151", "FC-E1HFW-153", "FC-E1HFW-156", "FC-E1HFW-157", "FC-E1HFW-158", "FC-E1HFW-159", "FC-E1HFW-161", "FC-E1HFW-162", "FC-E1HFW-163", "FC-E1HFW-164", "FC-E1HFW-165", "FC-E1HFW-166", "FC-E1HFW-167", "FC-E1HFW-169", "FC-E1HFW-170", "FC-E1HFW-171", "FC-E1HFW-172", "FC-E1HFW-173", "FC-E1HFW-177", "FC-E1HFW-180", "FC-E1HFW-181", "FC-E1HFW-182", "FC-E1HFW-183", "FC-E1HFW-184", "FC-E1HFW-187", "FC-E1HFW-192", "FC-E1HFW-194", "FC-E1HFW-195", "FC-E1HFW-196", "FC-E1HFW-197", "FC-E1HFW-200", "FC-E1HFW-201", "FC-E1HFW-202", "FC-E1HFW-206", "FC-E1HFW-207", "FC-E1HFW-209", "FC-E1HFW-211", "FC-E1HFW-213", "FC-E1HFW-214", "FC-E1HFW-215", "FC-E1HFW-216", "FC-E1HFW-219", "FC-E1HFW-220", "FC-E1HFW-222", "FC-E1HFW-224", "FC-E1HFW-226", "FC-E1HFW-227", "FC-E1HFW-228", "FC-E1HFW-229", "FC-E1HFW-230", "FC-E1HFW-231", "FC-E1HFW-232", "FC-E1HFW-233", "FC-E1HFW-234", "FC-E1PH-001", "FC-E1PH-002", "FC-E1PH-003", "FC-E1PH-004", "FC-E1PH-005", "FC-E1PH-007", "FC-E1PH-008", "FC-E1PH-009", "FC-E1PH-010", "FC-E1PH-011", "FC-E1PH-013", "FC-E1PH-014", "FC-E1PH-016", "FC-E1PH-017", "FC-E1PH-018", "FC-E1PH-019", "FC-E1PH-020", "FC-E1PH-021", "FC-E1PH-022", "FC-E1PH-023", "FC-E1PH-024", "FC-E1PH-025", "FC-E1PH-026", "FC-E1PH-027", "FC-E1PH-028", "FC-E1PH-029", "FC-E1PH-031", "FC-E1PH-032", "FC-E1PH-033", "FC-E1PH-034", "FC-E1PH-035", "FC-E1PH-036", "FC-E1PH-037", "FC-E1PH-038", "FC-E1PH-039", "FC-E1PH-040", "FC-E1PH-041", "FC-E1PH-042", "FC-E1PH-043", "FC-E1PH-044", "FC-E1PH-045", "FC-E1PH-046", "FC-E1PH-048", "FC-E1PH-049", "FC-E1PH-050", "FC-E1PH-051", "FC-E1PH-053", "FC-E1PH-054", "FC-E1PH-055", "FC-E1PH-057", "FC-E1PH-058", "FC-E1PH-059", "FC-E1PH-060", "FC-E1PH-062", "FC-E1PH-063", "FC-E1PH-064", "FC-E1PH-065", "FC-E1PH-067", "FC-E1PH-068", "FC-E1PH-071", "FC-E1PH-072", "FC-E1PH-073", "FC-E1PH-075", "FC-E1PH-077", "FC-E1PH-079", "FC-E1PH-080", "FC-E1PH-082", "FC-E1PH-083", "FC-E1PH-084", "FC-E1PH-085", "FC-E1PH-086", "FC-E1PH-087", "FC-E1PH-092", "FC-E1PH-093", "FC-E1PH-094", "FC-E1PH-095", "FC-E1PH-096", "FC-E1PH-097", "FC-E1PH-098", "FC-E1PH-099", "FC-E1PH-101", "FC-E1PH-106", "FC-E1PH-107", "FC-E1PH-108", "FC-E1PH-109", "FC-E1PH-110", "FC-E1PH-111", "FC-E1PH-112", "FC-E1PH-113", "FC-E1PH-114", "FC-E1PH-115", "FC-E1PH-116", "FC-E1PH-117", "FC-E1PH-118", "FC-E1PH-119", "FC-E1PH-120", "FC-E1PH-121", "FC-E1PH-123", "FC-E1PH-124", "FC-E1PH-125", "FC-E1PH-126", "FC-E1PH-127", "FC-E1PH-128", "FC-E1PH-129", "FC-E1PH-130", "FC-E1PH-131", "FC-E1DIR-132", "FC-E1DIR-133", "FC-E1DIR-134", "FC-E1DIR-135", "FC-E1DIR-136", "FC-E1DIR-137", "FC-E1DIR-138", "FC-E1DIR-139", "FC-E1DIR-140", "FC-E1DIR-141", "FC-E1DIR-142", "FC-E1DIR-143", "FC-E1DIR-145", "FC-E1DIR-146", "FC-E1DIR-147", "FC-E1DIR-148", "FC-E1DIR-149", "FC-E1DIR-150", "FC-E1DIR-151", "FC-E1DIR-152", "FC-E1DIR-153", "FC-E1DIR-154", "FC-E1DIR-155", "FC-E1DIR-156", "FC-E1DIR-157", "FC-E2PH-002", "FC-E2PH-005", "FC-E2PH-006", "FC-E2PH-008", "FC-E2PH-009", "FC-E2PH-010", "FC-E2PH-011", "FC-E2PH-012", "FC-E2PH-013", "FC-E2PH-014", "FC-E2PH-015", "FC-E2PH-016", "FC-E2PH-018", "FC-E2PH-020", "FC-E2PH-023", "FC-E2PH-024", "FC-E2PH-026", "FC-E2PH-027", "FC-E2PH-028", "FC-E2PH-029", "FC-E2PH-030", "FC-E2PH-031", "FC-E2PH-032", "FC-E2PH-034", "FC-E2PH-035", "FC-E2PH-037", "FC-E2PH-038", "FC-E2PH-039", "FC-E2PH-040", "FC-E2PH-041", "FC-E2PH-042", "FC-E2PH-043", "FC-E2PH-044", "FC-E2PH-045", "FC-E2PH-046", "FC-E2PH-047", "FC-E2PH-048", "FC-E2PH-049", "FC-E2PH-050", "FC-E2PH-051", "FC-E2PH-052", "FC-E2PH-053", "FC-E2PH-054", "FC-E2PH-055", "FC-E2PH-056", "FC-E2PH-060", "FC-E2PH-061", "FC-E2PH-062", "FC-E2PH-063", "FC-E2PH-067", "FC-E2PH-068", "FC-E2PH-069", "FC-E2PH-070", "FC-E2PH-071", "FC-E2PH-072", "FC-E2PH-073", "FC-E2PH-074", "FC-E2PH-075", "FC-E2PH-076", "FC-E2PH-077", "FC-E2PH-078", "FC-E2PH-079", "FC-E2PH-080", "FC-E2PH-081", "FC-E2PH-082", "FC-E2PH-083", "FC-E2PH-086", "FC-E2PH-089", "FC-E2PH-092", "FC-E2PH-093", "FC-E2PH-094", "FC-E2PH-095", "FC-E2PH-096", "FC-E2PH-097", "FC-E2PH-098", "FC-E2PH-104", "FC-E2PH-108", "FC-E2PH-109", "FC-E2PH-111", "FC-E2PH-112", "FC-E2PH-113", "FC-E2PH-120", "FC-E2PH-121", "FC-E2PH-122", "FC-E2PH-123", "FC-E2PH-124", "FC-E2PH-130", "FC-E2PH-133", "FC-E2PH-134", "FC-E2PH-135", "FC-E2PH-137", "FC-E2PH-142", "FC-E2PH-143", "FC-E2PH-146", "FC-E2PH-147", "FC-E2PH-148", "FC-E2PH-149", "FC-E2PH-151", "FC-E2PH-152", "FC-E2PH-153", "FC-E2PH-154", "FC-E2PH-155", "FC-E2PH-156", "FC-E2PH-157", "FC-E2PH-159", "FC-E2PH-160", "FC-E2PH-161", "FC-E2PH-162", "FC-E2PH-163", "FC-E2PH-164", "FC-E2PH-166", "FC-E2PH-167", "FC-E2PH-169", "FC-E2PH-170", "FC-E2PH-171", "FC-E2PH-172", "FC-E2PH-173", "FC-E2PH-174", "FC-E2PH-175", "FC-E2PH-176", "FC-E2PH-177", "FC-E2PH-178", "FC-E2PH-179", "FC-E2PH-180", "FC-E2PH-182", "FC-E2PH-183", "FC-E2PH-184", "FC-E2PH-185", "FC-E2PH-186", "FC-E2PH-187", "FC-E2PH-188", "FC-E2PH-189", "FC-E2PH-190", "FC-E2PH-192", "FC-E2PH-193", "FC-E2PH-194", "FC-E2PH-195", "FC-E2PH-196", "FC-E2PH-197", "FC-E2PH-198", "FC-E2PH-199", "FC-E2PH-201", "FC-E2PH-203", "FC-E2PH-204", "FC-E2PH-205", "FC-E2PH-206", "FC-E2PH-208", "FC-E2PH-209", "FC-E2PH-210", "FC-E2PH-211", "FC-E2PH-214", "FC-E2PH-215", "FC-E2INF-216", "FC-E2INF-217", "FC-E2INF-218", "FC-E2PH-219", "FC-E2INF-220", "FC-E2INF-221", "FC-E2INF-222", "FC-E2INF-223", "FC-E2INF-224", "FC-E2INF-225", "FC-E2INF-226", "FC-E2INF-227", "FC-E2INF-228", "FC-E2PH-229", "FC-E2PH-230", "FC-E2INF-232", "FC-E2INF-233", "FC-E2INF-234", "FC-E2INF-235", "FC-E2INF-236", "FC-E6-001", "FC-E6-002", "FC-E6-003", "FC-E6-004", "FC-E6-005", "FC-E6-006", "FC-E6-007", "FC-E6-008", "FC-E6-009", "FC-E6-010", "FC-E6-011", "FC-E6-012", "FC-E6-013", "FC-E6-014", "FC-E6-015", "FC-E6-016", "FC-E6-017", "FC-E6-018", "FC-EIV-001", "FC-EIV-002", "FC-EIV-003", "FC-EIV-004", "FC-EIV-005", "FC-EIV-006", "FC-EIV-007", "FC-EIV-008", "FC-EIV-009", "FC-EIV-010", "FC-EIV-011", "FC-EIV-012", "FC-EIV-013", "FC-EIV-014", "FC-EIV-015", "FC-EIV-016", "FC-EIV-017", "FC-EIV-018", "FC-EIV-019", "FC-EIV-020", "FC-EIV-021", "FC-EIV-022", "FC-EIV-023", "FC-EIV-024", "FC-EIV-025", "FC-EIV-026", "FC-EIV-027", "FC-EIV-028", "FC-EIV-029", "FC-EIV-030", "FC-EIV-031", "FC-EIV-032", "FC-EIV-033", "FC-EIV-034", "FC-EIV-035", "FC-EIV-036", "FC-EIV-037", "FC-EIV-038", "FC-EIV-039", "FC-EIV-040", "FC-EIV-041", "FC-EIV-042", "FC-EIV-043", "FC-EIV-044", "FC-EIV-045", "FC-EHP-001", "FC-EHP-002", "FC-EHP-003", "FC-EHP-004", "FC-EHP-005", "FC-EHP-006", "FC-EHP-007", "FC-EHP-008", "FC-EHP-009", "FC-EHP-010", "FC-EHP-011", "FC-EHP-012", "FC-EHP-013", "FC-EHP-014", "FC-EHP-015", "FC-EHP-016", "FC-EHP-017", "FC-EHP-018", "FC-EHP-019", "FC-EHP-020", "FC-EHP-021", "FC-EHP-022", "FC-EHP-023", "FC-EHP-024", "FC-EHP-025", "FC-EHP-026", "FC-EHP-027", "FC-EHP-028", "FC-EPL-001", "FC-EPL-002", "FC-EPL-003", "FC-EPL-004", "FC-EPL-005", "FC-EPL-006", "FC-EPL-007", "FC-EPL-008", "FC-EPL-009", "FC-EPL-010", "FC-EPL-011", "FC-EPL-012", "FC-EPL-013", "FC-EPL-014", "FC-EPL-015", "FC-EPL-016", "FC-ECT-001", "FC-ECT-002", "FC-ECT-003", "FC-ECT-004", "FC-ECT-005", "FC-ECT-006", "FC-ECT-007", "FC-ECT-008", "FC-ECT-009", "FC-ECT-010", "FC-ECT-011", "FC-ECT-012", "FC-ECT-013", "FC-ECT-014", "FC-ECT-015", "FC-EAF-001", "FC-EAF-002", "FC-EAF-003", "FC-EAF-004", "FC-EAF-005", "FC-EAF-006", "FC-EAF-007", "FC-EAF-008", "FC-EAF-009", "FC-EAF-010", "FC-EAF-011", "FC-EAF-012", "FC-EAF-013", "FC-EAF-014", "FC-EAF-015", "FC-EAF-016", "FC-EAF-017", "FC-EAF-018", "TR-E-01", "TR-E-02", "TR-E-03", "TR-E-04", "TR-E-05", "TR-E-06", "TR-E-07", "TR-E-08", "TR-E-09", "TR-E-10", "TR-E-11", "TR-E-12", "TR-E-13", "TR-E-14", "TR-E-15", "TR-E-16", "TR-E-17", "TR-E-18", "TR-E-19", "TR-E-20", "KP-EN-001", "KP-EN-002", "KP-EN-003", "KP-EN-004", "KP-EN-005", "KP-EN-006", "KP-EN-007", "KP-EN-008", "KP-EN-009", "KP-EN-010", "KP-EN-011", "KP-EN-012", "KP-EN-021", "KP-EN-022", "KP-EN-023", "KP-EN-024", "KP-EN-025", "KP-EN-026", "KP-EN-027", "KP-EN-028", "KP-EN-029", "KP-EN-030", "KP-EN-031", "KP-EN-032", "KP-EN-033", "KP-EN-034", "KP-EN-035", "KP-EN-036", "KP-EST-001", "KP-EST-002", "KP-EST-003", "KP-EST-004", "KP-EST-005", "KP-EST-006", "KP-EST-007", "KP-EST-008", "KP-EWR-001", "KP-EWR-002", "KP-EWR-003", "KP-EWR-004", "KP-EWR-005", "KP-EWR-006", "KP-EWR-007", "FC-EDIR-001", "FC-EDIR-002", "FC-EDIR-003", "FC-EDIR-004"]}, "Chinese": {"total": 1067, "word": 1008, "concept": 45, "trap": 14, "file": "data/chinese.json", "ids": ["FC-C1-01", "FC-C1-02", "FC-C1-03", "FC-C1-04", "FC-C1-05", "FC-C1-06", "FC-C1-07", "FC-C1-08", "FC-C1-09", "FC-C1-10", "FC-C1-11", "FC-C1-12", "FC-C2-01", "FC-C2-02", "FC-C2-03", "FC-C2-04", "FC-C2-05", "FC-C2-06", "FC-C2-07", "FC-C2-08", "FC-C2-09", "FC-C2-10", "FC-C2-11", "FC-C2-12", "FC-C2-13", "FC-C2-14", "FC-C3-01", "FC-C3-02", "FC-C3-03", "FC-C3-04", "FC-C3-05", "FC-C3-06", "FC-C2-15", "FC-C2-16", "FC-C2-17", "FC-C2-18", "FC-C2-19", "FC-C2-20", "FC-C2-21", "FC-C2-22", "FC-C2-23", "FC-C2-24", "FC-C2-25", "FC-C2-26", "FC-CXJ-01", "FC-CXJ-02", "FC-CXJ-03", "FC-CXJ-04", "FC-CXJ-05", "FC-CXJ-06", "FC-CXJ-07", "FC-CXJ-08", "FC-CXJ-09", "FC-CXJ-10", "FC-CXJ-11", "FC-CXJ-12", "FC-CXJ-13", "FC-CXJ-14", "FC-CXJ-15", "FC-CXJ-16", "FC-CXJ-17", "FC-CXJ-18", "FC-CXJ-19", "FC-CXJ-20", "FC-CXJ-21", "FC-CXJ-22", "FC-CXJ-23", "FC-CXJ-24", "FC-CDY-01", "FC-CDY-02", "FC-CDY-03", "FC-CDY-04", "FC-CDY-05", "FC-CDY-06", "FC-CDY-07", "FC-CDY-08", "FC-CDY-09", "FC-CDY-10", "FC-CDY-11", "FC-CDY-12", "FC-CDY-13", "FC-CDY-14", "FC-CDY-15", "FC-CDY-16", "FC-CDY-17", "FC-CDY-18", "FC-C1W-001", "FC-C1W-002", "FC-C1W-003", "FC-C1W-004", "FC-C1W-005", "FC-C1W-006", "FC-C1W-007", "FC-C1W-008", "FC-C1W-009", "FC-C1W-010", "FC-C1W-011", "FC-C1W-012", "FC-C1W-013", "FC-C1W-014", "FC-C1W-015", "FC-C1W-016", "FC-C1W-017", "FC-C1W-018", "FC-C1W-019", "FC-C1W-020", "FC-C1W-021", "FC-C1W-022", "FC-C1W-023", "FC-C1W-024", "FC-C1W-025", "FC-C1W-026", "FC-C1W-027", "FC-C1W-028", "FC-C1W-029", "FC-C1W-030", "FC-C1W-031", "FC-C1W-032", "FC-C1W-033", "FC-C1W-034", "FC-C1W-035", "FC-C1W-036", "FC-C1W-037", "FC-C1W-038", "FC-C1W-039", "FC-C1W-040", "FC-C1W-041", "FC-C1W-042", "FC-C1W-043", "FC-C1W-044", "FC-C1W-045", "FC-C1W-046", "FC-C1W-047", "FC-C1W-048", "FC-C1W-049", "FC-C1W-050", "FC-C1W-051", "FC-C1W-052", "FC-C1W-053", "FC-C1W-054", "FC-C1W-055", "FC-C1W-056", "FC-C1W-057", "FC-C1W-058", "FC-C1W-059", "FC-C1W-060", "FC-C1W-061", "FC-C1W-062", "FC-C1W-063", "FC-C1W-064", "FC-C1W-065", "FC-C1W-066", "FC-C1W-067", "FC-C1W-068", "FC-C1W-069", "FC-C1W-070", "FC-C1W-071", "FC-C1W-072", "FC-C1W-073", "FC-C1W-074", "FC-C1W-075", "FC-C1W-076", "FC-C1W-077", "FC-C1W-078", "FC-C1W-079", "FC-C1W-080", "FC-C1W-081", "FC-C1W-082", "FC-C1W-083", "FC-C1W-084", "FC-C1W-085", "FC-C1W-086", "FC-C1W-087", "FC-C1W-088", "FC-C1W-089", "FC-C1W-090", "FC-C1W-091", "FC-C1W-092", "FC-C1W-093", "FC-C1W-094", "FC-C1W-095", "FC-C1W-096", "FC-C1W-097", "FC-C1W-098", "FC-C1W-099", "FC-C1W-100", "FC-C1W-101", "FC-C1W-102", "FC-C1W-103", "FC-C1W-104", "FC-C1W-105", "FC-C1W-106", "FC-C1W-107", "FC-C1W-108", "FC-C1W-109", "FC-C1W-110", "FC-C1W-111", "FC-C1W-112", "FC-C1W-113", "FC-C1W-114", "FC-C1W-115", "FC-C1W-116", "FC-C1W-117", "FC-C1W-118", "FC-C1W-119", "FC-C1W-120", "FC-C1W-121", "FC-C1W-122", "FC-C1W-123", "FC-C1W-124", "FC-C1W-125", "FC-C1W-126", "FC-C1W-127", "FC-C1W-128", "FC-C1W-129", "FC-C1W-130", "FC-C1W-131", "FC-C1W-132", "FC-C1W-133", "FC-C1W-134", "FC-C1W-135", "FC-C1W-136", "FC-C1W-137", "FC-C1W-138", "FC-C1W-139", "FC-C1W-140", "FC-C1W-142", "FC-C1W-143", "FC-C1W-144", "FC-C1W-145", "FC-C1W-146", "FC-C1W-147", "FC-C1W-148", "FC-C1W-149", "FC-C1W-150", "FC-C1W-151", "FC-C1W-152", "FC-C1W-153", "FC-C1W-154", "FC-C1W-155", "FC-C1W-156", "FC-C1W-157", "FC-C1W-158", "FC-C1W-159", "FC-C1W-160", "FC-C1W-161", "FC-C1W-162", "FC-C1W-163", "FC-C1W-164", "FC-C1W-165", "FC-C1W-166", "FC-C1W-167", "FC-C1W-168", "FC-C1W-169", "FC-C1W-170", "FC-C1W-171", "FC-C1W-172", "FC-C1W-173", "FC-C1W-174", "FC-C1W-175", "FC-C1W-176", "FC-C1W-177", "FC-C1W-178", "FC-C1W-179", "FC-C1W-180", "FC-C1W-181", "FC-C1W-182", "FC-C1W-183", "FC-C1W-184", "FC-C1W-185", "FC-C1W-186", "FC-C1W-187", "FC-C1W-188", "FC-C1W-189", "FC-C1W-190", "FC-C1W-191", "FC-C1W-192", "FC-C1W-193", "FC-C1W-194", "FC-C1W-195", "FC-C1W-196", "FC-C1W-197", "FC-C1W-198", "FC-C1W-199", "FC-C1W-200", "FC-C1W-201", "FC-C1W-202", "FC-C1W-203", "FC-C1W-204", "FC-C1W-205", "FC-C1W-206", "FC-C1W-207", "FC-C1W-208", "FC-C1W-209", "FC-C1W-210", "FC-C1W-211", "FC-C1W-212", "FC-C1W-213", "FC-C1W-214", "FC-C1W-215", "FC-C1W-216", "FC-C1W-217", "FC-C1W-218", "FC-C1W-219", "FC-C1W-220", "FC-C1W-221", "FC-C1W-222", "FC-C1W-223", "FC-C1W-224", "FC-C1W-225", "FC-C1W-226", "FC-C1W-227", "FC-C1W-228", "FC-C1W-229", "FC-C1W-230", "FC-C1W-231", "FC-C1W-232", "FC-C1W-233", "FC-C1W-234", "FC-C1W-235", "FC-C1W-236", "FC-C1W-237", "FC-C1W-238", "FC-C1W-239", "FC-C1W-240", "FC-C1W-241", "FC-C1W-242", "FC-C1W-243", "FC-C1W-244", "FC-C1W-245", "FC-C1W-246", "FC-C1W-247", "FC-C1W-248", "FC-C1W-249", "FC-C1W-250", "FC-C1W-251", "FC-C1W-252", "FC-C1W-253", "FC-C1W-254", "FC-C1W-255", "FC-C1W-256", "FC-C1W-257", "FC-C1W-258", "FC-C1W-259", "FC-C1W-260", "FC-C1W-261", "FC-C1W-262", "FC-C1W-263", "FC-C1W-264", "FC-C1W-265", "FC-C1W-266", "FC-C1W-267", "FC-C1W-268", "FC-C1W-269", "FC-C1W-270", "FC-C1W-271", "FC-C1W-272", "FC-C1W-273", "FC-C1W-274", "FC-C1W-275", "FC-C1W-276", "FC-C1W-277", "FC-C1W-278", "FC-C1W-279", "FC-C1W-280", "FC-C1W-281", "FC-C1W-282", "FC-C1W-283", "FC-C1W-284", "FC-C1W-285", "FC-C1W-286", "FC-C1W-287", "FC-C1W-288", "FC-C1W-289", "FC-C1W-290", "FC-C1W-291", "FC-C1W-292", "FC-C1W-293", "FC-C1W-294", "FC-C1W-295", "FC-C1W-296", "FC-C1W-297", "FC-C1W-298", "FC-C1W-299", "FC-C1W-300", "FC-C1W-301", "FC-C1P-01", "FC-C1P-02", "FC-C1P-03", "FC-C1P-04", "FC-C1P-05", "FC-C1P-06", "FC-C1P-07", "FC-C1P-08", "FC-C1P-09", "FC-C1P-10", "FC-C1P-11", "FC-C1P-12", "FC-C1P-13", "FC-C1ANT-14", "FC-C1ANT-15", "FC-C1ANT-16", "FC-C1ANT-17", "FC-C1ANT-18", "FC-C1ANT-19", "FC-C1ANT-20", "FC-C1ANT-21", "FC-C1ANT-22", "FC-C1ANT-23", "FC-C1ANT-24", "FC-C1ANT-25", "FC-C1ANT-26", "FC-C1ANT-27", "FC-C1ANT-28", "FC-C1ANT-29", "FC-C1ANT-30", "FC-C1ANT-31", "FC-C1ANT-32", "FC-C1ANT-33", "FC-C1ANT-34", "FC-C1ANT-35", "FC-C1ANT-36", "FC-C1ANT-37", "FC-C2W-001", "FC-C2W-003", "FC-C2W-004", "FC-C2W-005", "FC-C2W-006", "FC-C2W-007", "FC-C2W-008", "FC-C2W-009", "FC-C2W-010", "FC-C2W-011", "FC-C2W-012", "FC-C2W-013", "FC-C2W-014", "FC-C2W-017", "FC-C2W-020", "FC-C2W-021", "FC-C2W-025", "FC-C2W-026", "FC-C2W-027", "FC-C2W-028", "FC-C2W-029", "FC-C2W-030", "FC-C2W-031", "FC-C2W-032", "FC-C2W-034", "FC-C2W-035", "FC-C2W-036", "FC-C2W-037", "FC-C2W-038", "FC-C2W-039", "FC-C2W-040", "FC-C2W-041", "FC-C2W-045", "FC-C2W-046", "FC-C2W-047", "FC-C2W-048", "FC-C2W-049", "FC-C2W-050", "FC-C2W-051", "FC-C2W-052", "FC-C2W-053", "FC-C2W-054", "FC-C2W-055", "FC-C2W-056", "FC-C2W-057", "FC-C2W-058", "FC-C2W-059", "FC-C2W-060", "FC-C2W-061", "FC-C2W-062", "FC-C2W-063", "FC-C2W-064", "FC-C2W-065", "FC-C2W-066", "FC-C2W-067", "FC-C2W-068", "FC-C2W-069", "FC-C2W-070", "FC-C2W-071", "FC-C2W-072", "FC-C2W-073", "FC-C2W-074", "FC-C2W-075", "FC-C2W-076", "FC-C2W-078", "FC-C2W-079", "FC-C2W-081", "FC-C2W-082", "FC-C2W-084", "FC-C2W-086", "FC-C2W-087", "FC-C2W-088", "FC-C2W-090", "FC-C2W-091", "FC-C2W-092", "FC-C2W-097", "FC-C2W-098", "FC-C2W-099", "FC-C2W-100", "FC-C2W-101", "FC-C2W-102", "FC-C2W-104", "FC-C2W-105", "FC-C2W-106", "FC-C2W-107", "FC-C2W-108", "FC-C2W-111", "FC-C2W-112", "FC-C2W-113", "FC-C2W-114", "FC-C2W-116", "FC-C2W-118", "FC-C2W-119", "FC-C2W-120", "FC-C2W-121", "FC-C2W-122", "FC-C2W-123", "FC-C2W-124", "FC-C2W-125", "FC-C2W-126", "FC-C2W-127", "FC-C2W-128", "FC-C2W-129", "FC-C2W-130", "FC-C2W-131", "FC-C2W-133", "FC-C2W-134", "FC-C2W-135", "FC-C2W-136", "FC-C2W-137", "FC-C2W-139", "FC-C2W-140", "FC-C2W-141", "FC-C2W-142", "FC-C2W-143", "FC-C2W-144", "FC-C2W-145", "FC-C2W-147", "FC-C2W-149", "FC-C2W-151", "FC-C2W-153", "FC-C2W-154", "FC-C2W-155", "FC-C2W-156", "FC-C2W-157", "FC-C2W-158", "FC-C2W-159", "FC-C2W-160", "FC-C2W-161", "FC-C2W-162", "FC-C2W-163", "FC-C2W-164", "FC-C2W-166", "FC-C2W-167", "FC-C2W-168", "FC-C2W-169", "FC-C2W-170", "FC-C2W-171", "FC-C2W-172", "FC-C2W-173", "FC-C2W-174", "FC-C2W-175", "FC-C2W-176", "FC-C2W-177", "FC-C2W-178", "FC-C2W-179", "FC-C2W-180", "FC-C2W-181", "FC-C2W-183", "FC-C2W-184", "FC-C2W-185", "FC-C2W-186", "FC-C2W-187", "FC-C2W-188", "FC-C2W-189", "FC-C2W-190", "FC-C2W-191", "FC-C2W-192", "FC-C2W-193", "FC-C2W-194", "FC-C2W-195", "FC-C2W-196", "FC-C2W-197", "FC-C2W-198", "FC-C2W-199", "FC-C2W-200", "FC-C2W-201", "FC-C2W-202", "FC-C2W-204", "FC-C2W-207", "FC-C2W-208", "FC-C2W-209", "FC-C2W-210", "FC-C2W-211", "FC-C2W-212", "FC-C2W-213", "FC-C2W-214", "FC-C2W-215", "FC-C2W-216", "FC-C2W-219", "FC-C2W-220", "FC-C2RJ-38", "FC-C2RJ-39", "FC-C2RJ-40", "FC-C2RJ-41", "FC-C2RJ-42", "FC-C2RJ-43", "FC-C2RJ-44", "FC-C2RJ-45", "FC-CMW-001", "FC-CMW-002", "FC-CMW-003", "FC-CMW-004", "FC-CMW-005", "FC-CMW-006", "FC-CMW-007", "FC-CMW-008", "FC-CMW-009", "FC-CMW-010", "FC-CMW-011", "FC-CMW-012", "FC-CMW-013", "FC-CMW-014", "FC-CMW-015", "FC-CMW-016", "FC-CMW-017", "FC-CMW-018", "FC-CMW-019", "FC-CMW-020", "FC-CMW-021", "FC-CMW-022", "FC-CMW-023", "FC-CMW-024", "FC-CMW-025", "FC-CMW-026", "FC-CMW-027", "FC-CMW-028", "FC-CMW-029", "FC-CMW-030", "FC-CMW-031", "FC-CMW-032", "FC-CID-001", "FC-CID-002", "FC-CID-003", "FC-CID-004", "FC-CID-005", "FC-CID-006", "FC-CID-007", "FC-CID-008", "FC-CID-009", "FC-CID-010", "FC-CID-011", "FC-CID-012", "FC-CID-013", "FC-CID-014", "FC-CID-015", "FC-CID-016", "FC-CID-017", "FC-CID-018", "FC-CID-019", "FC-CID-020", "FC-CID-021", "FC-CID-022", "FC-CID-023", "FC-CID-024", "FC-CID-025", "FC-CID-026", "FC-CID-027", "FC-CID-028", "FC-CID-029", "FC-CID-030", "FC-CID-031", "FC-CID-032", "FC-CID-033", "FC-CID-034", "FC-CID-035", "FC-CID-036", "FC-CID-037", "FC-CID-038", "FC-CID-039", "FC-CID-040", "FC-CID-041", "FC-CID-042", "FC-CID-043", "FC-CID-044", "FC-CID-045", "FC-CID-046", "FC-CID-047", "FC-CID-048", "FC-CID-049", "FC-CID-050", "FC-CID-051", "FC-CID-052", "FC-CID-053", "FC-CID-054", "FC-CID-055", "FC-CID-056", "FC-CID-057", "FC-CID-058", "FC-CSA-001", "FC-CSA-002", "FC-CSA-003", "FC-CSA-004", "FC-CSA-005", "FC-CSA-006", "FC-CSA-007", "FC-CSA-008", "FC-CSA-009", "FC-CSA-010", "FC-CSA-011", "FC-CSA-012", "FC-CSA-013", "FC-CSA-014", "FC-CSA-015", "FC-CSA-016", "FC-CSA-017", "FC-CSA-018", "FC-CSA-019", "FC-CSA-020", "FC-CSA-021", "FC-CSA-022", "FC-CSA-023", "FC-CSA-024", "FC-CSA-025", "FC-CSA-026", "FC-CSA-027", "FC-CSA-028", "FC-CSA-029", "FC-CSA-030", "FC-CCL-001", "FC-CCL-002", "FC-CCL-003", "FC-CCL-004", "FC-CCL-005", "FC-CCL-006", "FC-CCL-007", "FC-CCL-008", "FC-CCL-009", "FC-CCL-010", "FC-CCL-011", "FC-CCL-012", "FC-CCL-013", "FC-CCL-014", "FC-CCL-015", "FC-CCL-016", "FC-CCL-017", "FC-CCL-018", "FC-CCL-019", "FC-CRD-001", "FC-CRD-002", "FC-CRD-003", "FC-CRD-004", "FC-CRD-005", "FC-CRD-006", "FC-CRD-007", "FC-CRD-008", "FC-CRD-009", "FC-CRD-010", "FC-CRD-011", "FC-CRD-012", "FC-CRD-013", "FC-CRD-014", "FC-CRD-015", "FC-CRD-016", "FC-CRD-017", "FC-CRD-018", "FC-CRD-019", "FC-CRD-020", "FC-CRD-021", "FC-C2B-001", "FC-C2B-002", "FC-C2B-003", "FC-C2B-004", "FC-C2B-005", "FC-C2B-006", "FC-C2B-007", "FC-C2B-008", "FC-C2B-009", "FC-C2B-010", "FC-C2B-011", "FC-C2B-012", "FC-C2B-013", "FC-C2B-014", "FC-C2B-015", "FC-C2B-016", "FC-C2B-017", "FC-C2B-018", "FC-C2B-019", "FC-C2B-020", "FC-C2B-021", "FC-C2B-022", "FC-C2B-023", "FC-C2B-024", "FC-C2B-025", "FC-C2B-026", "FC-C2B-027", "FC-C2B-028", "FC-C2B-029", "FC-C2B-030", "FC-C2B-031", "FC-C2B-032", "FC-C2B-033", "FC-C2B-034", "FC-C2B-035", "FC-C2B-036", "FC-C2B-037", "FC-C2B-038", "FC-C2B-039", "TR-C-01", "TR-C-02", "TR-C-03", "TR-C-04", "TR-C-05", "TR-C-06", "TR-C-07", "TR-C-08", "TR-C-09", "TR-C-10", "TR-C-11", "TR-C-12", "TR-C-13", "TR-C-14", "KP-CH-001", "KP-CH-002", "KP-CH-003", "KP-CH-004", "KP-CH-005", "KP-CH-006", "KP-CH-007", "KP-CH-008", "KP-CH-009", "KP-CH-010", "KP-CH-011", "KP-CH-012", "KP-CH-013", "KP-CH-014", "KP-CH-015", "KP-CH-016", "KP-CH-017", "KP-CH-018", "KP-CH-019", "KP-CH-020", "KP-CH-021", "KP-CH-022", "KP-CH-023", "KP-CH-024", "KP-CH-025", "KP-CH-026", "KP-CH-027", "KP-CH-028", "KP-CH-029", "KP-CH-030", "KP-CH-031", "FC-C2R-001", "FC-C2W-002", "FC-C2W-015", "FC-C2R-002", "FC-C2R-003", "FC-C2R-004", "FC-C2R-005", "FC-C2R-006", "FC-C2R-007", "FC-C2R-008", "FC-C2R-009", "FC-C2W-016", "FC-C2W-018", "FC-C2W-019", "FC-C2W-022", "FC-C2W-023", "FC-C2R-010", "FC-C2R-011", "FC-C2R-012", "FC-C2R-013", "FC-C2R-014", "FC-C2R-015", "FC-C2R-016", "FC-C2R-017", "FC-C2R-018", "FC-C2R-019", "FC-C2R-020", "FC-C2R-021", "FC-C2R-022", "FC-C2W-024", "FC-C2W-033", "FC-C2W-042", "FC-C2R-023", "FC-C2R-024", "FC-C2R-025", "FC-C2W-043", "FC-C2W-044", "FC-C2W-077", "FC-C2R-026", "FC-C2R-027", "FC-C2R-028", "FC-C2R-029", "FC-C2R-030", "FC-C2R-031", "FC-C2W-080", "FC-C2W-083", "FC-C2R-032", "FC-C2R-033", "FC-C2R-034", "FC-C2R-035", "FC-C2R-036", "FC-C2W-085", "FC-C2W-089", "FC-C2R-037", "FC-C2R-038", "FC-C2R-039", "FC-C2R-040", "FC-C2R-041", "FC-C2R-042", "FC-C2R-043", "FC-C2W-093", "FC-C2W-094", "FC-C2R-044", "FC-C2R-045", "FC-C2R-046", "FC-C2R-047", "FC-C2R-048", "FC-C2R-049", "FC-C2R-050", "FC-C2R-051", "FC-C2W-095", "FC-C2W-096", "FC-C2W-103", "FC-C2R-052", "FC-C2R-053", "FC-C2R-054", "FC-C2R-055", "FC-C2R-056", "FC-C2R-057", "FC-C2R-058", "FC-C2W-109", "FC-C2W-110", "FC-C2W-115", "FC-C2R-059", "FC-C2W-117", "FC-C2R-060", "FC-C2R-061", "FC-C2R-062", "FC-C2R-063", "FC-C2R-064", "FC-C2R-065", "FC-C2R-066", "FC-C2W-132", "FC-C2R-067", "FC-C2R-068", "FC-C2R-069", "FC-C2R-070", "FC-C2R-071", "FC-C2R-072", "FC-C2R-073", "FC-C2W-138", "FC-C2W-146", "FC-C2R-074", "FC-C2R-075", "FC-C2R-076", "FC-C2R-077", "FC-C2R-078", "FC-C2R-079", "FC-C2R-080", "FC-C2W-148", "FC-C2W-150", "FC-C2R-081", "FC-C2R-082", "FC-C2R-083", "FC-C2R-084", "FC-C2R-085", "FC-C2R-086", "FC-C2R-087", "FC-C2R-088", "FC-C2W-152", "FC-C2W-165", "FC-C2R-089", "FC-C2R-090", "FC-C2R-091", "FC-C2R-092", "FC-C2R-093", "FC-C2R-094", "FC-C2R-095", "FC-C2W-182", "FC-C2W-203", "FC-C2W-205", "FC-C2R-096", "FC-C2R-097", "FC-C2R-098", "FC-C2R-099", "FC-C2R-100", "FC-C2R-101", "FC-C2R-102", "FC-C2R-103", "FC-C2R-104", "FC-C2W-206", "FC-C2W-217", "FC-C2R-105", "FC-C2R-106", "FC-C2R-107", "FC-C2R-108", "FC-C2W-218", "FC-C2W-221", "FC-C2R-109", "FC-C2R-110", "FC-C2W-222", "FC-C2W-223", "FC-C2W-224", "FC-C1R-001", "FC-C1R-002", "FC-C1R-003", "FC-C1R-004", "FC-C1R-005", "FC-C1R-006", "FC-C1R-007", "FC-C1R-008", "FC-C1R-009", "FC-C1R-010", "FC-C1R-011", "FC-C1R-012", "FC-C1R-013", "FC-C1R-014", "FC-C1R-015", "FC-C1R-016", "FC-C1R-017", "FC-C1R-018", "FC-C1R-019", "FC-C1R-020", "FC-C1R-021", "FC-C1R-022", "FC-C1R-023", "FC-C1R-024", "FC-C1R-025", "FC-C1R-026", "FC-C1R-027", "FC-C1R-028", "FC-C1R-029", "FC-C1R-030", "FC-C1R-031", "FC-C1R-032", "FC-C1R-033", "FC-C1R-034", "FC-C1R-035", "FC-C1R-036", "FC-C1R-037", "FC-C1R-038", "FC-C1R-039", "FC-C1R-040", "FC-C1R-041", "FC-C1R-042", "FC-C1R-043", "FC-C1R-044", "KP-ZPM-001", "KP-ZPM-002", "KP-ZPM-003", "KP-ZPM-004", "KP-ZPM-005", "KP-ZPM-006", "KP-ZPM-007", "KP-ZPM-008", "KP-ZPM-009", "KP-ZPM-010", "KP-ZPM-011", "KP-ZPM-012", "KP-ZPM-013", "KP-ZPM-014"]}, "Math": {"total": 136, "word": 87, "concept": 33, "trap": 16, "file": "data/math.json", "ids": ["FC-M-01", "FC-M-02", "FC-M-03", "FC-M-04", "FC-M-05", "FC-M-06", "FC-M-07", "FC-M-08", "FC-M-09", "FC-M-10", "FC-M-11", "FC-M-12", "FC-M-13", "FC-M-14", "FC-M-15", "FC-M-16", "FC-M-17", "FC-M-18", "FC-MV-001", "FC-MV-002", "FC-MV-003", "FC-MV-004", "FC-MV-005", "FC-MV-006", "FC-MV-007", "FC-MV-008", "FC-MV-009", "FC-MV-010", "FC-MV-011", "FC-MV-012", "FC-MV-013", "FC-MV-014", "FC-MV-015", "FC-MV-016", "FC-MV-017", "FC-MV-018", "FC-MV-019", "FC-MV-020", "FC-MV-021", "FC-MV-022", "FC-MV-023", "FC-MV-024", "FC-MV-025", "FC-MV-026", "FC-MV-027", "FC-MV-028", "FC-MV-029", "FC-MV-030", "FC-MV-031", "FC-MV-033", "FC-MV-034", "FC-MV-035", "FC-MV-036", "FC-MV-037", "FC-MV-038", "FC-MV-039", "FC-MV-040", "FC-MV-041", "FC-MV-042", "FC-MV-043", "FC-MV-044", "FC-MV-045", "FC-MV-046", "FC-MV-047", "FC-MV-049", "FC-MV-050", "FC-MV-051", "FC-MV-052", "FC-MV-053", "FC-MV-054", "FC-M1-01", "FC-M1-03", "FC-M1-05", "FC-M1-07", "FC-M1-08", "FC-M1-09", "FC-M1-10", "FC-M1-12", "FC-M1-13", "FC-M1-14", "FC-M1-15", "FC-M1-17", "FC-M1-18", "FC-M1-21", "FC-M1-23", "FC-M1-24", "FC-M1-25", "TR-M-01", "TR-M-02", "TR-M-03", "TR-M-04", "TR-M-05", "TR-M-06", "TR-M-07", "TR-M-08", "TR-M-09", "TR-M-10", "TR-M-11", "TR-M-12", "TR-M-13", "TR-M-14", "TR-M-15", "TR-M-16", "KP-MA-001", "KP-MA-002", "KP-MA-003", "KP-MA-004", "KP-MA-005", "KP-MA-006", "KP-MA-007", "KP-MA-008", "KP-MA-009", "KP-MA-010", "KP-MA-011", "KP-MA-012", "KP-MA-013", "KP-MA-014", "KP-MA-015", "KP-MA-016", "KP-MA-017", "KP-MA-018", "KP-MA-019", "KP-MA-020", "KP-MA-021", "KP-MA-022", "KP-MA-023", "KP-MA-024", "KP-MA-025", "KP-MA-026", "KP-MA-027", "KP-MTH-001", "KP-MTH-002", "KP-MTH-003", "KP-MTH-004", "KP-MTH-005", "KP-MTH-006"]}, "Science": {"total": 151, "word": 107, "concept": 32, "trap": 12, "file": "data/science.json", "ids": ["FC-S-01", "FC-S-02", "FC-S-03", "FC-S-04", "FC-S-05", "FC-S-06", "FC-S-07", "FC-S-08", "FC-S-09", "FC-S-10", "FC-S-11", "FC-S-12", "FC-S-13", "FC-S-14", "FC-S-15", "FC-S-16", "FC-S-17", "FC-S-18", "FC-S-19", "FC-SV-001", "FC-SV-002", "FC-SV-003", "FC-SV-004", "FC-SV-005", "FC-SV-006", "FC-SV-007", "FC-SV-008", "FC-SV-009", "FC-SV-010", "FC-SV-011", "FC-SV-013", "FC-SV-014", "FC-SV-015", "FC-SV-016", "FC-SV-017", "FC-SV-018", "FC-SV-019", "FC-SV-020", "FC-SV-021", "FC-SV-022", "FC-SV-023", "FC-SV-024", "FC-SV-025", "FC-SV-026", "FC-SV-027", "FC-SV-028", "FC-SV-029", "FC-SV-030", "FC-SV-031", "FC-SV-032", "FC-SV-033", "FC-SV-034", "FC-SV-035", "FC-SV-036", "FC-SV-038", "FC-SV-039", "FC-SV-040", "FC-SV-041", "FC-SV-042", "FC-SV-043", "FC-SV-045", "FC-SV-046", "FC-SV-047", "FC-SV-048", "FC-SV-049", "FC-SV-050", "FC-SV-051", "FC-SV-052", "FC-SV-053", "FC-SV-054", "FC-SV-055", "FC-SV-056", "FC-SV-057", "FC-SV-058", "FC-SV-059", "FC-SV-060", "FC-SV-061", "FC-SV-062", "FC-SV-063", "FC-SV-064", "FC-SV-065", "FC-SV-066", "FC-SV-067", "FC-SV-068", "FC-SV-069", "FC-SV-070", "FC-S1-01", "FC-S1-02", "FC-S1-03", "FC-S1-04", "FC-S1-05", "FC-S1-06", "FC-S1-07", "FC-S1-08", "FC-S1-09", "FC-S1-10", "FC-S1-11", "FC-S1-12", "FC-S1-13", "FC-S1-14", "FC-S1-15", "FC-S1-16", "FC-S1-17", "FC-S1-19", "FC-S1-20", "FC-S1-21", "FC-S1-22", "TR-S-01", "TR-S-02", "TR-S-03", "TR-S-04", "TR-S-05", "TR-S-06", "TR-S-07", "TR-S-08", "TR-S-09", "TR-S-10", "TR-S-11", "TR-S-12", "KP-SC-001", "KP-SC-002", "KP-SC-003", "KP-SC-004", "KP-SC-005", "KP-SC-006", "KP-SC-007", "KP-SC-008", "KP-SC-009", "KP-SC-010", "KP-SC-011", "KP-SC-012", "KP-SC-013", "KP-SC-014", "KP-SC-015", "KP-SC-016", "KP-SC-017", "KP-SC-018", "KP-SC-019", "KP-SC-020", "KP-SC-021", "KP-SC-022", "KP-SC-023", "KP-SC-024", "KP-SC-025", "KP-SC-026", "KP-SC-027", "KP-SCI-001", "KP-SCI-002", "KP-SCI-003", "KP-SCI-004", "KP-SCI-005"]}, "SS": {"total": 96, "word": 68, "concept": 18, "trap": 10, "file": "data/ss.json", "ids": ["FC-SS-01", "FC-SS-02", "FC-SS-03", "FC-SS-04", "FC-SS-05", "FC-SS-06", "FC-SS-07", "FC-SS-08", "FC-SS-09", "FC-SS-10", "FC-SS-11", "FC-SS-12", "FC-SS-13", "FC-SS-14", "FC-SS-15", "FC-SS-16", "FC-SSV-01", "FC-SSV-02", "FC-SSV-03", "FC-SSV-04", "FC-SSV-05", "FC-SSV-06", "FC-SSV-07", "FC-SSV-08", "FC-SSV-09", "FC-SSV-10", "FC-SSV-11", "FC-SSV-12", "FC-SSV-13", "FC-SSV-14", "FC-SSV-15", "FC-SSV-16", "FC-SSV-17", "FC-SSV-19", "FC-SSV-20", "FC-SSV-21", "FC-SSV-22", "FC-SSV-23", "FC-SSV-24", "FC-SSV-25", "FC-SSV-26", "FC-SSV-27", "FC-SSV-28", "FC-SSV-29", "FC-SSV-30", "FC-SSV-31", "FC-SSV-32", "FC-SSV-33", "FC-SS1-01", "FC-SS1-02", "FC-SS1-03", "FC-SS1-04", "FC-SS1-05", "FC-SS1-06", "FC-SS1-07", "FC-SS1-09", "FC-SS1-10", "FC-SS1-13", "FC-SS1-14", "FC-SS1-15", "FC-SS1-17", "FC-SS1-18", "FC-SS1-19", "FC-SS1-20", "FC-SS1-22", "FC-SS1-24", "FC-SS1-25", "FC-SS1-26", "TR-SS-01", "TR-SS-02", "TR-SS-03", "TR-SS-04", "TR-SS-05", "TR-SS-06", "TR-SS-07", "TR-SS-08", "TR-SS-09", "TR-SS-10", "KP-SS-001", "KP-SS-002", "KP-SS-003", "KP-SS-004", "KP-SS-005", "KP-SS-006", "KP-SS-007", "KP-SS-008", "KP-SS-009", "KP-SS-010", "KP-SS-011", "KP-SS-012", "KP-SS-013", "KP-SS-014", "KP-SS-015", "KP-SS-016", "KP-SST-001", "KP-SST-002"]}};
-const SUBJECT_CONFIG = [
-  { key: 'English', title: 'English', icon: '📘', color: 'var(--en)', bg: 'var(--en-bg)' },
-  { key: 'Chinese', title: 'Chinese', icon: '🏮', color: 'var(--zh)', bg: 'var(--zh-bg)' },
-  { key: 'Math', title: 'Math', icon: '📐', color: 'var(--math)', bg: 'var(--math-bg)' },
-  { key: 'Science', title: 'Science', icon: '🔬', color: 'var(--sci)', bg: 'var(--sci-bg)' },
-  { key: 'SS', title: 'Social Studies', icon: '🌍', color: 'var(--ss)', bg: 'var(--ss-bg)' }
-];
-const TYPE_LABELS = { ALL: 'All Types', word: 'Words', concept: 'Concepts', trap: 'Traps' };
-const STORAGE_KEY = 'austin_fc_progress_v1';
-const MAX_HISTORY = 100;
-
-const $ = id => document.getElementById(id);
-let progress = {};
-try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { progress = {}; }
-function saveProgress() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {} }
-
-let deckCache = {};
-let currentCards = [];
-let cardMap = Object.create(null);
-let historyStack = [];
-let pinnedCardId = null;
-
-let state = {
-  subject: 'English',
-  type: 'ALL',
-  deck: 'ALL',
-  status: 'all',
-  query: '',
-  shuffled: false,
-  index: 0,
-  flipped: false
-};
-let filtered = [];
-
-let toastTimer = null;
-function showToast(msg) {
-  const el = $('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
-}
-
-function renderHome() {
-  let grandTotal = 0, grandGood = 0, grandAgain = 0;
-  const grid = $('subjectGrid');
-  grid.innerHTML = '';
-
-  for (const cfg of SUBJECT_CONFIG) {
-    const m = SUBJECT_META[cfg.key];
-    let g = 0, a = 0;
-    for (const id of m.ids) {
-      if (progress[id] === 'good') g++;
-      else if (progress[id] === 'again') a++;
-    }
-    grandTotal += m.total;
-    grandGood += g;
-    grandAgain += a;
-    const pct = m.total ? Math.round((g / m.total) * 100) : 0;
-
-    const card = document.createElement('div');
-    card.className = 'subj-card';
-    card.innerHTML = `
-      <div class="subj-top">
-        <div class="subj-icon" style="background:${cfg.bg};color:${cfg.color};">${cfg.icon}</div>
-        <span class="subj-count">${m.total.toLocaleString()} cards</span>
-      </div>
-      <div>
-        <h3 class="subj-title">${cfg.title}</h3>
-        <div class="subj-sub">${m.word} Words · ${m.concept} Concepts · ${m.trap} Traps</div>
-      </div>
-      <div class="mini-bar"><div class="mini-fill" style="width:${pct}%;background:${cfg.color};"></div></div>
-      <div class="subj-foot">
-        <span>${pct}% mastered (${g})</span>
-        <span style="color:${a ? 'var(--again)' : 'var(--muted)'};">${a} to review</span>
-      </div>
-    `;
-    card.onclick = () => openSubject(cfg.key);
-    grid.appendChild(card);
-  }
-  $('sumTotal').textContent = grandTotal.toLocaleString();
-  $('sumGood').textContent = grandGood.toLocaleString();
-  $('sumAgain').textContent = grandAgain.toLocaleString();
-}
-
-function histKey(subj) { return `austin_fc_history_${subj.toLowerCase()}_v1`; }
-function loadHistory(subj) {
-  try { historyStack = JSON.parse(localStorage.getItem(histKey(subj)) || '[]'); } catch (e) { historyStack = []; }
-}
-function saveHistory() {
-  try { localStorage.setItem(histKey(state.subject), JSON.stringify(historyStack.slice(-MAX_HISTORY))); } catch (e) {}
-}
-
-async function openSubject(subj) {
-  state.subject = subj;
-  state.type = 'ALL';
-  state.deck = 'ALL';
-  state.status = 'all';
-  state.query = '';
-  state.index = 0;
-  state.flipped = false;
-  $('searchInput').value = '';
-  document.querySelectorAll('.stab').forEach(b => b.classList.toggle('active', b.dataset.status === 'all'));
-
-  if (!deckCache[subj]) {
-    showToast(`Loading ${subj}...`);
-    const res = await fetch(SUBJECT_META[subj].file);
-    deckCache[subj] = await res.json();
-  }
-  currentCards = deckCache[subj];
-  cardMap = Object.create(null);
-  for (const c of currentCards) cardMap[c.id] = c;
-  loadHistory(subj);
-
-  const cfg = SUBJECT_CONFIG.find(x => x.key === subj);
-  $('studyTitle').textContent = cfg ? cfg.title : subj;
-  $('homeView').style.display = 'none';
-  $('studyView').style.display = 'flex';
-  renderTypes();
-  renderDecks();
-  applyFilter();
-}
-
-function goHome() {
-  window.speechSynthesis && window.speechSynthesis.cancel();
-  $('studyView').style.display = 'none';
-  $('homeView').style.display = 'block';
-  renderHome();
-}
-
-function renderTypes() {
-  const counts = { ALL: currentCards.length, word: 0, concept: 0, trap: 0 };
-  for (const c of currentCards) counts[c.type] = (counts[c.type] || 0) + 1;
-  const bar = $('typeBar');
-  bar.innerHTML = '';
-  for (const t of ['ALL', 'word', 'concept', 'trap']) {
-    const btn = document.createElement('button');
-    btn.className = 'tpill' + (state.type === t ? ' active' : '');
-    const icon = t === 'word' ? '🔤 ' : t === 'concept' ? '📘 ' : t === 'trap' ? '⚠️ ' : '';
-    btn.textContent = `${icon}${TYPE_LABELS[t]} ${counts[t] || 0}`;
-    btn.onclick = () => {
-      state.type = t; state.deck = 'ALL'; state.index = 0; state.flipped = false;
-      renderTypes(); renderDecks(); applyFilter();
-    };
-    bar.appendChild(btn);
-  }
-}
-
-function renderDecks() {
-  const sel = $('deckSelect');
-  const set = new Set();
-  for (const c of currentCards) {
-    if (state.type !== 'ALL' && c.type !== state.type) continue;
-    if (c.deck) set.add(c.deck);
-  }
-  const decks = Array.from(set);
-  sel.innerHTML = `<option value="ALL">All decks (${decks.length})</option>`;
-  for (const d of decks) {
-    const opt = document.createElement('option');
-    opt.value = d; opt.textContent = d;
-    if (d === state.deck) opt.selected = true;
-    sel.appendChild(opt);
-  }
-}
-
-function basePool() {
-  const q = state.query.trim().toLowerCase();
-  return currentCards.filter(c => {
-    if (state.type !== 'ALL' && c.type !== state.type) return false;
-    if (state.deck !== 'ALL' && c.deck !== state.deck) return false;
-    if (q) {
-      const hay = `${c.front} ${c.chunk || ''} ${c.back} ${c.explain || ''} ${c.example || ''} ${c.tip || ''} ${c.deck || ''} ${c.id}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-}
-
-function updateUndoUI() {
-  const n = historyStack.length;
-  $('undoBtn').disabled = n === 0;
-  $('undoBtn').textContent = n ? `↩ Undo (${n})` : '↩ Undo';
-  $('histCount').textContent = n;
-}
-
-function applyFilter() {
-  const pool = basePool();
-  let nNew = 0, nAgain = 0, nGood = 0;
-  for (const c of pool) {
-    const st = progress[c.id];
-    if (st === 'good') nGood++;
-    else if (st === 'again') nAgain++;
-    else nNew++;
-  }
-  $('cntAll').textContent = pool.length;
-  $('cntNew').textContent = nNew;
-  $('cntAgain').textContent = nAgain;
-  $('cntGood').textContent = nGood;
-
-  const pct = pool.length ? Math.round((nGood / pool.length) * 100) : 0;
-  $('progressFill').style.width = pct + '%';
-  $('masteredText').textContent = `${pct}% mastered`;
-  $('progressText').textContent = `${nGood} / ${pool.length}`;
-
-  filtered = pool.filter(c => {
-    const st = progress[c.id] || 'new';
-    return state.status === 'all' ? true : st === state.status;
-  });
-
-  if (state.shuffled) {
-    for (let i = filtered.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
-    }
-  }
-
-  if (pinnedCardId) {
-    const pos = filtered.findIndex(c => c.id === pinnedCardId);
-    if (pos !== -1) state.index = pos;
-    pinnedCardId = null;
-  }
-
-  if (state.index >= filtered.length) state.index = Math.max(0, filtered.length - 1);
-  updateUndoUI();
-  renderCard();
-}
-
-function renderCard() {
-  const wrap = $('cardWrap');
-  const empty = $('emptyState');
-  if (!filtered.length) {
-    wrap.style.display = 'none'; empty.style.display = 'block';
-    $('posLabel').textContent = '0 / 0';
-    return;
-  }
-  wrap.style.display = 'block'; empty.style.display = 'none';
-
-  const card = filtered[state.index];
-  wrap.classList.toggle('flipped', state.flipped);
-
-  const subjName = card.subject === 'SS' ? 'Social Studies' : card.subject;
-  const tLabel = card.type === 'concept' ? 'Concept' : card.type === 'trap' ? 'Trap' : 'Word';
-
-  $('frontSubject').className = 'badge ' + card.subject; $('frontSubject').textContent = subjName;
-  $('backSubject').className = 'badge ' + card.subject; $('backSubject').textContent = subjName;
-  $('frontType').className = 'badge type-' + card.type; $('frontType').textContent = tLabel;
-  $('backType').className = 'badge type-' + card.type; $('backType').textContent = tLabel;
-  $('frontDeck').textContent = card.deck || ''; $('backDeck').textContent = card.deck || '';
-
-  const ft = $('frontText');
-  ft.textContent = card.front || '';
-  ft.classList.toggle('long', (card.front || '').length > 26 || card.type === 'trap');
-
-  $('frontChunk').textContent = card.chunk || '';
-  $('frontChunk').style.display = card.chunk ? 'inline-block' : 'none';
-  $('backTitle').textContent = card.front || '';
-  $('backText').textContent = card.back || '';
-
-  const richWrap = $('backRich');
-  const backBody = $('backBody');
-  richWrap.innerHTML = '';
-  const hasRich = Boolean(card.explain || card.example || card.tip);
-  backBody.classList.toggle('rich', hasRich);
-  if (hasRich) {
-    const isZh = card.subject === 'Chinese';
-    const addBox = (cls, label, text) => {
-      if (!text) return;
-      const box = document.createElement('div');
-      box.className = 'rich-box' + (cls ? ' ' + cls : '');
-      const lbl = document.createElement('div');
-      lbl.className = 'rich-label';
-      lbl.textContent = label;
-      const body = document.createElement('div');
-      body.textContent = text;
-      box.appendChild(lbl);
-      box.appendChild(body);
-      richWrap.appendChild(box);
-    };
-    addBox('', isZh ? '💡 详细讲解' : '💡 Explanation · 详细讲解', card.explain);
-    addBox('ex', isZh ? '📝 举例示范' : '📝 Example · 举例示范', card.example);
-    addBox('tip', isZh ? '🎯 记忆口诀 & 避坑' : '🎯 Tip & Watch Out · 记忆与避坑', card.tip);
-  }
-  backBody.scrollTop = 0;
-
-  const stLabel = progress[card.id] === 'good' ? 'Mastered' : progress[card.id] === 'again' ? 'Practice Again' : 'New';
-  $('cardIdLabel').textContent = `${card.id} · ${stLabel}`;
-  $('posLabel').textContent = `${state.index + 1} / ${filtered.length}`;
-}
-
-function flipCard() {
-  if (!filtered.length) return;
-  state.flipped = !state.flipped;
-  $('cardWrap').classList.toggle('flipped', state.flipped);
-  if (state.flipped) $('backBody').scrollTop = 0;
-}
-
-function markCard(status) {
-  if (!filtered.length) return;
-  const card = filtered[state.index];
-  historyStack.push({ id: card.id, prev: progress[card.id] || null, next: status, ts: Date.now() });
-  if (historyStack.length > MAX_HISTORY) historyStack = historyStack.slice(-MAX_HISTORY);
-  saveHistory();
-
-  progress[card.id] = status;
-  saveProgress();
-  state.flipped = false;
-  if (state.status !== 'all' && state.status !== status) applyFilter();
-  else { state.index = (state.index + 1) % filtered.length; applyFilter(); }
-}
-
-function undoLast() {
-  if (!historyStack.length) return;
-  const entry = historyStack.pop();
-  saveHistory();
-  if (entry.prev === null) delete progress[entry.id];
-  else progress[entry.id] = entry.prev;
-  saveProgress();
-
-  const card = cardMap[entry.id];
-  if (card) {
-    if (state.type !== 'ALL' && card.type !== state.type) state.type = 'ALL';
-    if (state.deck !== 'ALL' && card.deck !== state.deck) state.deck = 'ALL';
-    const restoredSt = entry.prev || 'new';
-    if (state.status !== 'all' && state.status !== restoredSt) {
-      state.status = 'all';
-      document.querySelectorAll('.stab').forEach(b => b.classList.toggle('active', b.dataset.status === 'all'));
-    }
-    pinnedCardId = card.id;
-    state.flipped = false;
-    renderTypes(); renderDecks(); applyFilter();
-    showToast(`Restored: ${(card.front || '').slice(0, 24)}`);
-  } else updateUndoUI();
-}
-
-function jumpToCard(id) {
-  const card = cardMap[id];
-  if (!card) return;
-  state.type = 'ALL'; state.deck = 'ALL'; state.query = '';
-  $('searchInput').value = '';
-  state.status = 'all';
-  document.querySelectorAll('.stab').forEach(b => b.classList.toggle('active', b.dataset.status === 'all'));
-  pinnedCardId = id; state.flipped = false;
-  $('historyModal').classList.remove('open');
-  renderTypes(); renderDecks(); applyFilter();
-  showToast(`Opened: ${(card.front || '').slice(0, 24)}`);
-}
-
-function renderHistoryList() {
-  const q = ($('histSearch').value || '').trim().toLowerCase();
-  const list = $('histList');
-  list.innerHTML = '';
-  const items = historyStack.slice().reverse().filter(h => {
-    const c = cardMap[h.id];
-    return c && (!q || `${c.front} ${c.deck} ${c.id}`.toLowerCase().includes(q));
-  });
-  if (!items.length) {
-    list.innerHTML = '<div style="text-align:center;color:var(--muted);padding:24px;">No swiped cards yet.</div>';
-    return;
-  }
-  for (const h of items) {
-    const c = cardMap[h.id];
-    const row = document.createElement('div');
-    row.className = 'hist-item';
-    const info = document.createElement('div');
-    info.className = 'hist-info';
-    info.innerHTML = `<div class="hist-front"></div><div class="hist-meta"></div>`;
-    info.querySelector('.hist-front').textContent = c.front;
-    info.querySelector('.hist-meta').textContent = `${TYPE_LABELS[c.type] || c.type} · Swiped: ${h.next === 'good' ? 'Got it' : 'Again'}`;
-    const btn = document.createElement('button');
-    btn.className = 'hist-restore'; btn.textContent = 'Open';
-    btn.onclick = () => jumpToCard(c.id);
-    row.appendChild(info); row.appendChild(btn);
-    list.appendChild(row);
-  }
-}
-
-function speakCurrent(e) {
-  if (e) e.stopPropagation();
-  if (!filtered.length || !('speechSynthesis' in window)) return;
-  const card = filtered[state.index];
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(card.speak || card.front || '');
-  u.lang = card.lang || (card.subject === 'Chinese' ? 'zh-CN' : 'en-US');
-  u.rate = u.lang.startsWith('zh') ? 0.92 : 0.88;
-  window.speechSynthesis.speak(u);
-}
-
-// Backup Export / Restore
-$('exportBtn').onclick = () => {
-  const blob = new Blob([JSON.stringify({ progress, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `austin-flashcards-backup-${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
-};
-$('importBtn').onclick = () => $('importFile').click();
-$('importFile').onchange = e => {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    try {
-      const data = JSON.parse(ev.target.result);
-      if (data && data.progress) {
-        Object.assign(progress, data.progress);
-        saveProgress();
-        renderHome();
-        showToast('Progress restored!');
-      }
-    } catch (err) { alert('Invalid backup file.'); }
-  };
-  reader.readAsText(file);
-};
-
-$('homeBtn').onclick = goHome;
-$('deckSelect').onchange = e => { state.deck = e.target.value; state.index = 0; state.flipped = false; applyFilter(); };
-$('searchInput').oninput = e => { state.query = e.target.value; state.index = 0; state.flipped = false; applyFilter(); };
-$('statusTabs').onclick = e => {
-  const btn = e.target.closest('.stab');
-  if (!btn) return;
-  document.querySelectorAll('.stab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  state.status = btn.dataset.status; state.index = 0; state.flipped = false; applyFilter();
-};
-$('shuffleBtn').onclick = () => {
-  state.shuffled = !state.shuffled;
-  $('shuffleBtn').classList.toggle('active', state.shuffled);
-  state.index = 0; state.flipped = false; applyFilter();
-};
-$('resetBtn').onclick = () => {
-  const pool = basePool();
-  if (!pool.length || !confirm(`Clear saved progress for the current ${pool.length} cards?`)) return;
-  for (const c of pool) delete progress[c.id];
-  saveProgress(); state.index = 0; state.flipped = false; applyFilter();
-};
-$('undoBtn').onclick = undoLast;
-$('historyBtn').onclick = () => { $('historyModal').classList.add('open'); renderHistoryList(); };
-$('closeHistBtn').onclick = () => $('historyModal').classList.remove('open');
-$('historyModal').onclick = e => { if (e.target.id === 'historyModal') $('historyModal').classList.remove('open'); };
-$('histSearch').oninput = renderHistoryList;
-let startX = 0, startY = 0, touchMoved = false, lastTouchEnd = 0;
-$('cardWrap').onclick = () => {
-  if (touchMoved && Date.now() - lastTouchEnd < 400) return;
-  flipCard();
-};
-$('flipBtn').onclick = flipCard;
-$('againBtn').onclick = () => markCard('again');
-$('goodBtn').onclick = () => markCard('good');
-$('prevBtn').onclick = () => { if (!filtered.length) return; state.index = (state.index - 1 + filtered.length) % filtered.length; state.flipped = false; renderCard(); };
-$('nextBtn').onclick = () => { if (!filtered.length) return; state.index = (state.index + 1) % filtered.length; state.flipped = false; renderCard(); };
-$('speakFrontBtn').onclick = speakCurrent;
-$('speakBackBtn').onclick = speakCurrent;
-
-$('cardWrap').addEventListener('touchstart', e => {
-  if (!e.touches.length) return;
-  startX = e.touches[0].clientX; startY = e.touches[0].clientY;
-  touchMoved = false;
-}, { passive: true });
-$('cardWrap').addEventListener('touchmove', e => {
-  if (!e.touches.length) return;
-  if (Math.abs(e.touches[0].clientX - startX) > 12 || Math.abs(e.touches[0].clientY - startY) > 12) {
-    touchMoved = true;
-  }
-}, { passive: true });
-$('cardWrap').addEventListener('touchend', e => {
-  if (!e.changedTouches.length) return;
-  lastTouchEnd = Date.now();
-  const dx = e.changedTouches[0].clientX - startX;
-  const dy = e.changedTouches[0].clientY - startY;
-  if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-    touchMoved = true;
-    markCard(dx > 0 ? 'good' : 'again');
-  }
-}, { passive: true });
-
-document.addEventListener('keydown', e => {
-  if ($('studyView').style.display !== 'flex') return;
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-  if (e.code === 'Space') { e.preventDefault(); flipCard(); }
-  else if (e.key === 'ArrowLeft') markCard('again');
-  else if (e.key === 'ArrowRight') markCard('good');
-  else if (e.key.toLowerCase() === 'z') { e.preventDefault(); undoLast(); }
-  else if (e.key.toLowerCase() === 's') speakCurrent();
-  else if (e.key.toLowerCase() === 'n') $('nextBtn').click();
-});
-
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-}
-
-renderHome();
-</script>
+<script src="./meta.js"></script>
+<script src="./app.js"></script>
 </body>
 </html>

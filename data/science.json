@@ -1675,9 +1675,10 @@
     "back": "Observe (5 senses), Classify (group by traits), Compare (alike/different), Infer (use clues), Predict (smart guess about what comes next).",
     "lang": "en-US",
     "speak": "5 Core Science Inquiry Skills",
-    "explain": "Every scientist relies on 5 core inquiry skills to explore questions without jumping to wild guesses. You observe with your 5 senses, compare what's alike and different, classify similar things into groups, infer using clues, and predict what will happen next.\n中文点拨：五大核心科学探究技能：观察（五感）、分类（按特征分组）、比较（找异同）、推理（看线索推原因）、预测（有理有据猜结果）。",
+    "explain": "Scientists do not jump to wild guesses—they use 5 core inquiry skills step by step to make sense of the world. First, you observe using your 5 senses to collect real facts you can actually see, hear, feel, smell, or taste, and then you compare traits (what is alike and different) and classify objects into tidy groups by shared features. Next comes the big contrast that tricks many students: to infer means using clues plus what you already know to explain what happened, while to predict means making a smart, evidence-based forecast about what will happen next. Mastering all five skills turns everyday curiosity into real scientific thinking!\n中文详讲：科学家探索世界靠的不是瞎猜，而是五大核心探究技能的配合：先用五感收集事实（观察），再找异同（比较）并按共同特征分组（分类）。考试最爱考“推理（infer）”和“预测（predict）”的区别——推理是根据现有线索反推发生了什么或为什么，预测则是基于规律去猜接下来会发生什么。家长平时带 Austin 看自然现象时，可以轮流练习“你看到了什么（观察）”和“你猜为什么（推理）”。",
     "example": "Studying shells from the beach: you look and feel them (observe), notice smooth vs. ridged ones (compare), sort them into 2 trays (classify), guess waves wore one smooth (infer), and guess which will sink fastest (predict).",
-    "tip": "Finger check for the 5 skills: Observe, Compare, Classify, Infer, Predict! Ask Austin: Which skill means sorting leaves into groups?"
+    "tip": "Finger check for the 5 skills: Observe, Compare, Classify, Infer, Predict! Ask Austin: Which skill means sorting leaves into groups?",
+    "practice": "Q1: Austin walks inside and sees wet footprints by the front door and a dripping umbrella in the hall. He says, \"It must be raining outside!\" Which inquiry skill is he using—Observe or Infer?\n→ 答案：Infer（解析：Austin 并没有直接用五感看到或摸到雨水，他看到的“湿脚印和滴水的雨伞”是观察到的线索，由此推导出“外面在下雨”，这是典型的推理 Infer！）\nQ2: Maya sorts 12 seashells into \"smooth\" and \"bumpy\" trays, and then says, \"I think the biggest shell will sink the fastest in water.\" Name BOTH inquiry skills Maya used, in order!\n→ 答案：1. Classify（分类）；2. Predict（预测）（解析：按光滑/凹凸特征分进两个盘子是 Classify；对还没做的沉浮实验结果做出有根据的猜测是 Predict。）"
   },
   {
     "id": "KP-SC-002",
@@ -1689,9 +1690,10 @@
     "back": "Ruler/meter stick = length | Balance = mass | Thermometer = temperature | Measuring cup = volume | Hand lens = magnifies small details | Stopwatch = time.",
     "lang": "en-US",
     "speak": "Science Tools & What They Measure",
-    "explain": "Using the right lab tool gives scientists accurate numbers instead of rough guesses. Match each property to its exact partner: length → ruler/tape measure, mass → balance, temperature → thermometer, liquid volume → measuring cup, time → stopwatch, and closer observing → hand lens.\n中文点拨：实验仪器精准配对：长度用尺/卷尺、质量用天平、温度用温度计、液体体积用量杯、时间用秒表、放大镜仅用于放大观察。",
+    "explain": "When scientists want trustworthy evidence instead of rough opinions like \"kind of heavy\" or \"pretty warm,\" they pick the exact measurement tool for the property they are testing. A ruler or meter stick measures length (cm/m), a pan balance measures mass (g), a thermometer measures temperature (°C/°F), a measuring cup or graduated cylinder measures liquid volume (mL), and a stopwatch measures elapsed time (seconds). Watch out for the classic Grade-2 lab contrast: a hand lens is a science tool too, yet it does NOT measure with numbers—it only magnifies tiny details so your eyes can observe better! Choosing the right tool ensures your data is accurate and repeatable.\n中文详讲：科学实验讲究精准数据，不能光靠感觉说“挺重”或“有点热”，因此每种物理量都有专属仪器：尺子测长度、天平测质量、温度计测温度、量杯测液体体积、秒表测时间。二年级考试最容易出陷阱的是放大镜（hand lens）——它虽然是重要科学工具，但它不提供数字测量，只负责放大微小细节帮助观察。平时做实验前先问“我要测什么量”，就不会选错工具。",
     "example": "During a parachute lab, you use a ruler to measure string length (25 cm), a balance to check cup mass (15 g), and a stopwatch to time how many seconds it takes to land!",
-    "tip": "Odd-one-out quiz! Which of these 6 tools does NOT measure with numbers: ruler, balance, thermometer, measuring cup, stopwatch, hand lens? (HAND LENS!)"
+    "tip": "Odd-one-out quiz! Which of these 6 tools does NOT measure with numbers: ruler, balance, thermometer, measuring cup, stopwatch, hand lens? (HAND LENS!)",
+    "practice": "Q1: Leo wants to check if a lizard's tank is warm enough (28°C) AND look closely at the tiny patterns on the lizard's scaly skin. Which 2 science tools should he choose?\n→ 答案：Thermometer（温度计）和 Hand lens（放大镜）（解析：检查温度需要用温度计测出准确度数；近距离放大观察鳞片花纹则需要用放大镜。）\nQ2: True or False: \"You should use a measuring cup to measure the mass of a rock in grams.\" If false, fix the sentence!\n→ 答案：False → 改为：You should use a pan balance to measure the mass of a rock in grams.（解析：量杯 measuring cup 用来测液体体积，测岩石质量 mass（克）必须使用天平 balance。）"
   },
   {
     "id": "KP-SC-003",
@@ -1703,9 +1705,10 @@
     "back": "Change ONLY ONE thing (variable) at a time! Keep all other conditions the SAME so you know what caused the result.",
     "lang": "en-US",
     "speak": "What Makes a Fair Test?",
-    "explain": "A fair test is the golden rule of every trustworthy science experiment: change ONLY ONE thing (variable) at a time and keep every other condition identical! If you change two things at once—like both canopy size AND cup weight—you won't know which change caused the result.\n中文点拨：公平实验（Fair Test）铁律：一次只能改变一个变量，其余条件必须完全保持相同，否则根本无法确定究竟是哪个因素导致了结果变化。",
+    "explain": "A fair test is the golden rule that makes a science experiment trustworthy: you change ONLY ONE variable (the thing you are testing) and keep every other condition exactly the same. Why does this matter so much? Because of cause and effect—if you change two or more things at the same time, you have no way to prove which change actually caused the different result! Keeping all other factors constant lets you point directly at your one tested variable and say with confidence, \"This is what made the difference.\"\n中文详讲：公平实验（Fair Test）是所有科学实验成立的铁律：一次实验只能改变一个“要测试的变量”，其他所有无关条件都必须保持一模一样。一旦同时改了两个条件，即使结果不同，我们也根本没法判断究竟是哪一个因素起的作用。教 Austin 审题时只要做一件事——数一数两组对比中“有几样东西不一样”，超过 1 样就一定是不公平实验！",
     "example": "To test whether plants grow taller in sunlight or shade, use the exact same type of seed, same pot, same soil, and same amount of water—changing ONLY sunlight vs. shade.",
-    "tip": "Spot the unfair test! Ask Austin: If Parachute A has a big canopy + 1 coin and Parachute B has a small canopy + 5 coins, is that a fair test? (No—2 things changed!)"
+    "tip": "Spot the unfair test! Ask Austin: If Parachute A has a big canopy + 1 coin and Parachute B has a small canopy + 5 coins, is that a fair test? (No—2 things changed!)",
+    "practice": "Q1: Sam tests whether salt water freezes faster than fresh water. He puts 1 cup of salt water in a metal bowl and 2 cups of fresh water in a plastic cup inside the freezer. Is this a fair test? List 2 things Sam must fix!\n→ 答案：不是公平实验（No）！需修正：① 两组装相同体积的水（都用 1 cup）；② 两组使用完全相同的容器材质和形状（都用同样的塑料杯或金属碗）（解析：Sam 同时改变了水类型、水量、容器材质三个变量，无法证明是盐导致结冰速度不同。）\nQ2: You want to run a fair test to find out which brand of paper towel soaks up the most spilled water. What is the ONE variable you change, and what are 2 variables you must keep the SAME?\n→ 答案：唯一改变的变量：纸巾品牌（brand of paper towel）；必须保持相同的变量（任选两条）：纸巾大小/张数相同、倒在桌上的水量相同、擦拭或浸泡时间相同（解析：只改变待测品牌，其余条件完全一致，测出的吸水量对比才科学可信。）"
   },
   {
     "id": "KP-SC-004",
@@ -1717,9 +1720,10 @@
     "back": "1. Ask a question → 2. Form a hypothesis → 3. Plan & run a fair test → 4. Record data → 5. Draw a conclusion & communicate.",
     "lang": "en-US",
     "speak": "Scientific Method Steps",
-    "explain": "Scientists follow a clear roadmap called the Scientific Method so anyone else in the world can repeat their test and double-check the answer. You start with a curious question, write a testable hypothesis, run a fair test, record real data, and draw a conclusion to share with others.\n中文点拨：科学方法五步路线：提出问题 → 作出可检验的假设 → 设计并开展公平实验 → 记录实验数据 → 得出结论并分享交流。",
+    "explain": "Scientists around the world follow the 5 steps of the Scientific Method—Ask a question, Form a hypothesis, Plan and run a fair test, Record data, and Draw a conclusion to communicate—so anyone else can repeat the investigation and check the results. A hypothesis is an educated, testable guess written BEFORE you test, while a conclusion is an evidence-backed answer written AFTER you examine your recorded data. Here is a key scientific mindset: if your data proves your hypothesis wrong, your experiment did NOT fail! Real scientists never fudge data to match their guess—they celebrate learning what is actually true.\n中文详讲：科学方法五步流程是全球通用的探究路线图：先提出问题、在实验前写下可检验的假设（hypothesis），接着设计公平实验并忠实记录数据，最后基于数据得出结论（conclusion）并与他人分享。家长可以特别提醒 Austin：假设在实验前，结论在实验后；哪怕实验结果和最初的假设相反，实验也绝对没有失败，千万不能为了“猜对”而篡改真实数据。",
     "example": "Question: Does ice melt faster in warm water or cold water? Hypothesis: Warm water melts ice faster. Test: Time identical ice cubes in 2 cups. Data: 1 min vs. 6 min. Conclusion: Warm water melts ice faster!",
-    "tip": "Remember the order: Hypothesis comes BEFORE the experiment, and Conclusion comes AFTER reading the data!"
+    "tip": "Remember the order: Hypothesis comes BEFORE the experiment, and Conclusion comes AFTER reading the data!",
+    "practice": "Q1: Put these 4 magnet-lab steps in the correct Scientific Method order: (A) Record how many paperclips each magnet lifted in a chart; (B) Ask, \"Does a bigger magnet always lift more paperclips?\"; (C) Share your chart and explain what the test showed; (D) Write, \"I think the bigger magnet will lift more paperclips.\"\n→ 答案：B → D → A → C（解析：依次对应 提出问题 Question → 作出假设 Hypothesis → 记录实验数据 Record data → 得出结论并分享 Conclusion & communicate。）\nQ2: True or False: \"If your test data proves your hypothesis was wrong, you should erase the data so it matches your hypothesis.\"\n→ 答案：False（解析：科学实验必须尊重真实数据！如果数据与假设不符，说明我们发现了新的事实，应该直接依据真实数据写出正确的结论，而不是修改数据。）"
   },
   {
     "id": "KP-SC-005",
@@ -1731,9 +1735,10 @@
     "back": "1. Find a problem → 2. Plan & build → 3. Test & improve → 4. Redesign → 5. Communicate your solution.",
     "lang": "en-US",
     "speak": "5-Step Engineering Design Process",
-    "explain": "While the Scientific Method answers questions about nature, the 5-Step Engineering Design Process helps people invent and improve solutions to everyday problems. Engineers find a problem, plan and build a prototype, test how well it works, redesign to fix weak spots, and communicate their final solution.\n中文点拨：工程设计五步法是“造东西、改东西”的闭环：明确问题 → 规划搭建 → 测试改进 → 重新设计 → 分享方案，允许失败并不断迭代。",
+    "explain": "While the Scientific Method helps us answer questions about how nature works, the 5-Step Engineering Design Process helps people invent and improve solutions to real-world problems. Engineers start by finding a clear problem, then plan and build a prototype (first model), test how it performs, redesign to fix weak spots, and finally communicate their working solution. Unlike a one-shot quiz, engineering is a loop where testing and redesigning happen again and again—every wobble, crack, or failure gives clues that make the next version stronger and safer!\n中文详讲：科学方法重在“解释自然规律”，而工程设计五步法重在“造东西解决实际问题”：明确问题 → 规划与搭建原型 → 测试找不足 → 重新设计改进 → 分享成果。工程设计最核心的精神在于第 3、4 步的循环迭代——现实中的工程师很少第一次就完美成功，测试中暴露出的漏洞恰恰是下一版升级的最好线索。",
     "example": "Building an egg-drop parachute: Problem (save the egg), Plan & Build (plastic canopy + padded cup), Test (egg cracked!), Redesign (wider canopy + cotton), Communicate (show winning design).",
-    "tip": "Why are Steps 3 & 4 (Test & Redesign) so special? Because real engineers almost never stop on Try #1—testing shows how to make it stronger!"
+    "tip": "Why are Steps 3 & 4 (Test & Redesign) so special? Because real engineers almost never stop on Try #1—testing shows how to make it stronger!",
+    "practice": "Q1: A team builds a flat paper bridge to hold toy cars, but it bends and collapses on Try #1. They fold the paper into zig-zag pleats and test it again—now it holds 5 cars! Which two engineering steps did they just complete?\n→ 答案：Test & improve（测试改进）和 Redesign（重新设计）（解析：第一次试放小车发现坍塌属于测试，将纸折叠成波浪状增强承重再测试属于重新设计。）\nQ2: A class wants to build a better lunchbox that keeps ice pops frozen for 3 hours. Why should they sketch a plan BEFORE cutting foam and foil, and why shouldn't they stop after Try #1 if the ice pop melts in 1 hour?\n→ 答案：先画草图（Plan）能提前想好材料和结构、避免浪费；1 小时就融化说明原型保温不足，必须进入 Redesign（重新设计）加厚隔热层或封紧缝隙再测试，直到解决 3 小时不融化的问题。（解析：考察对工程设计中“规划”与“迭代改进”意义的理解。）"
   },
   {
     "id": "KP-SC-006",
@@ -1745,9 +1750,10 @@
     "back": "Gravity pulls the parachute DOWN. Air resistance (drag) pushes UP against the canopy and slows the fall.",
     "lang": "en-US",
     "speak": "Parachute STEAM Lab Forces",
-    "explain": "Whenever a parachute drops through the air, two invisible forces battle each other vertically. Gravity pulls the parachute and cup straight DOWN toward Earth, while air resistance (drag) pushes UP against the underside of the open canopy to slow the descent.\n中文点拨：降落伞下落是两个反向力的拔河：重力（gravity）垂直向下拉，空气阻力（air resistance / drag）垂直向上顶住伞面，减缓下落速度。",
+    "explain": "Whenever a parachute drops through the air, two invisible forces push and pull in opposite vertical directions like a tug-of-war. Gravity is Earth's downward pull acting on the parachute and its cup, trying to speed them straight toward the ground. At the same time, air resistance (drag) pushes UP against the underside of the open canopy as it collides with air molecules, working against gravity to slow the fall to a gentle landing. Remember: gravity never turns off on Earth—a parachute falls slowly only because strong upward air resistance fights back against it!\n中文详讲：降落伞下落时，垂直方向上有两个看不见的力在“拔河”：地球的重力（gravity）一直垂直向下拉，空气阻力（air resistance / drag）则垂直向上顶住张开的伞面，阻碍下落。很多孩子会误以为“降落伞飘得很慢是因为没有重力了”，其实重力从未消失，只是向上的空气阻力抵消了很大一部分向下的拉力，才让它缓缓落地。",
     "example": "Just like feeling wind push back on an open umbrella when you walk fast, rushing air pushes upward inside an open parachute canopy.",
-    "tip": "Draw two arrows on every parachute sketch: ↓ Gravity (down) and ↑ Air Resistance (up). They ALWAYS point in opposite directions!"
+    "tip": "Draw two arrows on every parachute sketch: ↓ Gravity (down) and ↑ Air Resistance (up). They ALWAYS point in opposite directions!",
+    "practice": "Q1: Austin drops two identical sheets of paper from the same height at the same time—Sheet A is left flat, and Sheet B is crumpled into a tight ball. Which hits the floor first, and WHY using the words \"gravity\" and \"air resistance\"?\n→ 答案：揉成球的 Sheet B 先落地！（解析：两张纸质量相同、受到的重力 gravity 一样大，但展开的平纸面积大，迎面兜住更多空气，受到向上的空气阻力 air resistance 远大于纸球，因此落得慢得多。）\nQ2: True or False: \"When a parachute floats gently down, gravity stops pulling on the cup until it touches the floor.\" Explain!\n→ 答案：False（解析：在地球上重力永远不会停止；降落伞之所以能温柔减速，是因为张开的伞面产生了强大的向上空气阻力，与向下的重力相抗衡。）"
   },
   {
     "id": "KP-SC-007",
@@ -1759,9 +1765,10 @@
     "back": "A LARGER canopy traps more air → MORE air resistance → falls SLOWER. Heavier weight falls faster unless canopy increases.",
     "lang": "en-US",
     "speak": "Parachute Canopy Size Rule",
-    "explain": "In our Parachute STEAM Lab, canopy size is the #1 way to control landing speed. A larger canopy scoops up more air underneath it, creating greater upward air resistance and a much slower, gentler landing—whereas piling on heavier weight pulls harder downward unless you widen the canopy too.\n中文点拨：降落伞变量核心规律：伞面（canopy）越大 → 兜住空气越多 → 空气阻力越大 → 落得越慢越安全；载荷（load）越重则会落得越快。",
+    "explain": "In the Parachute STEAM Lab, canopy size controls air resistance through a clear cause-and-effect chain: a LARGER canopy has more surface area to scoop up air molecules underneath it, creating MORE upward air resistance, which makes the parachute fall SLOWER and take MORE seconds to land. By contrast, piling heavier weight (more load) into the cup increases the downward pull of gravity, making it fall faster unless you also widen the canopy to catch more air. To prove the canopy size rule in a fair test, you must keep drop height, cup weight, string length, and canopy material identical and change ONLY the canopy diameter!\n中文详讲：降落伞实验室有一条必考因果链：伞面（canopy）越大 → 兜住的空气越多 → 向上的空气阻力越大 → 下落速度越慢、落地用时越长！反之，如果往杯子里加更多重物（load 变大），重力拉得更猛、落得更快，除非同步把伞面做大来抵消。做对比实验时切记只改伞面大小，其余绳长、材质、杯重和投放高度必须全一致。",
     "example": "Dropping two equal cups from the balcony, the 40 cm trash-bag canopy floats gently down in 5 seconds, while the 15 cm napkin canopy hits the ground in 1.5 seconds.",
-    "tip": "Cause-and-effect sentence stem for exams: 'A LARGER canopy catches MORE air, creating MORE air resistance, so it falls SLOWER!'"
+    "tip": "Cause-and-effect sentence stem for exams: 'A LARGER canopy catches MORE air, creating MORE air resistance, so it falls SLOWER!'",
+    "practice": "Q1: Look at Austin's fair-test drop data from a 2-meter balcony with the same 10 g cup: 15 cm canopy = 1.2 sec; 30 cm canopy = 2.8 sec; 45 cm canopy = 4.6 sec. Which canopy fell SLOWEST, and what caused it?\n→ 答案：45 cm 的大伞面落得最慢（解析：落地耗时 4.6 秒最长说明下落最慢；因为它的伞面面积最大，兜住了最多空气，产生的向上空气阻力最大。）\nQ2: A 30 cm parachute lands an egg safely with 1 coin inside, but when you put 5 heavy coins inside, it slams down too fast! Name ONE engineering redesign change to make it land slowly again.\n→ 答案：把伞面做得更大（例如扩大到 45–50 cm）（解析：增加重物增大了向下的重力，需要扩大伞面面积来捕获更多空气、增大向上的空气阻力，才能重新减慢下落速度。）"
   },
   {
     "id": "KP-SC-008",
@@ -1773,9 +1780,10 @@
     "back": "Technology is ANY tool or object people make to solve a problem (a pencil, glasses, spoon, and bridge are ALL technology!).",
     "lang": "en-US",
     "speak": "Technology Definition",
-    "explain": "Kids often think 'technology' only means smartphones, video games, or robots—but in science, technology has a much bigger meaning! ANY tool, material, or object invented by people to meet a human need or solve a problem counts as technology.\n中文点拨：科学里对 technology 的定义非常宽泛：不需要插电或芯片，凡是人类为了解决某个问题而制造的工具（铅笔、眼镜、勺子、桥）全是 technology！",
+    "explain": "In everyday talk, people often use \"technology\" only for smartphones, tablets, or robots, yet in science class the word has a much bigger meaning! Technology is ANY tool, material, or object invented and made by humans to solve a problem or meet a need—no batteries, screens, or plugs required. That means a wooden pencil (solves writing), eyeglasses (solve blurry vision), a zipper, a bridge, and a spoon are ALL technology, whereas natural things created by nature—like a wildflower, river stone, or seashell—are NOT technology.\n中文详讲：科学课里的 technology（技术/科技产物）千万不能狭义理解成“电子产品”！只要是人类为了解决某个问题或满足需求而设计制造出来的东西，哪怕没有电池和芯片——比如铅笔、拉链、勺子、眼镜、木桥——统统属于 technology；而大自然原本就长出来的东西（野果、石头、雨水）则不属于 technology。",
     "example": "A simple wooden pencil solves writing, eyeglasses solve blurry sight, a spoon solves eating soup, and a bridge solves crossing a river—all are technology!",
-    "tip": "Quick sorter—Ask Austin: Which of these is NOT technology? Zipper, bicycle, wild apple tree, eraser. (Wild apple tree—made by nature, not people!)"
+    "tip": "Quick sorter—Ask Austin: Which of these is NOT technology? Zipper, bicycle, wild apple tree, eraser. (Wild apple tree—made by nature, not people!)",
+    "practice": "Q1: Sort these 6 items into \"Technology\" vs. \"Not Technology (Natural)\": toothbrush, pine cone, umbrella, seashell, band-aid, raindrop.\n→ 答案：Technology：toothbrush（牙刷）、umbrella（雨伞）、band-aid（创可贴）；Not Technology：pine cone（松果）、seashell（贝壳）、raindrop（雨滴）（解析：前三样是人类制造出来解决刷牙、遮雨、护伤口问题的工具，后三样是自然界天然产物。）\nQ2: Explain why a simple metal paperclip IS technology even though it uses no electricity or computer chips.\n→ 答案：因为回形针是人类设计制造出来解决“把散乱纸张夹在一起”这一实际问题的工具，完全符合科学中 technology 的定义。（解析：抓住“人造 + 解决问题”两个关键词即可满分作答。）"
   },
   {
     "id": "KP-SC-009",
@@ -1787,9 +1795,10 @@
     "back": "Vertebrates (have backbone): Mammals, Birds, Reptiles, Amphibians, Fish. Invertebrates (no backbone): Insects (6 legs, 3 body parts).",
     "lang": "en-US",
     "speak": "6 Animal Groups (Classification)",
-    "explain": "Scientists classify animals first by asking one big skeleton question: Do you have a backbone inside? Animals WITH a backbone are vertebrates (5 groups: mammals, birds, reptiles, amphibians, fish), and animals WITHOUT a backbone are invertebrates—including insects, which have 6 legs, 3 body parts, and a hard outer shell.\n中文点拨：动物分类第一刀看有没有脊椎：有脊椎（vertebrates）分五大类——哺乳、鸟、爬行、两栖、鱼；无脊椎（invertebrates）重点考昆虫（6腿3段身体）。",
+    "explain": "Earth holds millions of animal species, so scientists begin classifying them with one giant skeleton question: Does this animal have a backbone inside its body? Animals WITH a backbone are called vertebrates, which split into 5 familiar groups: mammals, birds, reptiles, amphibians, and fish. Animals WITHOUT a backbone are called invertebrates—they have soft bodies or a hard outer covering instead of inner bones—and in Grade 2 our featured invertebrate group is insects, which ALWAYS have 6 jointed legs, 3 body sections (head, thorax, abdomen), and antennae.\n中文详讲：动物分类的第一刀就是看身体里面有没有“脊椎（backbone）”：有脊椎的叫脊椎动物（vertebrates），包含哺乳、鸟、爬行、两栖、鱼五大类；没有脊椎的叫无脊椎动物（invertebrates），二年级重点考查昆虫（insects）——记住昆虫的硬指标是“6 条腿 + 3 段身体（头、胸、腹）”。平时刷题时特别小心蜘蛛（8 条腿，不是昆虫！）。",
     "example": "Feel the bumpy row of bones running down the middle of your own back—that backbone makes humans vertebrates, whereas a squishy worm or crunchy ant has no backbone (invertebrate).",
-    "tip": "Count the 6 Grade-2 animal groups: 5 Vertebrates (M-B-R-A-F) + 1 Invertebrate group (Insects)! Ask Austin to name all 5 vertebrate groups!"
+    "tip": "Count the 6 Grade-2 animal groups: 5 Vertebrates (M-B-R-A-F) + 1 Invertebrate group (Insects)! Ask Austin to name all 5 vertebrate groups!",
+    "practice": "Q1: Is a spider an insect? Explain your answer using TWO body traits!\n→ 答案：不是（No）！（解析：真正的昆虫有 6 条腿和 3 段身体，而蜘蛛有 8 条腿、只有 2 段身体；虽然蜘蛛和昆虫一样都是无脊椎动物 invertebrates，但蜘蛛不属于昆虫。）\nQ2: Sort these 6 animals into Vertebrates (have backbone) vs. Invertebrates (no backbone): frog, ladybug, goldfish, earthworm, eagle, dog.\n→ 答案：Vertebrates：frog（青蛙）、goldfish（金鱼）、eagle（老鹰）、dog（狗）；Invertebrates：ladybug（瓢虫）、earthworm（蚯蚓）（解析：蛙、鱼、鸟、狗体内都有脊椎骨；瓢虫靠外壳支撑，蚯蚓身体柔软，都没有脊椎。）"
   },
   {
     "id": "KP-SC-010",
@@ -1801,9 +1810,10 @@
     "back": "Mammals: fur/hair, live babies, milk. Birds: feathers, wings, beak, lay eggs. Reptiles: dry scaly skin, cold-blooded, lay eggs.",
     "lang": "en-US",
     "speak": "Mammals vs. Birds vs. Reptiles",
-    "explain": "To tell mammals, birds, and reptiles apart fast, check three clues: body covering, temperature control, and how babies arrive. Mammals have fur/hair, give live birth, and feed milk; birds have feathers, beaks, and lay hard-shelled eggs; reptiles have dry scaly skin, are cold-blooded, and lay leathery eggs.\n中文点拨：三大陆地肺呼吸脊椎动物对比：哺乳（毛发+胎生喂奶）、鸟类（羽毛+喙+硬壳蛋）、爬行（干燥鳞片+变温+产卵）。",
+    "explain": "Mammals, birds, and reptiles all have backbones and breathe air with lungs, so to tell them apart accurately you check three key clues: body covering, temperature control, and how babies start life. Mammals are warm-blooded, have fur or hair, usually give birth to live young, and feed their babies milk; birds are warm-blooded, have feathers, beaks, and wings, and lay hard-shelled eggs; reptiles are cold-blooded (so they sunbathe to warm up), have dry scaly skin, and usually lay leathery eggs on land. Watch out for famous exam tricksters: whales, dolphins, and bats are mammals (not fish or birds!), and penguins are flightless birds!\n中文详讲：哺乳、鸟类、爬行三大类都是有脊椎、用肺呼吸空气的动物，快速区分看“体表 + 体温 + 生宝宝方式”：哺乳有毛发/恒温/胎生喂奶，鸟有羽毛和喙/恒温/下硬壳蛋，爬行有干燥鳞片/变温/大多产卵。考试最爱考“跨界伪装者”——海豚和蝙蝠是哺乳动物，企鹅不会飞但长羽毛所以依然是鸟类！",
     "example": "A bat has fur and nurses live pups (mammal), a penguin has feathers and hatches from an egg (bird), and a crocodile has dry tough scales and lays eggs (reptile).",
-    "tip": "One-word giveaway for each: Fur/Milk = Mammal; Feathers = Bird; Dry Scales = Reptile! All three breathe air with LUNGS."
+    "tip": "One-word giveaway for each: Fur/Milk = Mammal; Feathers = Bird; Dry Scales = Reptile! All three breathe air with LUNGS.",
+    "practice": "Q1: A dolphin lives in the ocean and swims with flippers, yet it breathes air with lungs, gives birth to live babies, and feeds its calf milk. Is a dolphin a fish or a mammal? Why?\n→ 答案：Mammal（哺乳动物）（解析：不能只看住在哪里就分类！海豚用肺呼吸空气、胎生并且喂奶，完全符合哺乳动物的核心特征，而鱼类是用鳃呼吸、产卵且有鳞片。）\nQ2: Tell ONE way a lizard and a robin are ALIKE, and TWO ways they are DIFFERENT.\n→ 答案：相同点（任选一）：都有脊椎 / 都用肺呼吸 / 都产卵；不同点：① 皮肤体表不同（知更鸟长羽毛，蜥蜴长干燥鳞片）；② 体温不同（知更鸟恒温 warm-blooded，蜥蜴变温 cold-blooded）。（解析：紧扣脊椎动物三大对比维度作答最清晰。）"
   },
   {
     "id": "KP-SC-011",
@@ -1815,9 +1825,10 @@
     "back": "Fish: live in water only, gills, scales, fins. Amphibians: moist smooth skin, start with gills in water, grow lungs to live on land (frog).",
     "lang": "en-US",
     "speak": "Amphibians vs. Fish",
-    "explain": "Fish and amphibians both love water, which is why kids sometimes mix them up—look closely at their skin and adult breathing! Fish stay in water their entire lives with wet scales, fins, and gills; amphibians have smooth scale-free moist skin, start with gills in water, and grow lungs to live on land as adults.\n中文点拨：鱼类和两栖类都离不开水，区别看鳞片和长大后怎么呼吸：鱼一辈子住水里、有鳞有鳍用鳃；两栖无鳞、皮肤光滑湿润、长大长肺能上岸。",
+    "explain": "Fish and amphibians are both cold-blooded vertebrates that lay soft, jelly-like eggs in water, which is why students often mix them up—look closely at their skin and how they breathe as adults! Fish spend their entire lives underwater using fins to steer, wet overlapping scales to protect their bodies, and gills to pull oxygen straight out of water. Amphibians—like frogs, toads, and salamanders—have smooth, moist, scale-free skin; they hatch in water with gills, then go through metamorphosis to grow legs and lungs so they can live on land as adults!\n中文详讲：鱼类和两栖类都是变温脊椎动物，也都在水里产胶状卵，但细看“有没有鳞片”和“长大后怎么呼吸”就能一秒分清。鱼一辈子住水里，有鳍有鳞、终身用鳃呼吸；两栖类没有鳞片，皮肤光滑湿润（还能辅助呼吸），小时候在水里用鳃，长大后长出四肢和肺就能上岸生活。记住这两个区别，考试绝不会把青蛙和鱼或乌龟搞混！",
     "example": "A clownfish spends its whole life swimming with fins and gills in the ocean, while a salamander hatches with gills in a stream and later walks on damp forest moss using lungs.",
-    "tip": "Check 2 clues: Has FINS & SCALES forever → Fish! Smooth wet skin & switches GILLS → LUNGS → Amphibian!"
+    "tip": "Check 2 clues: Has FINS & SCALES forever → Fish! Smooth wet skin & switches GILLS → LUNGS → Amphibian!",
+    "practice": "Q1: Both a painted turtle and a green frog swim in a pond and rest on logs. Why is the frog an amphibian while the turtle is a reptile?\n→ 答案：青蛙是两栖动物，因为它皮肤光滑湿润无鳞片，幼年用鳃在水中生活、长大变态长肺；乌龟是爬行动物，因为它体表是干燥的鳞片和硬壳，一出生就用肺呼吸空气。（解析：不要被“都在水边玩”迷惑，要抓住皮肤湿滑无鳞 vs. 干燥有鳞的关键区别。）\nQ2: True or False: \"Fish and adult frogs both breathe using only gills.\" Fix the statement if it is false!\n→ 答案：False → 改为：Fish breathe using gills their whole lives, while adult frogs breathe air using lungs (and through their moist skin).（解析：只有青蛙的幼体“蝌蚪”用鳃，成年青蛙已经长出肺来呼吸空气了。）"
   },
   {
     "id": "KP-SC-012",
@@ -1829,9 +1840,10 @@
     "back": "Food, Water, Air (oxygen), and Shelter (safe place).",
     "lang": "en-US",
     "speak": "Animal Needs (4 Basics)",
-    "explain": "No matter whether an animal lives in a freezing ocean, a hot desert, or your own house, it needs 4 basic things to stay alive: food, water, air (oxygen), and shelter. If an environment loses even one of those four—like water during a drought or shelter when trees are cut—animals must move or struggle to survive.\n中文点拨：所有动物活下去都离不开四大基本需求：食物（供能）、水、空气中的氧气（呼吸）以及躲避天敌和恶劣天气的庇护所（shelter）。",
+    "explain": "Whether an animal lives in a scorching desert, a freezing ocean, or your own backyard, it depends on the exact same 4 basic needs to stay alive: food, water, air (oxygen), and shelter. Food fuels movement and growth, water keeps body cells working, oxygen powers breathing (through lungs, gills, or moist skin), and shelter shields the animal from predators and harsh weather. Unlike green plants, animals cannot cook their own food from sunlight—so if a habitat loses even one of those 4 basics during a drought or forest clearing, animals must migrate to a new home or they cannot survive.\n中文详讲：无论动物住在沙漠、海洋还是家里，活下去都离不开四大基本需求：食物（提供能量）、水、空气中的氧气（维持呼吸）以及庇护所（躲避天敌和恶劣天气）。动物不像植物能靠阳光自己造食物，必须从环境中获取；只要栖息地断了其中任何一样，动物就必须迁徙或面临生存危机。",
     "example": "A beaver eats tree bark (food), drinks pond water (water), breathes air with lungs (air), and builds a cozy wooden lodge (shelter) right in the pond.",
-    "tip": "F-W-A-S checklist: Food, Water, Air, Shelter! Ask Austin: What extra thing do PLANTS need that animals don't use to cook food? (Sunlight!)"
+    "tip": "F-W-A-S checklist: Food, Water, Air, Shelter! Ask Austin: What extra thing do PLANTS need that animals don't use to cook food? (Sunlight!)",
+    "practice": "Q1: After a hot summer with no rain, a meadow pond dries up completely. Which basic need did the frogs lose immediately, and what must they do to survive?\n→ 答案：它们立刻失去了水（water，同时失去了水中庇护所 shelter）；为了活下去，它们必须尽快迁移到附近还有水的新湿地或池塘。（解析：紧扣动物四大基本需求及环境变化后的因果反应。）\nQ2: Name TWO basic needs shared by BOTH a rabbit and a sunflower, and ONE thing a rabbit needs that a sunflower does NOT need.\n→ 答案：共同需要：水（water）和空气（air）；兔子需要但向日葵不需要的：庇护所（shelter），而且兔子必须从外界找食物吃，而向日葵靠阳光自己制造食物。（解析：常考“动植物基本需求对比”，注意植物需要阳光和土壤养分，动物需要庇护所和现成食物。）"
   },
   {
     "id": "KP-SC-013",
@@ -1843,9 +1855,10 @@
     "back": "Physical = body part (sharp claws, camo fur, long neck). Behavioral = action they DO (migration, hibernation, hunting in packs).",
     "lang": "en-US",
     "speak": "Physical vs. Behavioral Adaptation",
-    "explain": "Adaptations come in two flavors: what an animal HAS on its body (physical) and what an animal DOES as an action (behavioral). Sharp claws, thick blubber, and camouflaged fur are physical adaptations you can point to in a photo, while migrating south, hibernating, or hunting in packs are behavioral adaptations.\n中文点拨：身体适应（physical adaptation）是“长在身上的特征”（尖爪、保护色、长脖子）；行为适应（behavioral adaptation）是“做出来的动作习惯”（迁徙、冬眠、群猎）。",
+    "explain": "An adaptation is any special feature or habit that helps an animal survive and raise young in its habitat, and scientists split adaptations into two clear types. A physical adaptation is a built-in body part you can see on the animal—such as webbed feet for paddling, thick blubber for icy water, sharp claws for gripping, or camouflaged fur for hiding. A behavioral adaptation is an action the animal DOES—such as birds migrating south for winter, bears hibernating to save energy, or wolves hunting together in packs. Think \"body PART = physical, ACTION = behavioral\"!\n中文详讲：动物适应环境靠两大法宝：身体适应（physical adaptation）是“长在身上的结构特征”，比如鸭蹼、厚脂肪、保护色、尖爪；行为适应（behavioral adaptation）是“做出来的动作或习性”，比如候鸟迁徙、熊冬眠、狼群协作捕猎、负鼠装死。只要问自己一句“这是它身上长的，还是它做出来的动作”，就绝不会选错！",
     "example": "A duck's webbed feet are a physical adaptation for paddling, while Canada geese flying thousands of miles south before winter is a behavioral adaptation.",
-    "tip": "Easy split: Body PART = Physical; ACTION/Habit = Behavioral! Ask Austin: Is a bear sleeping all winter physical or behavioral? (Behavioral!)"
+    "tip": "Easy split: Body PART = Physical; ACTION/Habit = Behavioral! Ask Austin: Is a bear sleeping all winter physical or behavioral? (Behavioral!)",
+    "practice": "Q1: Label each trait as Physical (P) or Behavioral (B): (1) A camel's wide flat feet that keep it from sinking in sand; (2) An opossum \"playing dead\" to trick a fox; (3) A porcupine's sharp quills; (4) Monarch butterflies flying south every autumn.\n→ 答案：(1) P（身体特征）；(2) B（装死动作）；(3) P（尖刺是身体部位）；(4) B（迁徙行为）（解析：宽脚掌和尖刺属于天生身体结构；装死和迁徙属于生存行为。）\nQ2: Why do some cold-climate animals migrate OR hibernate during winter? What survival problem do both behavioral adaptations solve?\n→ 答案：冬天天气严寒、食物极度稀缺；迁徙（migration）让动物飞到温暖且食物充足的地方，冬眠（hibernation）则降低体温和能耗、熬过缺粮的寒冬。（解析：两者解决的都是冬季“低温 + 缺食物”的生存危机。）"
   },
   {
     "id": "KP-SC-014",
@@ -1857,9 +1870,10 @@
     "back": "Egg → Larva (caterpillar) → Pupa (chrysalis) → Adult butterfly.",
     "lang": "en-US",
     "speak": "Complete Metamorphosis (Butterfly)",
-    "explain": "Butterflies go through a 4-stage complete metamorphosis where the young insect looks totally different from the flying adult. First comes a tiny egg on a leaf, then a hungry eating larva (caterpillar), next a quiet changing pupa inside a chrysalis, and finally an adult butterfly ready to fly and lay new eggs!\n中文点拨：蝴蝶完全变态发育四阶段：卵（Egg）→ 幼虫/毛毛虫（Larva，疯狂吃叶长大）→ 蛹（Pupa，在蛹壳里大变形）→ 成年蝴蝶（Adult）。",
+    "explain": "A butterfly goes through complete metamorphosis—a dramatic 4-stage life cycle where the young insect looks nothing like the flying adult! It begins as a tiny egg laid on a food leaf, hatches into a hungry larva (caterpillar) whose main job is eating and shedding its skin as it grows fast, then wraps into a quiet pupa (inside a chrysalis) where its body completely rebuilds wings, long legs, and a coiled tongue. Finally, an adult butterfly emerges to fly, drink nectar, and lay new eggs so the cycle starts all over—very different from puppies or kittens, which look like miniature adults from day one!\n中文详讲：蝴蝶经历的是四阶段“完全变态发育（complete metamorphosis）”，小时候和长大后完全判若两物：卵（Egg）→ 疯狂啃叶长身体的幼虫/毛毛虫（Larva）→ 在蛹壳里静止“大改造”长出翅膀的蛹（Pupa / chrysalis）→ 能飞翔并产卵开启新循环的成虫（Adult）。考试常把蝴蝶和狗、猫对比：小狗一出生就像缩小版大狗，没有变态发育过程。",
     "example": "A monarch butterfly lays a pinhead-sized egg on a milkweed leaf; the striped caterpillar munches leaves for two weeks, hangs in a jade-green chrysalis, and emerges with orange wings!",
-    "tip": "Remember the 4-letter order E-L-P-A: Egg → Larva → Pupa → Adult! Ladybugs and beetles follow the exact same 4 stages too!"
+    "tip": "Remember the 4-letter order E-L-P-A: Egg → Larva → Pupa → Adult! Ladybugs and beetles follow the exact same 4 stages too!",
+    "practice": "Q1: In a butterfly's life cycle, during which stage does it eat the most leaves to grow rapidly, and during which stage does it stay still inside a protective covering while its wings form?\n→ 答案：疯狂吃叶生长：Larva（幼虫/毛毛虫）；在保护壳内静止长出翅膀：Pupa（蛹 / chrysalis）（解析：四个阶段各有明确分工——卵是起点、幼虫狂吃、蛹期大变形、成虫繁殖。）\nQ2: How is a butterfly's life cycle DIFFERENT from a puppy's life cycle?\n→ 答案：小狗是胎生，出生时就和成年狗长得差不多，只是体型小；蝴蝶从卵孵化，要经历卵→幼虫→蛹→成虫四阶段完全变态发育，幼年形态和成年形态完全不同。（解析：考查完全变态发育与直接发育的本质区别。）"
   },
   {
     "id": "KP-SC-015",
@@ -1871,9 +1885,10 @@
     "back": "Eggs → Tadpole (swims with tail, gills) → Froglet (grows legs, lungs) → Adult Frog.",
     "lang": "en-US",
     "speak": "Frog Life Cycle",
-    "explain": "A frog's life cycle shows amphibian metamorphosis right before your eyes as it transforms from a water swimmer into a land hopper. It begins as jelly eggs in water, hatches into a gill-breathing tadpole with a tail, grows back and front legs plus lungs as a froglet, and loses its tail to become an adult frog.\n中文点拨：青蛙生命周期四步曲：水中胶状卵（Eggs）→ 用鳃和尾巴游泳的蝌蚪（Tadpole）→ 长出四肢和肺的小幼蛙（Froglet）→ 尾巴消失的成年青蛙（Adult Frog）。",
+    "explain": "A frog's life cycle is a real-life superhero transformation from a water-breathing swimmer into a land-hopping adult! Stage 1 starts as clusters of soft, jelly-coated eggs floating in calm pond water. In Stage 2, a gill-breathing tadpole hatches with a long tail for swimming and no legs; in Stage 3, the froglet grows back legs first, then front legs, develops lungs inside, and starts absorbing its shrinking tail. By Stage 4, the tail is completely gone and the adult frog breathes air with lungs on land, returning to water to lay eggs for the next generation!\n中文详讲：青蛙的生命周期上演了从“水中泳将”到“陆地跳高冠军”的变形记：水中胶状卵（Eggs）→ 用鳃呼吸、靠长尾游泳的蝌蚪（Tadpole）→ 先长后腿再长前腿、长出肺且尾巴渐短的小幼蛙（Froglet）→ 尾巴彻底消失、用肺呼吸的成年青蛙（Adult Frog）。最关键的生理转折点就是呼吸方式从水里的鳃（gills）切换成陆地上的肺（lungs）。",
     "example": "Watch a spring pond closely: clusters of clear frog eggs turn into wriggling black tadpoles, then tiny froglets with little legs and shrinking tails hopping onto lily pads.",
-    "tip": "Big science shift during the frog cycle: Breathing switches from GILLS (tadpole in water) to LUNGS (adult frog on land)!"
+    "tip": "Big science shift during the frog cycle: Breathing switches from GILLS (tadpole in water) to LUNGS (adult frog on land)!",
+    "practice": "Q1: Austin spots a tiny pond animal with 4 small legs and a short stubby tail that is starting to climb onto a lily pad. Which frog life-cycle stage is it, and what will happen to its tail next?\n→ 答案：Froglet（幼蛙期）；接下来它的尾巴会继续缩短直至完全消失，变成成年青蛙（Adult Frog）。（解析：长出四肢但还留着短尾是 Froglet 的典型标志。）\nQ2: Why do adult frogs lay their eggs in water instead of dry soil, and why can't a newborn tadpole live on dry land?\n→ 答案：青蛙卵没有硬蛋壳保护，只有柔软胶膜，放在干土里会很快干死；刚孵出的小蝌蚪只有鳃和尾巴，没有肺也没有腿，离开水就无法呼吸和移动。（解析：紧扣“无硬壳卵需保湿”和“蝌蚪用鳃呼吸”两个科学原因。）"
   },
   {
     "id": "KP-SC-016",
@@ -1885,9 +1900,10 @@
     "back": "Roots = absorb water/nutrients & hold plant in soil. Stem = holds plant up & carries water. Leaves = make food using sunlight. Flowers = make seeds/fruit.",
     "lang": "en-US",
     "speak": "Plant Parts & Jobs",
-    "explain": "Every part of a flowering plant is a team player with a specific job that keeps the whole plant alive and reproducing. Roots anchor the plant and absorb water/nutrients, the stem supports it and carries water up, leaves make food with sunlight, and flowers produce seeds (often inside fruit).\n中文点拨：开花植物四大器官分工明确：根固定吸水吸养分、茎支撑并向上运水、叶靠阳光造食物、花负责结出种子和果实。",
+    "explain": "A flowering plant works like a 4-part team where every organ has a vital job keeping the whole organism alive and reproducing. Underground, roots anchor the plant tightly in soil and soak up water and dissolved mineral nutrients. The stem stands strong to lift leaves toward sunlight while tiny tubes inside act like drinking straws carrying water upward and food downward. Flat green leaves trap sunlight to make sugary food, and bright flowers attract pollinators so the plant can produce seeds (often tucked inside fruit) to grow brand-new plants!\n中文详讲：开花植物的四大器官各司其职、环环相扣：根在地下负责抓稳土壤并吸水吸养分；茎既像骨架支撑植物向光生长，内部管道又像吸管向上输水、向下输养分；叶片铺开接住阳光制造食物；花负责传粉结出种子和果实来繁衍下一代。任何一个器官受损，整株植物都会受影响。",
     "example": "Picture a tomato plant in a garden: roots drink from the soil, the sturdy green stem lifts branches up, leaves cook sugar in the sun, and yellow flowers turn into seed-filled red tomatoes!",
-    "tip": "Body-action memory: Stomp feet = ROOTS (hold & drink); Stand tall = STEM (carry up); Wave open hands to sun = LEAVES (make food); Cup hands = FLOWERS (make seeds)!"
+    "tip": "Body-action memory: Stomp feet = ROOTS (hold & drink); Stand tall = STEM (carry up); Wave open hands to sun = LEAVES (make food); Cup hands = FLOWERS (make seeds)!",
+    "practice": "Q1: You place a freshly cut celery stalk (a stem) into a cup of blue-colored water overnight, and the next morning tiny blue dots appear at the top and the leaves turn pale blue! Which plant-part job does this lab prove?\n→ 答案：证明了茎（Stem）具有把水从下往上输送到叶片的功能！（解析：蓝色墨水顺着茎内部的输水管道被运到顶端叶片，这是经典的植物输水实验。）\nQ2: A hailstorm knocks almost all the leaves off a young tomato plant, while its roots and stem stay undamaged. Why will the plant struggle to keep growing?\n→ 答案：因为叶片（Leaves）是利用阳光制造食物的工厂，没了叶子，植物就无法合成足够维持生长的糖分食物。（解析：直接关联叶片“造食物”的核心职责。）"
   },
   {
     "id": "KP-SC-017",
@@ -1899,9 +1915,10 @@
     "back": "Sunlight, Water, Air, Nutrients (from soil), and Space to grow.",
     "lang": "en-US",
     "speak": "What Plants Need to Grow",
-    "explain": "For a plant to grow healthy and tall, all 5 essentials must be present: sunlight, water, air, soil nutrients, and enough space for its roots and leaves to spread out. If plants are packed too tightly in a tiny cup or locked away from light, they grow weak and stunted.\n中文点拨：植物茁壮成长的五大要素：阳光、水、空气、土壤养分（nutrients）和充足空间（space），少任何一样都会长不好。",
+    "explain": "For a seed to sprout and grow into a strong, healthy plant, 5 essential needs must be met: sunlight, water, air, soil nutrients, and enough space. Sunlight gives leaves the energy to make food, water keeps stems upright and mixes with carbon dioxide from air during food-making, and mineral nutrients from soil act like plant vitamins. Space is the sneaky fifth need kids often forget—when too many seedlings crowd into a tiny pot, their roots tangle and leaves shade each other, causing every plant to stay weak and stunted!\n中文详讲：植物长高长壮缺一不可的五大要素是：阳光、水、空气、土壤养分（nutrients）和生长空间（space）。前四样孩子一般都能背出来，但考试最常把第 5 样“空间（space）”藏在情境题里——如果盆太小、种子撒太密，根系抢水抢养分、叶子互相挡阳光，幼苗就会长成瘦弱的“豆芽菜”。",
     "example": "Gardeners space lettuce seeds several inches apart in sunny, watered, nutrient-rich soil so every plant has enough room and light to grow big crisp heads.",
-    "tip": "Don't forget SPACE and NUTRIENTS! Ask Austin: Why do gardeners thin out crowded baby seedlings? (So each plant gets enough space, water, and sunlight!)"
+    "tip": "Don't forget SPACE and NUTRIENTS! Ask Austin: Why do gardeners thin out crowded baby seedlings? (So each plant gets enough space, water, and sunlight!)",
+    "practice": "Q1: Two identical bean plants get the same pot, soil, and daily water. Plant A sits on a sunny windowsill, while Plant B stays inside a dark closet for 2 weeks. Predict how Plant B will look compared to Plant A, and explain WHY!\n→ 答案：Plant B 会发黄、细弱甚至枯萎，而 Plant A 翠绿粗壮（解析：暗柜里缺少阳光 sunlight，Plant B 的叶片无法进行光合作用制造食物，只能消耗完种子里原有能量后变弱发黄。）\nQ2: Austin plants 25 sunflower seeds squeezed into one small paper cup, even though he puts it in bright sunlight and waters it every day. Which of the 5 plant needs is missing, and how will that affect the seedlings?\n→ 答案：缺少空间（Space，很快也会导致每株分到的土壤养分和水分不足）；结果幼苗根系缠绕、叶子互相遮挡阳光，全都长不高、长得瘦弱。（解析：精准识别“过度拥挤 = 缺少空间”的经典考点。）"
   },
   {
     "id": "KP-SC-018",
@@ -1913,9 +1930,10 @@
     "back": "Leaves take in sunlight, water, and carbon dioxide to make sugar (food) and release oxygen!",
     "lang": "en-US",
     "speak": "Photosynthesis (Simple)",
-    "explain": "Photosynthesis is the big science word for how green leaves work like solar-powered food factories! Leaves absorb sunlight energy, pull in water from the stem and carbon dioxide gas from the air, cook them into sugary food for the plant, and release fresh oxygen gas for animals and people to breathe.\n中文点拨：光合作用（photosynthesis）就是绿叶利用阳光能量，把水和空气中的二氧化碳加工成植物自己的食物（糖分），同时释放出人类和动物呼吸所需的氧气！",
+    "explain": "Photosynthesis—literally \"light\" (photo) + \"putting together\" (synthesis)—is how green leaves act like solar-powered kitchens to make a plant's own food! Inside green leaves, a green substance called chlorophyll traps sunlight energy and uses it to combine water (carried up from roots) and carbon dioxide gas (taken in from air) into sugar that feeds the plant. Even better, leaves release fresh oxygen gas as a leftover gift into the air—meaning photosynthesis both feeds the plant world AND supplies the oxygen that humans and animals breathe every second!\n中文详讲：光合作用（photosynthesis）就是绿叶利用阳光能量“自己做饭”的神奇过程：叶片里的叶绿素吸收阳光，把根吸上来的水和空气中的二氧化碳（原料三件套）加工成植物自己吃的糖分食物，同时向外释放出人类和动物呼吸必需的氧气（产物两件套）。记住“三进两出”，二年级植物大题稳拿分！",
     "example": "Every leafy tree in your neighborhood park is quietly making its own sugar food all day while pumping fresh oxygen into the air Austin breathes!",
-    "tip": "Word parts: PHOTO = light + SYNTHESIS = putting together! Inputs: Sunlight + Water + Carbon Dioxide → Outputs: Food (sugar) + Oxygen!"
+    "tip": "Word parts: PHOTO = light + SYNTHESIS = putting together! Inputs: Sunlight + Water + Carbon Dioxide → Outputs: Food (sugar) + Oxygen!",
+    "practice": "Q1: Fill in the two missing blanks in the photosynthesis recipe: Inputs (3 things IN): Sunlight + Water + ________ → Outputs (2 things OUT): ________ + Oxygen.\n→ 答案：缺失的原料：Carbon dioxide（二氧化碳）；缺失的产物：Sugar / Food（糖分/食物）（解析：光合作用“三进”是阳光、水、二氧化碳，“两出”是糖分食物和氧气。）\nQ2: Give TWO scientific reasons why humans and animals could NOT survive if all green plants disappeared from Earth.\n→ 答案：① 没了植物光合作用，空气中将不再源源不断产生供人类和动物呼吸的氧气（oxygen）；② 植物是食物链起点的生产者（producers），没了植物，植食动物和肉食动物都会失去食物来源。（解析：从“供氧”和“供食”两大核心生态作用回答。）"
   },
   {
     "id": "KP-SC-019",
@@ -1927,9 +1945,10 @@
     "back": "Pollen moves between flowers (by bees, wind, birds) to make seeds. Seeds travel away from parent plant by wind, water, animals, or bursting pods.",
     "lang": "en-US",
     "speak": "Pollination & Seed Dispersal",
-    "explain": "Making a brand-new plant takes two big travel steps: first pollination moves powdery pollen between flowers so seeds can form, and next seed dispersal carries those finished seeds away from the parent plant to fresh sunny soil. Wind, flowing water, buzzing insects, furry animals, and even popping seed pods help plants travel!\n中文点拨：植物繁衍两步“旅行”：先靠蜜蜂、风、鸟完成传粉（pollination）结出种子，再靠风吹、水漂、动物带或果荚炸裂完成种子传播（seed dispersal）。",
+    "explain": "Flowering plants start the next generation in two distinct travel steps that MUST happen in order: first pollination, then seed dispersal. During pollination, powdery pollen moves from one flower to another—carried by bees, butterflies, hummingbirds, or wind—which allows the flower to form fertilized seeds (often inside fruit or pods). Next, seed dispersal moves those finished seeds away from the parent plant by wind (dandelion fluff), water (floating coconuts), animals (sticky burrs or eaten berries), or bursting pods so baby sprouts land in sunny, uncrowded soil instead of competing beneath their parent!\n中文详讲：开花植物生出新宝宝分两步接力，顺序绝对不能颠倒。第一步是传粉（pollination），靠蜜蜂、风或鸟把花粉送到花朵里，这样才能结出种子。第二步是种子传播（seed dispersal），靠风吹、水漂、动物带或果荚炸裂把成熟的种子送到远处的新土地，避免小苗全挤在妈妈树荫下抢阳光和水。",
     "example": "A bee pollinates a cherry blossom to make a cherry seed, then a hungry robin eats the cherry and drops the seed across the park where a new cherry tree can sprout.",
-    "tip": "Keep the order straight: Step 1 = POLLINATION (pollen moves to MAKE seeds); Step 2 = SEED DISPERSAL (seeds travel to NEW PLACES to grow)!"
+    "tip": "Keep the order straight: Step 1 = POLLINATION (pollen moves to MAKE seeds); Step 2 = SEED DISPERSAL (seeds travel to NEW PLACES to grow)!",
+    "practice": "Q1: Match each seed to its main seed-dispersal helper (Wind, Water, or Animals): (a) a fluffy dandelion seed; (b) a prickly burr clinging to a dog's fur; (c) a hollow coconut floating away from an island beach.\n→ 答案：(a) Wind（风力传播）；(b) Animals（动物附着皮毛传播）；(c) Water（水流漂浮传播）（解析：根据种子自身结构特征——绒毛、倒钩、中空能浮水——精准匹配传播方式。）\nQ2: Why is it helpful for an oak tree's seeds (acorns) to be carried far away by squirrels instead of all falling right under the parent oak tree?\n→ 答案：如果橡子全掉在母树正下方发芽，小树苗会被浓密树荫遮住，还要互相争夺阳光、水分、养分和空间；带到远处能找到阳光充足、不拥挤的新土壤，更容易存活。（解析：考查种子传播的生态意义。）"
   },
   {
     "id": "KP-SC-020",
@@ -1941,9 +1960,10 @@
     "back": "Desert cactus: thick waxy stem stores water + spines protect. Rainforest plants: huge leaves to catch sunlight + drip tips for rain.",
     "lang": "en-US",
     "speak": "Plant Habitat Adaptations",
-    "explain": "Because plants stay rooted in one habitat their whole lives, they have evolved smart shapes and surfaces to handle extreme heat, drought, heavy rain, or cold. Desert cacti use thick waxy water-storing stems and protective spines, while rainforest plants grow huge shade-catching leaves with pointed drip tips to shed torrential rain.\n中文点拨：植物扎根原地没法逃跑，全靠身体适应极端环境：沙漠仙人掌厚蜡茎储水+刺防失水防啃；雨林植物大片叶子抢阳光+滴水尖排雨水。",
+    "explain": "Because plants stay rooted in one place their entire lives and cannot walk away from blazing heat or pouring rain, they rely on clever physical adaptations suited to their exact habitat. In dry deserts, a cactus stores rainwater inside a thick, waxy stem, spreads shallow roots wide to soak up brief showers fast, and grows thin sharp spines instead of wide leaves so it loses almost no water while poking thirsty animals away. In dark, soaking tropical rainforests, plants solve the opposite problem with huge broad leaves to capture dim sunbeams and pointed waxy \"drip tips\" that shed heavy rain quickly so mold does not rot the leaf!\n中文详讲：植物没法像动物一样搬家逃跑，只能靠长在身上的“特种装备”硬扛极端环境。沙漠仙人掌面对酷热干旱，用厚蜡茎储水、浅而广的根抢雨水、细刺代替宽叶既省水又防啃。雨林植物面对阴暗暴雨，用宽大叶片抢微弱阳光，再靠光滑尖尖的“滴水尖（drip tips）”快速甩掉雨水防止叶片发霉。",
     "example": "In a shady rainforest floor, monster-sized elephant-ear leaves catch every stray sunbeam, while waxy pointed tips dump heavy rain so mold won't grow on the leaf.",
-    "tip": "Ask Austin: Why does a desert cactus have thin sharp spines instead of big wide leaves? (Wide leaves lose water fast in hot sun, while spines save water and poke thirsty animals!)"
+    "tip": "Ask Austin: Why does a desert cactus have thin sharp spines instead of big wide leaves? (Wide leaves lose water fast in hot sun, while spines save water and poke thirsty animals!)",
+    "practice": "Q1: What would likely happen if you planted a broad-leaved rainforest fern in a hot, dry desert? Explain using leaf shape and water!\n→ 答案：它会很快干枯死亡（解析：雨林蕨类的宽大薄叶片在干热沙漠中会飞快蒸发掉水分，而且它没有仙人掌那样能储水的厚蜡茎，无法忍受干旱。）\nQ2: Give TWO ways sharp spines help a desert cactus survive.\n→ 答案：① 与宽大叶片相比，细小的刺表面积极小，能大大减少水分蒸发；② 锋利的刺能扎退口渴的沙漠动物，防止它们啃食仙人掌富含水分的茎。（解析：沙漠仙人掌的刺同时起到“保水”和“防卫”双重作用。）"
   },
   {
     "id": "KP-SC-021",
@@ -1955,9 +1975,10 @@
     "back": "Sun → Producer (plant makes own food) → Consumer (eats plants/animals). Arrows point FROM the eaten TO the eater (direction energy flows!).",
     "lang": "en-US",
     "speak": "Food Chain Flow & Arrow Rule",
-    "explain": "A food chain maps how life energy travels through an ecosystem, starting with the Sun powering a producer (a green plant that makes its own food). Next, consumers get energy by eating plants or other animals—and every arrow MUST point from the thing being eaten INTO the eater to show where the energy goes.\n中文点拨：食物链展示生态系统里的能量流动：太阳 → 生产者（自己造食物的植物）→ 消费者（吃植物或吃动物的动物），箭头永远从“被吃的”指向“吃的”。",
+    "explain": "A food chain is a map showing how energy flows from one living thing to the next inside an ecosystem. Almost every food chain begins with the Sun, whose light energy powers a producer—a green plant that makes its own food—followed by consumers that get energy by eating plants or other animals. Here is the #1 Grade-2 exam rule to watch: every arrow MUST point FROM the organism being eaten INTO the eater, because the arrow shows the direction energy travels (\"gives energy to\"), NOT \"who eats whom\" backwards!\n中文详讲：食物链画的是生态系统里“能量流动的路线图”：几乎总是从太阳出发，先流向自己造食物的生产者（植物），再依次流向吃植物或吃动物的消费者。二年级考卷最高频的丢分点就是箭头画反——记住箭头永远从“被吃掉的”指向“吃它的嘴巴”，代表能量流进了捕食者肚子里！",
     "example": "In Sun → Acorn (Oak Tree) → Squirrel → Hawk, the oak tree is the producer, and both the squirrel and hawk are consumers.",
-    "tip": "Check 2 rules on every food chain drawing: 1) Does it start with SUN → PLANT? 2) Do all arrows point INTO the eater's mouth?"
+    "tip": "Check 2 rules on every food chain drawing: 1) Does it start with SUN → PLANT? 2) Do all arrows point INTO the eater's mouth?",
+    "practice": "Q1: A student draws this food chain: \"Snake → Mouse → Grass → Sun\". Find TWO mistakes and rewrite the food chain correctly!\n→ 答案：两处错误：① 起点写成了蛇而不是太阳和植物；② 所有箭头方向全画反了！正确写法：Sun → Grass → Mouse → Snake（解析：能量必须从太阳流向生产者草，再流向老鼠，最后流向蛇。）\nQ2: In the ocean food chain \"Sun → Kelp → Sea Urchin → Sea Otter\", name the producer and 2 consumers. If all sea otters disappeared, what would happen to the sea urchins at first?\n→ 答案：Producer（生产者）：Kelp（海带）；Consumers（消费者）：Sea Urchin（海胆）和 Sea Otter（海獭）；如果海獭全部消失，没了天敌捕食，海胆数量一开始会激增（接着可能会把海带啃光）。（解析：考查食物链角色识别与生态连锁反应。）"
   },
   {
     "id": "KP-SC-022",
@@ -1969,9 +1990,10 @@
     "back": "Herbivore = plants only. Carnivore = meat/animals only. Omnivore = BOTH plants and animals.",
     "lang": "en-US",
     "speak": "Herbivore vs. Carnivore vs. Omnivore",
-    "explain": "Scientists group animal consumers by what sits on their daily menu! Herbivores eat ONLY plants (flat grinding teeth), carnivores eat ONLY other animals (sharp tearing teeth or beaks), and omnivores eat BOTH plants and animals.\n中文点拨：按食性给动物分类：植食动物（herbivore）只吃植物，肉食动物（carnivore）只吃肉/动物，杂食动物（omnivore）植物和肉都吃（比如熊和大多数人类）。",
+    "explain": "Scientists sort animal consumers into three groups based on what they eat—and an animal's teeth or beak give away huge clues about its diet! Herbivores eat ONLY plants (like deer, giraffes, and rabbits) and usually have wide, flat back teeth for grinding tough leaves and grass. Carnivores eat ONLY other animals (like lions, sharks, and hawks) and have sharp, pointed fangs, claws, or hooked beaks for catching and tearing meat. Omnivores eat BOTH plants and animals (like black bears, raccoons, and most humans), so their mouths carry a combo of sharp front teeth and flat grinding molars!\n中文详讲：按日常菜单可以把动物消费者分成三类，而且看牙齿就能猜食性。植食动物（herbivore）只吃植物，后槽牙宽平适合研磨草叶；肉食动物（carnivore）只吃肉，长着尖利犬齿或弯钩嘴方便撕咬。杂食动物（omnivore）荤素通吃（如熊、浣熊和大多数人类），所以嘴里既有切咬的尖牙又有磨碎植物的平牙。",
     "example": "A giraffe munching tree leaves is an herbivore, a sharp-toothed lion hunting zebra is a carnivore, and a black bear eating both sweet berries and salmon is an omnivore!",
-    "tip": "Word clues: HERB-ivore eats HERBS (plants); CARN-ivore = meat (like chili con carne!); OMNI-vore = ALL (both plants and meat)!"
+    "tip": "Word clues: HERB-ivore eats HERBS (plants); CARN-ivore = meat (like chili con carne!); OMNI-vore = ALL (both plants and meat)!",
+    "practice": "Q1: A paleontologist finds a mystery animal skull with ONLY wide, flat grinding teeth and NO sharp pointed fangs. Is this animal most likely an herbivore, a carnivore, or an omnivore? Why?\n→ 答案：Herbivore（植食动物）（解析：清一色宽大扁平的臼齿专门用来研磨树叶和青草，没有用于撕裂肉类的尖利犬齿，因此最可能是只吃植物的植食动物。）\nQ2: Classify each animal as an Herbivore, Carnivore, or Omnivore: (a) A raccoon that eats berries, corn, frogs, and crayfish; (b) A koala that eats only eucalyptus leaves; (c) A great white shark that hunts seals and fish.\n→ 答案：(a) Raccoon = Omnivore（杂食，浆果玉米是植物、青蛙小龙虾是动物）；(b) Koala = Herbivore（只吃桉树叶）；(c) Great white shark = Carnivore（只捕食海豹和鱼类）。（解析：根据食物清单直接对应定义。）"
   },
   {
     "id": "KP-SC-023",
@@ -1983,9 +2005,10 @@
     "back": "Desert (hot/dry), Rainforest (warm/wet), Forest (4 seasons), Grassland (flat/grassy), Ocean (saltwater), Arctic/Tundra (freezing cold).",
     "lang": "en-US",
     "speak": "Major Habitats",
-    "explain": "Earth is divided into major habitats—distinct environments with their own climate, water, soil, and living communities. Each habitat challenges living things differently: scorching dry deserts, soaking warm rainforests, four-season forests, breezy grasslands, salty oceans, and freezing arctic tundras.\n中文点拨：地球六大主要栖息地各有气候和水土特点：干热沙漠、湿热雨林、四季温带森林、开阔草原、咸水海洋和严寒北极苔原，不同环境养育不同生物。",
+    "explain": "A habitat is a natural environment that provides living things with the right food, water, air, shelter, and climate to survive. Earth's major habitats look and feel completely different: deserts are hot and very dry; tropical rainforests are warm and rainy year-round; temperate forests have four clear seasons; grasslands are flat, breezy, and grassy; Arctic tundras are freezing and treeless; and oceans are huge saltwater habitats. Pay special attention to water habitats: ocean creatures are adapted to SALTWATER, while pond, lake, and river creatures need FRESHWATER and cannot easily swap homes!\n中文详讲：栖息地（habitat）是生物赖以生存的自然家园，地球六大主要栖息地气候与水土截然不同：干热沙漠、湿热雨林、四季温带森林、开阔草原、严寒北极苔原和咸水海洋。除了记住陆地五大栖息地的特征，考试还很爱考水域区分——海洋是咸水（saltwater），池塘河流是淡水（freshwater），两者里的生物不能随便互换家园。",
     "example": "Polar bears with thick white fur thrive in the icy Arctic tundra, kelp and sea turtles live in the saltwater ocean, and bison roam wide flat grasslands.",
-    "tip": "Match game! Ask Austin to name 1 plant or animal adapted to each: Desert, Rainforest, Ocean, and Arctic Tundra!"
+    "tip": "Match game! Ask Austin to name 1 plant or animal adapted to each: Desert, Rainforest, Ocean, and Arctic Tundra!",
+    "practice": "Q1: Match each clue to the right major habitat: (a) Freezing cold, icy snow, polar bears with thick blubber; (b) Saltwater, coral reefs, kelp forests, whales; (c) Four seasons where oak leaves turn orange and drop in fall.\n→ 答案：(a) Arctic / Tundra（北极苔原）；(b) Ocean（海洋）；(c) Temperate Forest（温带森林）（解析：抓住“严寒冰原”“咸水珊瑚”“四季落叶”三大核心地标线索。）\nQ2: Can a goldfish from a freshwater pond survive if someone releases it into the ocean? Why or why not?\n→ 答案：不能（No）！（解析：池塘是淡水 freshwater，海洋是咸水 saltwater，金鱼的身体只适应淡水环境，放进含盐量极高的海水里会无法生存。）"
   },
   {
     "id": "KP-SC-024",
@@ -1997,9 +2020,10 @@
     "back": "FAST (minutes/days): earthquake, volcano eruption, landslide, flood. SLOW (hundreds–millions of years): weathering, erosion by wind/water/ice.",
     "lang": "en-US",
     "speak": "Fast vs. Slow Earth Changes",
-    "explain": "Earth's landforms—mountains, valleys, cliffs, and beaches—never stay the same forever, and they change at two wildly different speeds. Fast changes like earthquakes, volcano eruptions, landslides, and floods reshape land in minutes or days, while slow changes like weathering, erosion, and crawling glaciers take hundreds to millions of years!\n中文点拨：地表形态一直在变：快速变化（地震、火山喷发、山体滑坡、洪水）几分钟到几天就剧变；慢速变化（风化、侵蚀、冰川刮擦）往往要花几百年甚至几百万年。",
+    "explain": "Earth's landforms—mountains, cliffs, valleys, and beaches—never stay frozen forever; they reshape at two dramatically different speeds! Fast Earth changes happen in seconds, hours, or days: earthquakes crack open roads, erupting volcanoes build new lava islands, heavy rain triggers mudslides and landslides, and rushing floods wash out riverbanks overnight. Slow Earth changes—like wind, rivers, waves, and crawling glaciers wearing down rock through weathering and erosion—move so gradually that carving a canyon or rounding off a mountain peak takes hundreds to millions of years!\n中文详讲：地球表面一直处于动态变化中，按时间跨度分为“快变化”和“慢变化”两类：地震、火山喷发、山体滑坡、洪水都是快速变化，几分钟到几天就能让地貌面目全非；而风化、流水侵蚀、冰川刮磨则属于慢速变化，需要成百上千年甚至几百万年才看得出巨大改变（比如科罗拉多大峡谷）。判断口诀：周末出门能亲眼看到它发生剧变的就是 Fast！",
     "example": "An erupting volcano can pile up a brand-new lava cone in a week (fast), whereas the Colorado River needed millions of years of erosion to carve the Grand Canyon (slow).",
-    "tip": "Speed test: Ask 'Could I watch this change happen on a weekend trip?' YES = Fast change; NO, takes centuries = Slow change!"
+    "tip": "Speed test: Ask 'Could I watch this change happen on a weekend trip?' YES = Fast change; NO, takes centuries = Slow change!",
+    "practice": "Q1: Sort each landform change into Fast (F) or Slow (S): (1) A river carving a deep rocky canyon; (2) A volcano erupting and creating a new lava hill; (3) Heavy rain causing a hillside landslide; (4) Wind sculpting a sandstone arch over thousands of years.\n→ 答案：(1) S（慢速）；(2) F（快速）；(3) F（快速）；(4) S（慢速）（解析：火山喷发和滑坡瞬间/几天内完成；河流切出峡谷和风雕出石拱需要成千上万年。）\nQ2: Right after an earthquake shakes a town, a straight road suddenly has a 1-meter jagged crack across it. Is this a fast or slow Earth change, and what is your evidence?\n→ 答案：Fast Earth change（快速地表变化）；证据：公路裂口是在地震发生的几秒到几分钟内突然形成的，而不是经过几百年慢慢磨出来的。（解析：用“耗时极短”作为核心证据说明。）"
   },
   {
     "id": "KP-SC-025",
@@ -2011,9 +2035,10 @@
     "back": "Weathering = BREAKING rock into smaller pieces. Erosion = MOVING those rock/soil pieces away by wind, water, or glaciers.",
     "lang": "en-US",
     "speak": "Weathering vs. Erosion",
-    "explain": "Weathering and erosion work as a two-part team to reshape Earth's rocky crust. Weathering is the demolition crew that breaks big rocks into tiny fragments using wind, water, freezing ice, or roots; erosion is the moving truck that carries those broken rock and soil pieces away to somewhere new.\n中文点拨：用工程队来秒记：风化（weathering）是“拆迁队”，把大石原地敲碎；侵蚀（erosion）是“搬运队”，用风、流水或冰川把碎石泥土运走。",
+    "explain": "Weathering and erosion are a two-step slow-change team that sculpts Earth's rocks and soil, yet each does a completely different job! Weathering happens right IN PLACE—water freezing and expanding inside rock cracks, pounding rain, blowing sand, or pushing plant roots slowly BREAK solid rock into smaller pebbles, sand, and soil. Erosion is all about MOVEMENT—wind, rushing rivers, crashing ocean waves, gravity, or moving glaciers pick up those broken bits and CARRY them away to a new place! Remember: plants help stop erosion because their underground roots grip soil tightly.\n中文详讲：风化（weathering）和侵蚀（erosion）经常联手改造地表，但分工完全不同：风化是“原地拆迁队”，靠结冰胀裂、雨打风吹、树根撑裂把大石头一点点碎成小石子和泥沙；侵蚀是“长途搬运队”，靠风、流水、海浪或冰川把碎石泥土搬去别处。想防止山坡水土流失（侵蚀），最有效的自然办法就是种草植树，用根系牢牢抓住泥土！",
     "example": "Ocean waves pounding a rocky cliff break off chunks of stone (weathering), and strong currents sweep the crushed sand down the coast to build a sandy beach (erosion).",
-    "tip": "Chant it twice: 'Weathering = BREAK it! Erosion = MOVE it!' Never swap the demolition crew with the moving truck!"
+    "tip": "Chant it twice: 'Weathering = BREAK it! Erosion = MOVE it!' Never swap the demolition crew with the moving truck!",
+    "practice": "Q1: Decide whether each describes Weathering (W) or Erosion (E): (a) Rainwater seeps into a boulder crack, freezes into ice, and splits the rock apart; (b) A fast mountain river washes mud and pebbles downstream into a valley.\n→ 答案：(a) Weathering（风化，水结冰把岩石原地胀裂变碎）；(b) Erosion（侵蚀，河水把泥沙碎石搬运到下游新位置）（解析：紧扣“Break it 原地敲碎 = Weathering” vs. “Move it 运走 = Erosion”。）\nQ2: Why do farmers and park rangers plant grass and trees on bare, steep hillsides?\n→ 答案：为了防止土壤侵蚀（erosion）！植物的根系在地下交织成网，把松散泥土牢牢抓紧，防止大雨和狂风把山坡上的表层好土冲走或吹走。（解析：把“植物根部固土”与“减缓侵蚀”建立清晰因果链。）"
   },
   {
     "id": "KP-SC-026",
@@ -2025,9 +2050,10 @@
     "back": "Rocks, soil, water, air, trees, sunlight, oil, minerals. People use them to make products (trees → paper; clay → bricks).",
     "lang": "en-US",
     "speak": "Natural Resources",
-    "explain": "Natural resources are Earth's built-in gifts—like rocks, soil, water, air, trees, sunlight, oil, and minerals—that people depend on for food, energy, shelter, and tools. Almost every product in your house started out as one or more of these natural resources!\n中文点拨：自然资源是地球自带的宝藏（岩石、土壤、水、空气、树木、阳光、石油、矿产），我们生活中的几乎一切日用品都由它们加工而来。",
+    "explain": "Natural resources are useful materials found straight in nature—not built in a factory—including sunlight, air, water, soil, rocks, trees, minerals, coal, and oil. Almost every object around your house began as one or more natural resources transformed by people: pine trees become paper and wooden furniture, clay soil is baked into bricks and mugs, sand is melted into glass windows, and cotton plants are spun into T-shirts! Because clean fresh water takes care to protect and underground resources like oil, coal, and minerals can run out, humans must use Earth's gifts wisely instead of wasting them.\n中文详讲：自然资源是地球天然赐予我们的有用材料（阳光、空气、水、土壤、岩石、树木、矿产、石油等），我们家里几乎每件人造物品都能顺藤摸瓜找到对应的自然资源原料，比如树木变纸张、黏土烧砖块、沙子炼玻璃、棉花织衣服。像石油、煤炭和金属矿产都是用一点少一点的有限资源，所以必须珍惜节约。",
     "example": "Builders bake clay soil into bricks for houses, factories turn pine trees into notebook paper, and solar panels turn bright sunlight into electricity.",
-    "tip": "Because resources like coal, oil, and clean fresh water aren't endless, we must conserve them with the 3 Rs! Ask Austin: What natural resource makes bricks? (Clay/soil!)"
+    "tip": "Because resources like coal, oil, and clean fresh water aren't endless, we must conserve them with the 3 Rs! Ask Austin: What natural resource makes bricks? (Clay/soil!)",
+    "practice": "Q1: Match each everyday product to the main natural resource it came from: (a) wooden desk; (b) glass window; (c) clay flower pot; (d) wool winter sweater.\n→ 答案：(a) 树木（trees / wood）；(b) 沙子/矿石（sand / minerals）；(c) 黏土/土壤（clay / soil）；(d) 绵羊/动物毛（animals / sheep）（解析：练习把成品倒推回自然界的原始资源。）\nQ2: Sort these 5 items into \"Natural Resource\" vs. \"Human-Made Product\": sunlight, plastic bottle, river water, notebook paper, iron ore rock.\n→ 答案：Natural Resource（自然资源）：sunlight（阳光）、river water（河水）、iron ore rock（铁矿石）；Human-Made Product（人造产品）：plastic bottle（塑料瓶）、notebook paper（笔记本纸）（解析：自然界直接存在的是自然资源，经工厂加工制成的是人造产品。）"
   },
   {
     "id": "KP-SC-027",
@@ -2039,9 +2065,10 @@
     "back": "Reduce = use less. Reuse = use the same item again. Recycle = turn old materials (paper, plastic, metal) into new products.",
     "lang": "en-US",
     "speak": "3 Rs: Reduce, Reuse, Recycle",
-    "explain": "Practicing the 3 Rs—Reduce, Reuse, Recycle—is how kids and families conserve Earth's natural resources and keep trash out of rivers and forests. Reduce means using less energy or stuff, Reuse means using the same item again and again, and Recycle means sorting materials so factories can turn them into new products.\n中文点拨：环保 3R 就像保护地球的三道盾牌：第一选 Reduce 少消耗，第二选 Reuse 反复用，用完最后选 Recycle 回收再造新产品。",
+    "explain": "Practicing the 3 Rs—Reduce, Reuse, Recycle—protects Earth's natural resources, saves energy, and keeps trash out of landfills and oceans. They are listed in order from BEST to good: Reduce means using less in the first place (shutting off lights, taking shorter showers, skipping extra plastic bags); Reuse means using the same item over and over without remaking it (refillable bottle, hand-me-down clothes); and Recycle means sorting used paper, metal, glass, or plastic so factories can melt or pulp it into brand-new items. Reducing and reusing first saves even more energy than recycling because no factory remaking is needed!\n中文详讲：环保 3R 原则（Reduce 减量、Reuse 复用、Recycle 回收）不仅是好习惯，而且顺序很有讲究：排第一的 Reduce 从源头少消耗最环保；排第二的 Reuse 把同一件东西反复用或改作他用；最后实在不能用了再 Recycle 分类回收，送回工厂重新熔炼或打浆造新物。能做到前两步，连回收工厂消耗的水电也能省下来！",
     "example": "Switching off bedroom lights when you leave (Reduce), drawing on the blank back side of scrap paper (Reuse), and putting glass jars and cardboard in the recycling bin (Recycle).",
-    "tip": "Why are the 3 Rs listed in that exact order? Reducing first saves the most energy and resources before any trash is even made!"
+    "tip": "Why are the 3 Rs listed in that exact order? Reducing first saves the most energy and resources before any trash is even made!",
+    "practice": "Q1: Label each habit as Reduce, Reuse, or Recycle: (a) Turning off the water tap while brushing your teeth; (b) Decorating an empty glass jam jar to hold crayons; (c) Putting crushed aluminum cans in the blue bin so a factory melts them into new cans.\n→ 答案：(a) Reduce（少用水，源头减量）；(b) Reuse（玻璃罐洗净改作画笔筒，直接复用）；(c) Recycle（铝罐送去工厂回炉再造新罐，回收再造）（解析：区分“直接再用 Reuse”和“回厂重造 Recycle”是最高频考点！）\nQ2: Why is carrying a washable stainless-steel water bottle to school even better for Earth than buying a new plastic bottle and recycling it every day?\n→ 答案：自带可清洗水壶践行了 Reuse（反复使用）并 Reduce（减少塑料消耗）；哪怕每天回收塑料瓶，运输和工厂熔化重造塑料依然要消耗大量能源和水，而反复用同一个水壶完全避免了制造新垃圾。（解析：解释 3R 优先顺序背后的科学道理。）"
   },
   {
     "id": "KP-SCI-001",
@@ -2053,9 +2080,10 @@
     "back": "Humus = decayed plants/animals in rich soil. Dam = wall across a river holding back water. Levee = wall along riverbanks stopping floods. Terraces = flat steps cut into hills to stop soil erosion.",
     "lang": "en-US",
     "speak": "Humus, Levees, Dams & Terraces",
-    "explain": "These 4 powerhouse Earth words explain how soil stays fertile and how engineers protect towns and farms from water damage. Humus is dark decayed plant and animal matter that packs soil with nutrients; dams block rivers across to store water, levees line riverbanks to stop floods, and terraces are flat staircase steps cut into hillsides to stop rain from washing soil away!\n中文点拨：四大地球与土地保护进阶词：腐殖质（humus）让土壤肥沃；水坝（dam）横跨河流蓄水防洪；河堤（levee）沿河岸筑墙挡洪水；梯田（terraces）在山坡切出台阶防泥土流失。",
+    "explain": "These 4 Earth-science terms explain how soil stays rich and how engineers protect farms and towns from floodwater and erosion. Humus is the dark, crumbly remains of decayed plants and animals mixed into topsoil—it acts like a nutrient sponge that feeds roots and holds moisture! To manage moving water and land, engineers build a dam ACROSS a river to block and store water in a reservoir, build levees ALONG both riverbanks like tall side walls to keep floodwater out of towns, and carve flat staircase-like terraces into steep hillsides so rainwater slows down instead of washing precious topsoil away.\n中文详讲：这四个高阶地球词汇串联起了“肥沃土壤”和“防洪护土工程”：腐殖质（humus）是动植物腐烂后留在表土里的深色养分海绵；水坝（dam）横着拦住河流用来蓄水发电；河堤（levee）顺着河岸两边筑起挡墙防洪水漫进城镇；梯田（terraces）在陡峭山坡切出一级级平地，减缓雨水冲刷、保住水土。最易混的 dam 和 levee 只要记住“横拦是坝、顺岸是堤”！",
     "example": "Farmers in hilly southern China carve wide green terraces into mountainsides so rainwater pauses on each flat step instead of rushing downhill with the soil.",
-    "tip": "Don't mix Dam vs. Levee: A DAM goes ACROSS a river (like a gate); a LEVEE runs ALONG the riverbanks (like tall walls beside the water)!"
+    "tip": "Don't mix Dam vs. Levee: A DAM goes ACROSS a river (like a gate); a LEVEE runs ALONG the riverbanks (like tall walls beside the water)!",
+    "practice": "Q1: Match each land or water problem to the best solution (Dam, Levee, or Terraces): (a) Spring floodwater spills over a river's banks into nearby neighborhoods; (b) Steep mountain farmland loses soil every time heavy rain rushes downhill; (c) A dry valley needs to block a river to store drinking water.\n→ 答案：(a) Levee（河堤，沿河岸挡洪水漫堤）；(b) Terraces（梯田，阶梯式平地减缓坡面水流防侵蚀）；(c) Dam（水坝，横跨河谷拦水蓄水）（解析：精准对应三种工程结构的位置与功能。）\nQ2: Soil A is pale, gritty sand with no dark bits; Soil B is dark brown, crumbly soil rich in decayed leaves (humus). Which soil will grow healthier bean plants, and WHY?\n→ 答案：Soil B（解析：Soil B 富含腐殖质 humus，既能给植物根系提供丰富养分，又能像海绵一样锁住水分；而纯沙子漏水太快且缺乏养分。）"
   },
   {
     "id": "KP-SCI-002",
@@ -2067,9 +2095,10 @@
     "back": "Pine/fir trees have NO flowers — they make seeds inside CONES! Ferns and mosses use spores.",
     "lang": "en-US",
     "speak": "Plants Without Flowers: Cones & Spores",
-    "explain": "Not every green plant makes colorful flowers to reproduce—nature has two other awesome seed-and-spore strategies! Evergreen conifers like pine and fir trees form seeds inside tough woody cones, while ancient shade-loving plants like ferns and mosses don't make seeds at all—they release clouds of tiny dust-like spores.\n中文点拨：无花植物的两大繁殖妙招：松树、冷杉等针叶树用木质球果（cones）结种子；蕨类（ferns）和苔藓（mosses）既不开花也不结种子，而是靠微小的孢子（spores）繁殖。",
+    "explain": "Not all green plants grow bright flowers to reproduce—Earth has two big groups of non-flowering plants with totally different strategies! Evergreen conifers like pine, spruce, and fir trees have NO flowers; instead, they grow seeds tucked safely inside tough woody scales called cones, which dry and open so winged seeds can drift away. Meanwhile, shade-loving ferns and mosses produce neither flowers NOR seeds—they reproduce by releasing clouds of microscopic, dust-like spores (you can even spot tiny brown spore dots on the underside of fern leaves!) that float in air or water to start new plants.\n中文详讲：并不是所有绿色植物都要靠开花才能繁衍后代！无花植物分两大阵营：松树、冷杉、云杉等针叶树不开花，但会用木质球果（cones）保护并孕育种子；而蕨类（ferns）和苔藓（mosses）既不开花也不结种子，而是释放肉眼几乎看不见的微小孢子（spores，夏天翻开蕨叶背面常能看到整齐的小棕点）随风随水传播。做植物分类题时要分清“花、球果、孢子”三条线！",
     "example": "Flip over a woodland fern leaf in summer and you may spot neat rows of tiny brown dots—those hold thousands of spores ready to blow away and start new ferns!",
-    "tip": "3-way plant sorting: Flowers → apple/rose; Cones (seeds, no flowers) → pine/fir; Spores (no flowers, no seeds) → fern/moss!"
+    "tip": "3-way plant sorting: Flowers → apple/rose; Cones (seeds, no flowers) → pine/fir; Spores (no flowers, no seeds) → fern/moss!",
+    "practice": "Q1: Sort these 6 plants into Flowers, Cones, or Spores: apple tree, pine tree, woodland fern, sunflower, spruce tree, green moss.\n→ 答案：Flowers（开花结籽）：apple tree（苹果树）、sunflower（向日葵）；Cones（球果结籽）：pine tree（松树）、spruce tree（云杉）；Spores（孢子繁殖）：woodland fern（林地蕨）、green moss（苔藓）（解析：三类繁殖方式界限分明，针叶树归球果，蕨类和苔藓归孢子。）\nQ2: True or False: \"Every plant that makes seeds must grow colorful flowers first.\" Explain using an example!\n→ 答案：False（解析：松树、冷杉等针叶树（conifers）从来不开花，但它们会在木质球果 cones 里结出种子，所以“结种子不一定先开花”！）"
   },
   {
     "id": "KP-SCI-003",
@@ -2081,9 +2110,10 @@
     "back": "Camouflage = blending into the background so predators miss you. Mimicry = harmless animal looking like a dangerous/bad-tasting one!",
     "lang": "en-US",
     "speak": "Mimicry vs. Camouflage",
-    "explain": "Both camouflage and mimicry help animals stay off a predator's dinner plate, yet they work in completely different ways. Camouflage makes an animal disappear into its habitat background (hiding), while mimicry makes a safe animal imitate a dangerous or yucky-tasting species (bluffing!).\n中文点拨：深度辨析：保护色（camouflage）是“藏起来不被发现”（融进环境背景），拟态（mimicry）是“高调装成狠角色吓跑敌人”（模仿有毒/难吃的动物）。",
+    "explain": "Camouflage and mimicry are both clever physical adaptations that keep animals off a predator's menu, yet they work in completely opposite ways! Camouflage is the art of HIDING—an animal's color, pattern, or body shape blends into its background (like a green tree frog on a leaf or a walking-stick bug on a branch) so enemies overlook it completely. Mimicry is the art of BLUFFING—a harmless animal does not hide at all; instead, it copies the bright warning colors, body shape, or sound of a venomous, stinging, or awful-tasting creature so predators stay far away!\n中文详讲：保护色（camouflage）和拟态（mimicry）都是动物保命的“变装术”，但思路完全相反。保护色是“低调隐身”，把自己涂成和周围环境一样的底色花纹，让天敌看不见。拟态则是“高调虚张声势”，本身无毒无害的小动物故意模仿有毒、会蛰人或极难吃的狠角色（比如食蚜蝇模仿黄蜂、无毒王蛇模仿剧毒珊瑚蛇），把捕食者直接吓跑！",
     "example": "A snowy owl's white feathers blend into winter snowdrifts (camouflage), while a harmless hoverfly buzzes around in yellow-and-black wasp stripes so birds leave it alone (mimicry).",
-    "tip": "Ask Austin: If a butterfly has huge spots on its wings that look like scary owl eyes to frighten birds, is that camouflage or mimicry? (Mimicry—copying a predator!)"
+    "tip": "Ask Austin: If a butterfly has huge spots on its wings that look like scary owl eyes to frighten birds, is that camouflage or mimicry? (Mimicry—copying a predator!)",
+    "practice": "Q1: Label each adaptation as Camouflage or Mimicry: (a) A harmless scarlet kingsnake has bright red, yellow, and black stripes that look almost like a venomous coral snake; (b) An Arctic fox grows a pure white winter coat to disappear against the snow.\n→ 答案：(a) Mimicry（拟态，无毒蛇模仿剧毒珊瑚蛇的警戒条纹吓退天敌）；(b) Camouflage（保护色，白色冬毛融进雪地背景藏起来）（解析：看它是“融进背景躲起来”还是“装成另一种厉害动物”。）\nQ2: Why do animals that use mimicry often have BRIGHT, easy-to-see colors instead of dull brown or green?\n→ 答案：因为拟态的目的不是藏起来，而是模仿有毒或难吃动物身上显眼的“警告色”，让捕食者一眼认出并主动避开它们；而保护色才需要暗淡或与背景一致的颜色来隐身。（解析：点透两者策略差异的绝佳深挖题。）"
   },
   {
     "id": "KP-SCI-004",
@@ -2095,9 +2125,10 @@
     "back": "Plants give animals oxygen, food, and shelter (nests). Animals help plants by pollinating flowers and carrying seeds to new places!",
     "lang": "en-US",
     "speak": "How Plants & Animals Help Each Other",
-    "explain": "In every ecosystem, plants and animals are best teammates who depend on each other to survive—scientists call this interdependence! Plants supply animals with oxygen to breathe, food to eat, and cozy shelters/nests, while animals pay plants back by pollinating flowers, carrying seeds to new soil, and loosening dirt (like earthworms).\n中文点拨：动植物互利共生（interdependence）：植物为动物提供氧气、食物和筑巢栖身处；动物帮植物传粉、把种子带到远处，蚯蚓还能松土肥地。",
+    "explain": "Inside every ecosystem, plants and animals are linked in a two-way survival partnership called interdependence—each group supplies things the other desperately needs! Plants help animals by releasing fresh oxygen during photosynthesis, producing food at the base of food chains, and providing safe shelters like tree hollows, shady bushes, and nesting branches. Animals pay plants right back by pollinating flowers (bees, butterflies, hummingbirds), carrying seeds to sunny new soil (birds and squirrels), and loosening and fertilizing dirt (earthworms) so roots can grow strong!\n中文详讲：自然界里的动植物不是孤立生存的，而是互相依赖的黄金搭档，科学上叫“相互依存（interdependence）”。植物为动物提供呼吸用的氧气、维持生命的食物和筑巢躲避天敌的庇护所；动物则回报植物，帮花朵传粉、把种子带到远处新土壤，蚯蚓等还能松土肥地。回答这类考试题时，一定要记住写出“双向互助”！",
     "example": "An oak tree gives a squirrel shelter and acorns to eat, and when the squirrel buries extra acorns and forgets a few, brand-new oak trees sprout in spring!",
-    "tip": "Two-way test answer! Always be ready to give 1 way plants help animals (food/oxygen/shelter) AND 1 way animals help plants (pollination/seed dispersal)!"
+    "tip": "Two-way test answer! Always be ready to give 1 way plants help animals (food/oxygen/shelter) AND 1 way animals help plants (pollination/seed dispersal)!",
+    "practice": "Q1: A hummingbird sips sweet nectar from a red flower, gets yellow pollen dusted on its head, and flies to another red flower. Name ONE way the flower helps the bird AND ONE way the bird helps the flower!\n→ 答案：花帮助鸟：提供富含能量的花蜜作为食物（food）；鸟帮助花：把花粉带到下一朵花完成传粉（pollination），帮助植物结出种子！（解析：完整呈现动植物互利共生的双向关系。）\nQ2: If all bees and butterflies suddenly vanished from an apple orchard, how would that hurt BOTH the apple trees and local animals?\n→ 答案：没了传粉昆虫，苹果花无法顺利传粉，就结不出苹果和种子，导致苹果树难以繁殖下一代；同时，靠吃苹果维生的动物（鸟、松鼠、人类等）也会失去重要食物来源。（解析：理解生态系统中牵一发而动全身的连锁效应。）"
   },
   {
     "id": "KP-SCI-005",
@@ -2109,8 +2140,9 @@
     "back": "Natural changes: floods, droughts, wildfires, beavers building dams. Human changes: cutting forests, building cities, or planting trees to help.",
     "lang": "en-US",
     "speak": "Natural vs. Human Environmental Changes",
-    "explain": "Environments are always changing—sometimes from natural events and wild animals, and sometimes from human actions. Floods, droughts, wildfires, and beavers building dams are natural changes (which can help some species while harming others), whereas humans can either harm habitats (deforestation, litter, pollution) or help heal them (planting trees, cleaning rivers)!\n中文点拨：环境变化分两大来源：自然变化（洪水、干旱、野火、河狸筑坝）和人为变化（砍伐、污染是破坏，植树造林、清理河道和保护栖息地则是积极保护）。",
+    "explain": "Environments never stay the same forever—they change because of both natural events and human actions, and every change creates winners and losers! Natural changes include floods, droughts, lightning-sparked wildfires, and wild animals like beavers damming a stream into a pond—which may flood dry burrows for rabbits while creating a brand-new paradise for frogs and fish. Human changes can harm ecosystems through deforestation, litter, and water or air pollution, YET humans can also create helpful changes by planting native trees, cleaning polluted rivers, recycling, and building protected wildlife parks!\n中文详讲：环境变化分“自然变化”和“人为变化”两大类：洪水、干旱、雷击野火、河狸筑坝都是自然变化，往往对一部分生物不利，却可能为另一部分生物创造新家园。很多小朋友以为人类活动对环境全都是坏事，其实考试很看重辩证思维——人为变化既有砍伐森林、排放污染等破坏行为，也有植树造林、清理河道、建立自然保护区等积极保护行为！",
     "example": "When a beaver chews down trees to dam a stream (natural change), dry forest becomes a pond—bad for tree squirrels, but awesome for frogs and fish! Planting a community garden is a helpful human change.",
-    "tip": "Exam balance check: Remember that human changes aren't ONLY bad—be ready to give 1 harmful human change (pollution/cutting forests) AND 1 helpful one (planting trees/recycling)!"
+    "tip": "Exam balance check: Remember that human changes aren't ONLY bad—be ready to give 1 harmful human change (pollution/cutting forests) AND 1 helpful one (planting trees/recycling)!",
+    "practice": "Q1: Classify each event as a Natural Change, a Harmful Human Change, or a Helpful Human Change: (a) A lightning strike starts a wildfire in a dry forest; (b) Volunteers plant 300 native trees along an eroded riverbank; (c) A factory leaks chemical waste into a clean lake.\n→ 答案：(a) Natural Change（雷击野火是自然变化）；(b) Helpful Human Change（志愿者沿河植树固土是有益的人为变化）；(c) Harmful Human Change（工厂排污破坏水体是有害的人为变化）（解析：准确区分自然 vs. 人为，并区分人为中的积极与消极两面。）\nQ2: When a beaver cuts trees to dam a forest stream and turns dry woods into a deep pond, name ONE animal that is HELPED and ONE animal that is HARMED, and explain why!\n→ 答案：受益动物：青蛙、鱼或野鸭（获得了宽阔的水域栖息地、食物和躲避处）；受损动物：兔子、花栗鼠或地栖蚂蚁（原本干燥的树洞或地下巢穴被水淹没，被迫搬家）。（解析：河狸筑坝是二年级科学最经典的“自然变化同时利弊共存”考题！）"
   }
 ]
