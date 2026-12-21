@@ -6,125 +6,114 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Flashcards">
-<meta name="theme-color" content="#f4f6fb">
+<meta name="theme-color" content="#f5f7fb">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="stylesheet" href="./styles.css">
-<title>Austin Flashcards (G1–G2 Mastery)</title>
+<title>Austin Flashcards</title>
 </head>
 <body>
 <div class="shell">
-  <!-- HOME VIEW -->
+  <!-- HOME VIEW (PURE ENGLISH, CLEAN & CALM) -->
   <div id="homeView">
     <div class="topbar">
-      <div class="brand">⚽ Austin Flashcards <small>G1–G2 Mastery</small></div>
+      <div class="brand">⚽ Austin Flashcards <small>Grade 1–2</small></div>
       <div class="btn-row">
-        <button class="icon-btn" id="openDiagBtn">📊 家长诊断</button>
-        <button class="icon-btn" id="openBadgesBtn">🏆 徽章 <span id="badgeCountTop">0/7</span></button>
-        <button class="icon-btn" id="exportBtn">⬇ Backup</button>
-        <button class="icon-btn" id="importBtn">⬆ Restore</button>
-        <input type="file" id="importFile" accept="application/json" style="display:none;" />
+        <button class="icon-btn" id="openDiagBtn">📊 Parent Report</button>
+        <button class="icon-btn" id="openMoreBtn">🏆 Badges &amp; Backup</button>
       </div>
     </div>
 
-    <!-- DAILY QUEST HERO -->
+    <!-- DAILY FOCUS CARD -->
     <div class="quest-hero">
       <div class="quest-top">
-        <div>
-          <h2 class="quest-title" id="questHeroTitle">🎯 今日 15 题闯关包</h2>
-          <div class="quest-sub" id="questHeroSub">自动按间隔记忆调度：先清到期复习 &amp; 顽固错题，再学新概念与易错坑</div>
-        </div>
+        <h2 class="quest-title" id="questHeroTitle">Today's 15-Card Quest</h2>
         <div class="quest-pills">
-          <span class="q-stat-pill" id="streakPill">🔥 0 天连胜</span>
-          <span class="q-stat-pill" id="starsPill">⭐ 0 星星</span>
-          <span class="q-stat-pill" id="duePill">⏰ 0 待复习</span>
+          <span class="q-stat-pill" id="streakPill">🔥 0d</span>
+          <span class="q-stat-pill" id="starsPill">⭐ 0</span>
+          <span class="q-stat-pill" id="duePill">⏰ 0 due</span>
         </div>
       </div>
 
       <div class="quest-bar-row">
-        <span id="dailyGoalText">今日进度 0 / 15</span>
+        <span id="dailyGoalText">0 / 15 today</span>
         <div class="quest-bar"><div class="quest-fill" id="dailyGoalFill" style="width:0%;"></div></div>
         <span id="dailyGoalPct">0%</span>
       </div>
 
       <div class="quest-actions">
-        <select class="quest-subj-select" id="questSubjectSelect" aria-label="Daily quest subject">
-          <option value="ALL">全部 5 科混刷</option>
-          <option value="English">📘 英语 English</option>
-          <option value="Chinese">🏮 语文 Chinese</option>
-          <option value="Math">📐 数学 Math</option>
-          <option value="Science">🔬 科学 Science</option>
-          <option value="SS">🌍 社科 Social Studies</option>
+        <select class="quest-subj-select" id="questSubjectSelect" aria-label="Quest subject">
+          <option value="ALL">All 5 Subjects</option>
+          <option value="English">English</option>
+          <option value="Chinese">Chinese · 语文</option>
+          <option value="Math">Math</option>
+          <option value="Science">Science</option>
+          <option value="SS">Social Studies</option>
         </select>
-        <button class="quest-cta" id="startDailyQuestBtn">🚀 开始今日 15 题闯关</button>
-        <button class="quest-cta secondary" id="startStubbornBtn">🔥 顽固错题急救 (<span id="stubbornCount">0</span>)</button>
-        <button class="quest-cta secondary" id="startSpellingQuickBtn">⌨️ 英语听写闯关</button>
+        <button class="quest-cta" id="startDailyQuestBtn">▶ Start Quest</button>
+        <button class="quest-cta secondary" id="startStubbornBtn">Missed (<span id="stubbornCount">0</span>)</button>
+        <button class="quest-cta secondary" id="startSpellingQuickBtn">⌨️ Spelling</button>
       </div>
     </div>
 
-    <div class="summary-banner">
-      <div class="sum-stats">
-        <div class="stat-box"><div class="num" id="sumTotal">0</div><div class="lbl">总卡片数</div></div>
-        <div class="stat-box"><div class="num" style="color:var(--good);" id="sumGood">0</div><div class="lbl">已掌握 (Box 1+)</div></div>
-        <div class="stat-box"><div class="num" style="color:var(--accent);" id="sumSolid">0</div><div class="lbl">稳固牢记 (Box 3–4)</div></div>
-        <div class="stat-box"><div class="num" style="color:var(--again);" id="sumAgain">0</div><div class="lbl">待攻克 (Again)</div></div>
-      </div>
-      <div style="font-size:12.5px;color:var(--muted);font-weight:650;">点选科目自由刷，或直接点上方今日闯关 →</div>
+    <div class="section-head">
+      <span class="section-label">Subjects</span>
+      <span class="overall-inline" id="overallInline">0 / 2,391 mastered · 0 solid (Box 3+)</span>
     </div>
 
     <div class="grid" id="subjectGrid"></div>
-
-    <div class="pwa-tip">
-      💡 <strong>iPad 使用建议：</strong>在 Safari 点 <strong>分享 → 添加到主屏幕</strong> 后固定从桌面图标进入，进度、间隔复习与徽章自动保存在本机！
-    </div>
   </div>
 
-  <!-- STUDY VIEW -->
+  <!-- STUDY VIEW (MINIMALIST & DISTRACTION-FREE) -->
   <div id="studyView">
-    <div class="topbar" style="margin-bottom:2px;">
+    <div class="study-header">
       <div class="btn-row">
-        <button class="icon-btn" id="homeBtn">← 首页</button>
+        <button class="icon-btn" id="homeBtn">← Home</button>
         <div class="brand" id="studyTitle" style="font-size:17px;">English</div>
       </div>
-      <div class="btn-row">
-        <button class="icon-btn" id="speedToggleBtn" title="切换朗读语速">🐢 1.0×</button>
-        <button class="icon-btn" id="historyBtn">🕘 History <span id="histCount">0</span></button>
+      <div class="mode-bar" id="modeBar">
+        <button class="mode-tab active" data-mode="flashcard" id="tabFlash">Cards</button>
+        <button class="mode-tab" data-mode="quiz" id="tabQuiz">Quiz</button>
+        <button class="mode-tab" data-mode="spelling" id="tabSpell">Spell</button>
+      </div>
+      <button class="icon-btn" id="toggleFilterBtn">
+        <span class="filter-dot"></span>
+        <span id="filterBtnLabel">Filters</span>
+      </button>
+    </div>
+
+    <!-- COLLAPSIBLE FILTER DRAWER -->
+    <div class="filter-drawer" id="filterDrawer">
+      <div class="row-scroll" id="typeBar"></div>
+      <div class="controls-row">
+        <select id="deckSelect" aria-label="Select unit"></select>
+        <input class="search-input" id="searchInput" type="search" placeholder="Search cards..." />
+      </div>
+      <div class="status-tabs" id="statusTabs">
+        <button class="stab active" data-status="all"><span id="lblAll">All</span> <span id="cntAll">0</span></button>
+        <button class="stab" data-status="due"><span id="lblDue">Due</span> <span id="cntDue">0</span></button>
+        <button class="stab" data-status="new"><span id="lblNew">New</span> <span id="cntNew">0</span></button>
+        <button class="stab" data-status="again"><span id="lblAgain">Again</span> <span id="cntAgain">0</span></button>
+        <button class="stab" data-status="good"><span id="lblGood">Mastered</span> <span id="cntGood">0</span></button>
+      </div>
+      <div class="drawer-tools">
+        <button class="icon-btn" id="speedToggleBtn">🔊 1.0×</button>
         <button class="icon-btn" id="shuffleBtn">🔀 Shuffle</button>
+        <button class="icon-btn" id="historyBtn">🕘 History <span id="histCount">0</span></button>
         <button class="icon-btn" id="resetBtn">↺ Reset</button>
       </div>
     </div>
 
-    <!-- 3-MODE SWITCHER -->
-    <div class="mode-bar" id="modeBar">
-      <button class="mode-tab active" data-mode="flashcard">🃏 翻卡学习</button>
-      <button class="mode-tab" data-mode="quiz">🧪 4选1快测</button>
-      <button class="mode-tab" data-mode="spelling">⌨️ 听写拼写</button>
-    </div>
-
-    <!-- ACTIVE QUEST MINI BANNER -->
+    <!-- QUEST MINI STRIP -->
     <div class="quest-banner-mini" id="questBannerMini">
-      <span id="questMiniText">🎯 今日闯关：第 1 / 15 题</span>
-      <span id="questMiniScore">✅ 0 · ❌ 0</span>
-    </div>
-
-    <div class="row-scroll" id="typeBar"></div>
-
-    <div class="controls-row" id="studyControls">
-      <select id="deckSelect" aria-label="Select deck"></select>
-      <input class="search-input" id="searchInput" type="search" placeholder="搜索单词、概念、讲解或易错坑..." />
-      <div class="status-tabs" id="statusTabs">
-        <button class="stab active" data-status="all">All <span id="cntAll">0</span></button>
-        <button class="stab" data-status="due">⏰ Due <span id="cntDue">0</span></button>
-        <button class="stab" data-status="new">New <span id="cntNew">0</span></button>
-        <button class="stab" data-status="again">Again <span id="cntAgain">0</span></button>
-        <button class="stab" data-status="good">Mastered <span id="cntGood">0</span></button>
-      </div>
+      <span id="questMiniText">Quest · 1 / 15</span>
+      <span id="questMiniScore">✓ 0 · ✗ 0</span>
     </div>
 
     <div class="progress-wrap">
       <span id="progressText">0 / 0</span>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-      <span id="masteredText">0% mastered</span>
+      <span id="masteredText">0%</span>
     </div>
 
     <div class="stage">
@@ -139,16 +128,16 @@
                 <span class="badge srs-pill" id="frontSrs" style="display:none;"></span>
                 <span class="badge miss-pill" id="frontMiss" style="display:none;"></span>
               </div>
-              <span class="deck-label" id="frontDeck">Deck</span>
+              <span class="deck-label" id="frontDeck">Unit</span>
             </div>
             <div class="card-body">
               <div class="front-text" id="frontText"></div>
               <div class="chunk-text" id="frontChunk"></div>
             </div>
             <div class="card-footer">
-              <span>点卡片翻面 · 左滑再练 · 右滑已会</span>
+              <span id="frontHintText">Tap to flip · Swipe left: Again · Swipe right: Got it</span>
               <div class="audio-group">
-                <button class="speak-btn" id="speakFrontBtn" type="button">🔊 读正面</button>
+                <button class="speak-btn" id="speakFrontBtn" type="button">🔊 Audio</button>
               </div>
             </div>
           </div>
@@ -159,7 +148,7 @@
                 <span class="badge" id="backType">Word</span>
                 <span class="badge srs-pill" id="backSrs" style="display:none;"></span>
               </div>
-              <span class="deck-label" id="backDeck">Deck</span>
+              <span class="deck-label" id="backDeck">Unit</span>
             </div>
             <div class="card-body" id="backBody">
               <div class="front-text long" id="backTitle"></div>
@@ -169,8 +158,8 @@
             <div class="card-footer">
               <span id="cardIdLabel">ID</span>
               <div class="audio-group">
-                <button class="speak-btn" id="speakBackWordBtn" type="button">🔊 读词</button>
-                <button class="speak-btn" id="speakBackExplainBtn" type="button">🗣️ 读例句/解说</button>
+                <button class="speak-btn" id="speakBackWordBtn" type="button">🔊 Word</button>
+                <button class="speak-btn" id="speakBackExplainBtn" type="button">🗣️ Read</button>
               </div>
             </div>
           </div>
@@ -185,9 +174,7 @@
             <span class="badge" id="quizType">Concept</span>
             <span class="badge srs-pill" id="quizSrs" style="display:none;"></span>
           </div>
-          <div class="audio-group">
-            <button class="speak-btn" id="quizSpeakBtn" type="button">🔊 朗读题目</button>
-          </div>
+          <button class="speak-btn" id="quizSpeakBtn" type="button">🔊 Audio</button>
         </div>
         <div class="quiz-prompt" id="quizPrompt"></div>
         <div class="chunk-text" id="quizChunk" style="align-self:flex-start;"></div>
@@ -195,11 +182,11 @@
         <div class="quiz-feedback" id="quizFeedback">
           <div class="feedback-banner" id="quizFeedbackBanner"></div>
           <div class="rich-sections" id="quizRich"></div>
-          <button class="act-btn btn-good" id="quizNextBtn" style="width:100%;">下一题 →</button>
+          <button class="act-btn btn-good" id="quizNextBtn" style="width:100%;">Next →</button>
         </div>
       </div>
 
-      <!-- SPELLING / DICTATION MODE -->
+      <!-- SPELLING MODE -->
       <div class="interactive-card" id="spellWrap" style="display:none;">
         <div class="card-meta">
           <div class="badges-left">
@@ -210,30 +197,30 @@
           <span class="deck-label" id="spellEligibleNote"></span>
         </div>
         <div class="spell-audio-row">
-          <button class="spell-play-btn" id="spellPlayBtn" type="button">🔊 听发音</button>
-          <button class="spell-play-btn slow" id="spellSlowBtn" type="button">🐢 慢速听</button>
-          <button class="spell-play-btn hint" id="spellPeekBtn" type="button">💡 提示字母</button>
+          <button class="spell-play-btn" id="spellPlayBtn" type="button">🔊 Listen</button>
+          <button class="spell-play-btn slow" id="spellSlowBtn" type="button">🐢 Slow</button>
+          <button class="spell-play-btn hint" id="spellPeekBtn" type="button">💡 Hint</button>
         </div>
         <div class="spell-hint-box" id="spellHint"></div>
         <div class="spell-slots" id="spellSlots"></div>
         <form class="spell-input-row" id="spellForm" autocomplete="off">
-          <input class="spell-input" id="spellInput" type="text" placeholder="听发音拼写单词..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
-          <button class="act-btn btn-good" id="spellCheckBtn" type="submit" style="padding:12px 20px;">检查 ✓</button>
+          <input class="spell-input" id="spellInput" type="text" placeholder="Type the word..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+          <button class="act-btn btn-good" id="spellCheckBtn" type="submit" style="padding:12px 20px;">Check ✓</button>
         </form>
         <div class="quiz-feedback" id="spellFeedback">
           <div class="feedback-banner" id="spellFeedbackBanner"></div>
           <div class="spell-diff" id="spellDiff"></div>
           <div class="rich-sections" id="spellRich"></div>
           <div style="display:flex;gap:8px;">
-            <button class="act-btn btn-again" id="spellRetryBtn" style="flex:1;display:none;">✍️ 再拼一遍巩固</button>
-            <button class="act-btn btn-good" id="spellNextBtn" style="flex:1;">下一个词 →</button>
+            <button class="act-btn btn-again" id="spellRetryBtn" style="flex:1;display:none;">✍️ Type It Once</button>
+            <button class="act-btn btn-good" id="spellNextBtn" style="flex:1;">Next Word →</button>
           </div>
         </div>
       </div>
 
       <div class="empty" id="emptyState" style="display:none;">
-        <h3 id="emptyTitle">这一组已经全部完成啦！🎉</h3>
-        <p id="emptyDesc">点 <strong>Undo</strong> 撤回上一张，或者切换上方筛选/模式继续刷。</p>
+        <h3 id="emptyTitle">All done in this set! 🎉</h3>
+        <p id="emptyDesc">Tap Undo or adjust Filters to keep practicing.</p>
       </div>
     </div>
 
@@ -245,29 +232,35 @@
     </div>
 
     <div class="nav-row">
-      <button class="nav-btn" id="prevBtn">← 上一张</button>
+      <button class="nav-btn" id="prevBtn">← Prev</button>
       <span id="posLabel">1 / 1</span>
-      <button class="nav-btn" id="nextBtn">下一张 →</button>
+      <button class="nav-btn" id="nextBtn">Next →</button>
     </div>
   </div>
 
-  <!-- PARENT DIAGNOSTICS VIEW -->
+  <!-- PARENT REPORT VIEW (PURE ENGLISH, 3-STAGE MASTERY PATH) -->
   <div id="diagView">
     <div class="topbar" style="margin-bottom:2px;">
       <div class="btn-row">
-        <button class="icon-btn" id="diagHomeBtn">← 返回首页</button>
-        <div class="brand" style="font-size:18px;">📊 家长薄弱点诊断</div>
+        <button class="icon-btn" id="diagHomeBtn">← Home</button>
+        <div class="brand" style="font-size:18px;">📊 Parent Report</div>
       </div>
-      <div class="btn-row">
-        <button class="icon-btn primary" id="diagPracticeWrongBtn">🔥 一键专攻顽固错题</button>
-      </div>
+      <button class="icon-btn primary" id="diagPracticeWrongBtn">🔥 Practice Missed</button>
     </div>
 
     <div class="diag-kpi-grid" id="diagKpis"></div>
 
     <div class="diag-section">
       <div class="diag-head">
-        <h3>🔴 顽固错题榜（按出错次数排序）</h3>
+        <h3>🎯 3-Stage Mastery Path</h3>
+        <span style="font-size:12px;color:var(--muted);">Goal: Solid mastery (Box 3–4) across all stages</span>
+      </div>
+      <div class="diag-list" id="masteryPathList"></div>
+    </div>
+
+    <div class="diag-section">
+      <div class="diag-head">
+        <h3>🔴 Most Missed Cards</h3>
         <span style="font-size:12px;color:var(--muted);" id="stubbornSummary"></span>
       </div>
       <div class="diag-list" id="stubbornList"></div>
@@ -275,7 +268,7 @@
 
     <div class="diag-section">
       <div class="diag-head">
-        <h3>📚 分单元红黄绿掌握热力图（最弱优先）</h3>
+        <h3>📚 Unit-by-Unit Mastery (Weakest First)</h3>
         <div class="row-scroll" id="diagSubjTabs"></div>
       </div>
       <div class="diag-list" id="deckHeatmap"></div>
@@ -287,23 +280,28 @@
 <div class="modal-backdrop" id="historyModal">
   <div class="modal">
     <div class="modal-head">
-      <h2>🕘 最近刷过的卡片</h2>
+      <h2 id="histModalTitle">Recently Practiced</h2>
       <button class="icon-btn" id="closeHistBtn">Close</button>
     </div>
-    <input class="search-input" id="histSearch" type="search" placeholder="搜索历史卡片..." style="flex:0 0 auto;width:100%;" />
+    <input class="search-input" id="histSearch" type="search" placeholder="Filter history..." style="flex:0 0 auto;width:100%;" />
     <div class="hist-list" id="histList"></div>
   </div>
 </div>
 
-<!-- BADGES MODAL -->
-<div class="modal-backdrop" id="badgesModal">
+<!-- BADGES & BACKUP MODAL -->
+<div class="modal-backdrop" id="moreModal">
   <div class="modal">
     <div class="modal-head">
-      <h2>🏆 Austin 足球 &amp; 金卡成就馆</h2>
-      <button class="icon-btn" id="closeBadgesBtn">Close</button>
+      <h2>🏆 Austin's Badges &amp; Backup</h2>
+      <button class="icon-btn" id="closeMoreBtn">Close</button>
     </div>
-    <div style="font-size:13px;color:var(--muted);" id="badgesSubtext">完成每日闯关、掌握概念与拼写听写即可解锁专属金卡徽章！</div>
-    <div class="badge-grid" id="badgeGrid" style="overflow-y:auto;max-height:60vh;"></div>
+    <div style="font-size:13px;color:var(--muted);" id="badgesSubtext"></div>
+    <div class="badge-grid" id="badgeGrid" style="overflow-y:auto;max-height:48vh;"></div>
+    <div style="display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap;">
+      <button class="icon-btn" id="exportBtn" style="flex:1;justify-content:center;">⬇ Export Backup (.json)</button>
+      <button class="icon-btn" id="importBtn" style="flex:1;justify-content:center;">⬆ Restore Backup</button>
+      <input type="file" id="importFile" accept="application/json" style="display:none;" />
+    </div>
   </div>
 </div>
 
@@ -312,18 +310,17 @@
 <div class="celebrate-backdrop" id="celebrateModal">
   <div class="celebrate-card">
     <div style="font-size:48px;line-height:1;">⚽🏆🎉</div>
-    <h2 id="celTitle">闯关成功！太棒了 Austin！</h2>
-    <div style="font-size:14px;color:var(--muted);" id="celSub">本轮 15 题已全部完成，记忆力 +100%</div>
+    <h2 id="celTitle">Quest Complete!</h2>
+    <div style="font-size:14px;color:var(--muted);" id="celSub"></div>
     <div class="celebrate-stats">
-      <div class="cel-stat"><div class="v" id="celAcc">100%</div><div class="l">本轮正确率</div></div>
-      <div class="cel-stat"><div class="v" id="celStars">+15</div><div class="l">获得星星 ⭐</div></div>
-      <div class="cel-stat"><div class="v" id="celStreak">1天</div><div class="l">连续打卡 🔥</div></div>
+      <div class="cel-stat"><div class="v" id="celAcc">100%</div><div class="l">First-Try Acc.</div></div>
+      <div class="cel-stat"><div class="v" id="celStars">+15</div><div class="l">Stars ⭐</div></div>
+      <div class="cel-stat"><div class="v" id="celStreak">1d</div><div class="l">Streak 🔥</div></div>
     </div>
     <div id="celNewBadges" style="display:none;background:#fffbeb;border:1px solid #fcd34d;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:750;color:#b45309;"></div>
     <div style="display:flex;flex-direction:column;gap:8px;">
-      <button class="act-btn btn-again" id="celRetryMissedBtn" style="display:none;">🔥 立刻复盘本轮错题</button>
-      <button class="act-btn btn-good" id="celAnotherBtn">🚀 再来一局 15 题</button>
-      <button class="act-btn btn-flip" id="celHomeBtn">返回首页</button>
+      <button class="act-btn btn-good" id="celAnotherBtn">▶ Play Another 15-Card Quest</button>
+      <button class="act-btn btn-flip" id="celHomeBtn">Back to Home</button>
     </div>
   </div>
 </div>

@@ -1,16 +1,16 @@
-/* Austin Flashcards Mastery Edition (SRS + Daily Quest + Quiz + Spelling + Diagnostics) */
+/* Austin Flashcards v5 — Clean Pure-English Mastery Edition (Chinese UI only for Chinese subject) */
 (() => {
   'use strict';
 
   const SUBJECT_META = window.SUBJECT_META || {};
   const SUBJECT_CONFIG = [
-    { key: 'English', title: 'English', zhTitle: '英语', icon: '📘', color: 'var(--en)', bg: 'var(--en-bg)' },
-    { key: 'Chinese', title: 'Chinese', zhTitle: '语文', icon: '🏮', color: 'var(--zh)', bg: 'var(--zh-bg)' },
-    { key: 'Math', title: 'Math', zhTitle: '数学', icon: '📐', color: 'var(--math)', bg: 'var(--math-bg)' },
-    { key: 'Science', title: 'Science', zhTitle: '科学', icon: '🔬', color: 'var(--sci)', bg: 'var(--sci-bg)' },
-    { key: 'SS', title: 'Social Studies', zhTitle: '社科', icon: '🌍', color: 'var(--ss)', bg: 'var(--ss-bg)' }
+    { key: 'English', title: 'English', icon: '📘', color: 'var(--en)', bg: 'var(--en-bg)' },
+    { key: 'Chinese', title: 'Chinese · 语文', icon: '🏮', color: 'var(--zh)', bg: 'var(--zh-bg)' },
+    { key: 'Math', title: 'Math', icon: '📐', color: 'var(--math)', bg: 'var(--math-bg)' },
+    { key: 'Science', title: 'Science', icon: '🔬', color: 'var(--sci)', bg: 'var(--sci-bg)' },
+    { key: 'SS', title: 'Social Studies', icon: '🌍', color: 'var(--ss)', bg: 'var(--ss-bg)' }
   ];
-  const TYPE_LABELS = { ALL: '全部类型', word: 'Words 词汇', concept: 'Concepts 概念', trap: 'Traps 易错坑' };
+
   const STORAGE_KEY = 'austin_fc_progress_v1';
   const SRS_KEY = 'austin_fc_srs_v2';
   const STATS_KEY = 'austin_fc_stats_v2';
@@ -21,13 +21,13 @@
   const DAY_MS = 86400000;
 
   const BADGES = [
-    { id: 'first_quest', icon: '⚽', name: '新星射手 Rookie Striker', desc: '完成首次 15 题闯关或今日目标', check: s => s.totalReviewed >= 15 || s.questsCompleted >= 1 },
-    { id: 'streak_3', icon: '🔥', name: '帽子戏法 3-Day Hat Trick', desc: '连续打卡学习 3 天', check: s => s.bestStreak >= 3 },
-    { id: 'concepts_25', icon: '🧠', name: '概念队长 Concept Captain', desc: '掌握至少 25 张概念卡', check: (s, m) => m.conceptsMastered >= 25 },
-    { id: 'traps_15', icon: '🛡️', name: '排雷卫士 Trap Buster', desc: '攻克至少 15 张易错坑卡', check: (s, m) => m.trapsMastered >= 15 },
-    { id: 'spelling_20', icon: '✍️', name: '拼写达人 Spelling Star', desc: '听写模式累计拼对 20 个单词', check: s => s.spellingCorrect >= 20 },
-    { id: 'golden_100', icon: '🏆', name: '金卡传奇 Golden Legend', desc: '全科累计掌握 100 张卡片', check: (s, m) => m.totalMastered >= 100 },
-    { id: 'all_star', icon: '👑', name: '五科全明星 All-Star', desc: '5 个学科各有至少 5 张已掌握卡片', check: (s, m) => m.subjectsWith5 >= 5 }
+    { id: 'first_quest', icon: '⚽', name: 'Rookie Striker', desc: 'Complete your first 15 cards or quest', check: s => s.totalReviewed >= 15 || s.questsCompleted >= 1 },
+    { id: 'streak_3', icon: '🔥', name: '3-Day Hat Trick', desc: 'Practice 3 days in a row', check: s => s.bestStreak >= 3 },
+    { id: 'concepts_25', icon: '🧠', name: 'Concept Captain', desc: 'Master 25 Concept cards', check: (s, m) => m.conceptsMastered >= 25 },
+    { id: 'traps_15', icon: '🛡️', name: 'Trap Buster', desc: 'Master 15 Exam Trap cards', check: (s, m) => m.trapsMastered >= 15 },
+    { id: 'spelling_20', icon: '✍️', name: 'Spelling Star', desc: 'Spell 20 words correctly', check: s => s.spellingCorrect >= 20 },
+    { id: 'golden_100', icon: '🏆', name: 'Golden Card Legend', desc: 'Master 100 cards total', check: (s, m) => m.totalMastered >= 100 },
+    { id: 'all_star', icon: '👑', name: '5-Subject All-Star', desc: 'Master 5+ cards in all 5 subjects', check: (s, m) => m.subjectsWith5 >= 5 }
   ];
 
   const $ = id => document.getElementById(id);
@@ -61,33 +61,23 @@
   function loadStores() {
     try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { progress = {}; }
     try { srs = JSON.parse(localStorage.getItem(SRS_KEY) || '{}'); } catch (e) { srs = {}; }
-    try {
-      const saved = JSON.parse(localStorage.getItem(STATS_KEY) || '{}');
-      stats = Object.assign(stats, saved);
-    } catch (e) {}
-    try {
-      const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
-      prefs = Object.assign(prefs, p);
-    } catch (e) {}
+    try { stats = Object.assign(stats, JSON.parse(localStorage.getItem(STATS_KEY) || '{}')); } catch (e) {}
+    try { prefs = Object.assign(prefs, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}')); } catch (e) {}
 
-    // Reset daily counter if new day
     const t = todayStr();
     if (stats.todayDate !== t) {
       stats.todayDate = t;
       stats.todayCount = 0;
     }
 
-    // One-time migration from v1 progress -> v2 srs (zero data loss)
     let migrated = false;
     const tomorrow = startOfTodayMs() + DAY_MS;
     const now = Date.now();
     for (const [id, st] of Object.entries(progress)) {
       if (!srs[id]) {
-        if (st === 'good') {
-          srs[id] = { box: 1, due: tomorrow, wrong: 0, correct: 1, lastSeen: now };
-        } else if (st === 'again') {
-          srs[id] = { box: 0, due: now, wrong: 1, correct: 0, lastSeen: now };
-        }
+        srs[id] = st === 'good'
+          ? { box: 1, due: tomorrow, wrong: 0, correct: 1, lastSeen: now }
+          : { box: 0, due: now, wrong: 1, correct: 0, lastSeen: now };
         migrated = true;
       }
     }
@@ -107,15 +97,15 @@
     return rec.due <= Date.now();
   }
 
-  function getBoxLabel(id) {
+  function getBoxLabel(id, isZh) {
     const rec = srs[id];
     if (!rec || (rec.box === 0 && !rec.correct && !rec.wrong)) return '';
     const b = rec.box || 0;
     const dots = '●'.repeat(b) + '○'.repeat(4 - b);
-    if (b === 0) return `${dots} 今日重练`;
+    if (b === 0) return isZh ? `${dots} 今日重练` : `${dots} Practice today`;
     const daysLeft = Math.max(0, Math.ceil((rec.due - startOfTodayMs()) / DAY_MS));
-    if (daysLeft === 0) return `${dots} 今日待复习`;
-    return `${dots} ${daysLeft}天后复习`;
+    if (daysLeft === 0) return isZh ? `${dots} 今日待复习` : `${dots} Due today`;
+    return isZh ? `${dots} ${daysLeft}天后复习` : `${dots} Next ${daysLeft}d`;
   }
 
   // --- RUNTIME STATE ---
@@ -124,14 +114,15 @@
   let cardMap = Object.create(null);
   let historyStack = [];
   let pinnedCardId = null;
+  let filterOpen = false;
 
   let state = {
-    view: 'home',       // 'home' | 'study' | 'diag'
-    subject: 'English', // 'English'|...|'QUEST'|'STUBBORN'
-    mode: 'flashcard',  // 'flashcard' | 'quiz' | 'spelling'
+    view: 'home',
+    subject: 'English',
+    mode: 'flashcard',
     type: 'ALL',
     deck: 'ALL',
-    status: 'all',      // 'all' | 'due' | 'new' | 'again' | 'good'
+    status: 'all',
     query: '',
     shuffled: false,
     index: 0,
@@ -139,26 +130,27 @@
   };
   let filtered = [];
 
-  // Active 15-card quest tracker
+  // 15-card quest with Same-Session Mastery Loop (retryQueue)
   let quest = {
     active: false,
-    kind: 'daily', // 'daily' | 'stubborn' | 'spelling'
+    kind: 'daily',
     subjectFilter: 'ALL',
+    initialTotal: 0,
     cards: [],
+    retryQueue: [],
+    inRetryPhase: false,
     pos: 0,
-    right: 0,
-    wrong: 0,
-    missedIds: []
+    firstTryRight: 0,
+    firstTryWrong: 0
   };
 
-  // Interactive Quiz / Spelling per-card state
   let quizAnswered = false;
   let spellAnswered = false;
   let spellWasWrong = false;
   let spellPeekCount = 0;
-
-  // Diagnostics subject filter
   let diagSubj = 'ALL';
+
+  const isChineseUI = () => state.view === 'study' && state.subject === 'Chinese';
 
   // --- TOAST ---
   let toastTimer = null;
@@ -167,17 +159,18 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
   }
 
   // --- METRICS & BADGES ---
   function computeMetrics() {
-    let totalMastered = 0, solidMastered = 0, totalAgain = 0, totalDue = 0, stubbornCount = 0;
+    let totalCards = 0, totalMastered = 0, solidMastered = 0, totalAgain = 0, totalDue = 0, stubbornCount = 0;
     let conceptsMastered = 0, trapsMastered = 0, subjectsWith5 = 0;
 
     for (const cfg of SUBJECT_CONFIG) {
       const m = SUBJECT_META[cfg.key];
       if (!m) continue;
+      totalCards += m.total;
       let subGood = 0;
       for (const id of m.ids) {
         const st = progress[id];
@@ -189,15 +182,11 @@
         if (rec && rec.wrong >= 1) stubbornCount++;
       }
       if (subGood >= 5) subjectsWith5++;
-      for (const id of (m.conceptIds || [])) {
-        if (progress[id] === 'good') conceptsMastered++;
-      }
-      for (const id of (m.trapIds || [])) {
-        if (progress[id] === 'good') trapsMastered++;
-      }
+      for (const id of (m.conceptIds || [])) if (progress[id] === 'good') conceptsMastered++;
+      for (const id of (m.trapIds || [])) if (progress[id] === 'good') trapsMastered++;
     }
     return {
-      totalMastered, solidMastered, totalAgain, totalDue, stubbornCount,
+      totalCards, totalMastered, solidMastered, totalAgain, totalDue, stubbornCount,
       conceptsMastered, trapsMastered, subjectsWith5
     };
   }
@@ -226,7 +215,6 @@
     if (isCorrect) stats.stars += 1;
     if (isCorrect && isSpelling) stats.spellingCorrect++;
 
-    // Update streak when first card of today is done
     if (stats.lastActiveDate !== t) {
       const y = new Date();
       y.setDate(y.getDate() - 1);
@@ -238,7 +226,7 @@
     saveStats();
     const newly = checkAndUnlockBadges();
     if (newly.length && !quest.active) {
-      showToast(`🏆 解锁新徽章：${newly[0].icon} ${newly[0].name}`);
+      showToast(`🏆 Unlocked badge: ${newly[0].icon} ${newly[0].name}`);
     }
     return newly;
   }
@@ -254,11 +242,10 @@
 
   async function loadAllSubjects() {
     const missing = SUBJECT_CONFIG.map(c => c.key).filter(k => !deckCache[k]);
-    if (missing.length) showToast('正在加载全科题库...');
+    if (missing.length) showToast('Loading decks...');
     await Promise.all(SUBJECT_CONFIG.map(c => loadSubjectData(c.key)));
   }
 
-  // --- VIEW SWITCHER ---
   function showView(v) {
     state.view = v;
     $('homeView').style.display = v === 'home' ? 'block' : 'none';
@@ -270,7 +257,6 @@
   // --- HOME VIEW ---
   function renderHome() {
     const m = computeMetrics();
-    let grandTotal = 0;
     const grid = $('subjectGrid');
     grid.innerHTML = '';
 
@@ -283,7 +269,6 @@
         else if (progress[id] === 'again') a++;
         if (isCardDue(id)) due++;
       }
-      grandTotal += sm.total;
       const pct = sm.total ? Math.round((g / sm.total) * 100) : 0;
 
       const card = document.createElement('div');
@@ -292,47 +277,76 @@
         <div class="subj-top">
           <div class="subj-icon" style="background:${cfg.bg};color:${cfg.color};">${cfg.icon}</div>
           <div class="subj-pills">
-            ${due ? `<span class="due-badge">⏰ ${due} 待复习</span>` : ''}
-            <span class="subj-count">${sm.total.toLocaleString()} cards</span>
+            ${due ? `<span class="due-badge">⏰ ${due} due</span>` : ''}
+            <span class="subj-count">${sm.total.toLocaleString()}</span>
           </div>
         </div>
         <div>
-          <h3 class="subj-title">${cfg.title} · ${cfg.zhTitle}</h3>
-          <div class="subj-sub">${sm.word} 词汇 · ${sm.concept} 概念 · ${sm.trap} 易错坑</div>
+          <h3 class="subj-title">${cfg.title}</h3>
+          <div class="subj-sub">${sm.concept} Concepts · ${sm.trap} Traps · ${sm.word} Words</div>
         </div>
         <div class="mini-bar"><div class="mini-fill" style="width:${pct}%;background:${cfg.color};"></div></div>
         <div class="subj-foot">
-          <span>${pct}% 已掌握 (${g})</span>
-          <span style="color:${a ? 'var(--again)' : 'var(--muted)'};">${a} 待攻克</span>
+          <span>${pct}% mastered (${g})</span>
+          <span style="color:${a ? 'var(--again)' : 'var(--muted)'};">${a} to review</span>
         </div>
       `;
       card.onclick = () => openSubject(cfg.key);
       grid.appendChild(card);
     }
 
-    $('sumTotal').textContent = grandTotal.toLocaleString();
-    $('sumGood').textContent = m.totalMastered.toLocaleString();
-    $('sumSolid').textContent = m.solidMastered.toLocaleString();
-    $('sumAgain').textContent = m.totalAgain.toLocaleString();
+    $('overallInline').textContent = `${m.totalMastered.toLocaleString()} / ${m.totalCards.toLocaleString()} mastered · ${m.solidMastered} solid (Box 3+)`;
 
-    // Daily Quest Hero
     const goalPct = Math.min(100, Math.round((stats.todayCount / DAILY_GOAL) * 100));
-    $('dailyGoalText').textContent = `今日进度 ${stats.todayCount} / ${DAILY_GOAL} 题`;
+    $('dailyGoalText').textContent = `${stats.todayCount} / ${DAILY_GOAL} today`;
     $('dailyGoalFill').style.width = `${goalPct}%`;
     $('dailyGoalPct').textContent = `${goalPct}%`;
-    $('streakPill').textContent = `🔥 ${stats.streak} 天连胜`;
-    $('starsPill').textContent = `⭐ ${stats.stars} 星星`;
-    $('duePill').textContent = `⏰ ${m.totalDue} 待复习`;
+    $('streakPill').textContent = `🔥 ${stats.streak}d`;
+    $('starsPill').textContent = `⭐ ${stats.stars}`;
+    $('duePill').textContent = `⏰ ${m.totalDue} due`;
     $('stubbornCount').textContent = m.stubbornCount;
-    $('badgeCountTop').textContent = `${stats.unlockedBadges.length}/${BADGES.length}`;
 
     if (stats.todayCount >= DAILY_GOAL) {
-      $('questHeroTitle').textContent = '🎉 今日闯关目标已达成！想再来一局吗？';
+      $('questHeroTitle').textContent = '🎉 Daily Goal Done! Ready for Another?';
     } else if (m.totalDue > 0) {
-      $('questHeroTitle').textContent = `🎯 今日 15 题闯关包（${m.totalDue} 张到期复习）`;
+      $('questHeroTitle').textContent = `Today's 15-Card Quest (${m.totalDue} due)`;
     } else {
-      $('questHeroTitle').textContent = '🎯 今日 15 题闯关包';
+      $('questHeroTitle').textContent = "Today's 15-Card Quest";
     }
+  }
+
+  // --- LOCALIZED STUDY CHROME (Pure English everywhere except Chinese subject) ---
+  function localizeStudyUI() {
+    const zh = isChineseUI();
+    $('homeBtn').textContent = zh ? '← 首页' : '← Home';
+    $('tabFlash').textContent = zh ? '翻卡' : 'Cards';
+    $('tabQuiz').textContent = zh ? '4选1快测' : 'Quiz';
+    $('tabSpell').textContent = zh ? '拼写' : 'Spell';
+    $('tabSpell').style.display = zh ? 'none' : 'inline-block';
+    $('filterBtnLabel').textContent = zh ? '筛选' : 'Filters';
+    $('searchInput').placeholder = zh ? '搜索课文、字词、知识点...' : 'Search words, concepts, or traps...';
+    $('lblAll').textContent = zh ? '全部' : 'All';
+    $('lblDue').textContent = zh ? '待复习' : 'Due';
+    $('lblNew').textContent = zh ? '未学' : 'New';
+    $('lblAgain').textContent = zh ? '重练' : 'Again';
+    $('lblGood').textContent = zh ? '已会' : 'Mastered';
+    $('shuffleBtn').textContent = zh ? '🔀 乱序' : '🔀 Shuffle';
+    $('resetBtn').textContent = zh ? '↺ 重置' : '↺ Reset';
+    $('frontHintText').textContent = zh ? '点卡片翻面 · 左滑重练 · 右滑已会' : 'Tap to flip · Swipe left: Again · Swipe right: Got it';
+    $('speakFrontBtn').textContent = zh ? '🔊 朗读' : '🔊 Audio';
+    $('speakBackWordBtn').textContent = zh ? '🔊 读题目' : '🔊 Word';
+    $('speakBackExplainBtn').textContent = zh ? '🗣️ 读讲解' : '🗣️ Read';
+    $('quizSpeakBtn').textContent = zh ? '🔊 朗读' : '🔊 Audio';
+    $('againBtn').textContent = zh ? '← 再练' : '← Again';
+    $('flipBtn').textContent = zh ? '翻面' : 'Flip';
+    $('goodBtn').textContent = zh ? '已会 →' : 'Got it →';
+    $('prevBtn').textContent = zh ? '← 上一张' : '← Prev';
+    $('nextBtn').textContent = zh ? '下一张 →' : 'Next →';
+    $('histModalTitle').textContent = zh ? '最近刷过的卡片' : 'Recently Practiced';
+    $('histSearch').placeholder = zh ? '搜索历史...' : 'Filter history...';
+    $('closeHistBtn').textContent = zh ? '关闭' : 'Close';
+    updateSpeedBtn();
+    updateUndoUI();
   }
 
   // --- HISTORY ---
@@ -344,17 +358,23 @@
     try { localStorage.setItem(histKey(state.subject), JSON.stringify(historyStack.slice(-MAX_HISTORY))); } catch (e) {}
   }
 
-  // --- OPEN NORMAL SUBJECT ---
+  function rebuildCardMap(list) {
+    cardMap = Object.create(null);
+    for (const c of list) cardMap[c.id] = c;
+  }
+
+  // --- OPEN SUBJECT ---
   async function openSubject(subj, opts = {}) {
     quest.active = false;
     state.subject = subj;
-    state.mode = opts.mode || 'flashcard';
+    state.mode = (subj === 'Chinese' && opts.mode === 'spelling') ? 'flashcard' : (opts.mode || 'flashcard');
     state.type = opts.type || 'ALL';
     state.deck = opts.deck || 'ALL';
     state.status = opts.status || 'all';
     state.query = '';
     state.index = 0;
     state.flipped = false;
+    filterOpen = false;
     $('searchInput').value = '';
 
     await loadSubjectData(subj);
@@ -363,20 +383,16 @@
     loadHistory(subj);
 
     const cfg = SUBJECT_CONFIG.find(x => x.key === subj);
-    $('studyTitle').textContent = cfg ? `${cfg.icon} ${cfg.title}` : subj;
-    syncStudyChrome();
+    $('studyTitle').textContent = subj === 'Chinese' ? '🏮 语文' : (cfg ? `${cfg.icon} ${cfg.title}` : subj);
     showView('study');
+    localizeStudyUI();
+    syncStudyChrome();
     renderTypes();
     renderDecks();
     applyFilter();
   }
 
-  function rebuildCardMap(list) {
-    cardMap = Object.create(null);
-    for (const c of list) cardMap[c.id] = c;
-  }
-
-  // --- DAILY 15-CARD QUEST / STUBBORN ERRORS / SPELLING QUEST ---
+  // --- QUEST BUILDER WITH SAME-SESSION RETRY LOOP ---
   async function startQuest(kind) {
     await loadAllSubjects();
     const subjFilter = $('questSubjectSelect').value || 'ALL';
@@ -385,9 +401,7 @@
       : (subjFilter === 'ALL' ? SUBJECT_CONFIG.map(c => c.key) : [subjFilter]);
 
     let pool = [];
-    for (const s of subjects) {
-      pool = pool.concat(deckCache[s] || []);
-    }
+    for (const s of subjects) pool = pool.concat(deckCache[s] || []);
 
     let picked = [];
     if (kind === 'stubborn') {
@@ -399,27 +413,21 @@
       });
       picked = wrongOnes.slice(0, 15);
       if (!picked.length) {
-        // Fallback to high-value Exam Traps if zero wrong cards yet!
         picked = shuffleArray(pool.filter(c => c.type === 'trap')).slice(0, 15);
-        showToast('目前还没有错题，先来 15 道高危易错坑热身！');
+        showToast('No missed cards yet — practicing 15 Exam Traps!');
       }
     } else if (kind === 'spelling') {
       const spellable = pool.filter(isSpellable);
       const dueOrWrong = spellable.filter(c => isCardDue(c.id) || progress[c.id] === 'again');
-      const tricky = spellable.filter(c => !progress[c.id] && /Tricky|Story|Power|Sight Words \(Module|Calendar/i.test(c.deck));
+      const priority = spellable.filter(c => !progress[c.id] && /Tricky|Story|Power|Sight Words \(Module|Calendar/i.test(c.deck));
       const restNew = spellable.filter(c => !progress[c.id]);
       picked = uniquePick([
         ...shuffleArray(dueOrWrong),
-        ...shuffleArray(tricky),
+        ...shuffleArray(priority),
         ...shuffleArray(restNew),
         ...shuffleArray(spellable)
       ], 15);
     } else {
-      // Smart Daily 15-Card Quest:
-      // 1) Due SRS & Again/Wrong (up to 7)
-      // 2) Unseen Traps (up to 3)
-      // 3) Unseen Concepts (up to 4)
-      // 4) Unseen enriched/core words to fill 15
       const dueAndAgain = pool.filter(c => isCardDue(c.id) || progress[c.id] === 'again')
         .sort((a, b) => (srs[b.id]?.wrong || 0) - (srs[a.id]?.wrong || 0));
       const newTraps = shuffleArray(pool.filter(c => !progress[c.id] && c.type === 'trap'));
@@ -441,7 +449,7 @@
     }
 
     if (!picked.length) {
-      showToast('没有找到可练习的卡片');
+      showToast('No cards available for this quest.');
       return;
     }
 
@@ -449,11 +457,13 @@
       active: true,
       kind,
       subjectFilter: subjFilter,
+      initialTotal: picked.length,
       cards: picked,
+      retryQueue: [],
+      inRetryPhase: false,
       pos: 0,
-      right: 0,
-      wrong: 0,
-      missedIds: []
+      firstTryRight: 0,
+      firstTryWrong: 0
     };
 
     state.subject = kind === 'stubborn' ? 'STUBBORN' : kind === 'spelling' ? 'SPELLING' : 'QUEST';
@@ -464,18 +474,20 @@
     state.query = '';
     state.index = 0;
     state.flipped = false;
+    filterOpen = false;
 
     currentCards = picked;
     rebuildCardMap(picked);
     loadHistory(state.subject);
 
     $('studyTitle').textContent =
-      kind === 'stubborn' ? '🔥 顽固错题急救' :
-      kind === 'spelling' ? '⌨️ 英语听写闯关' :
-      `🎯 今日 15 题闯关`;
+      kind === 'stubborn' ? '🔥 Missed Cards' :
+      kind === 'spelling' ? '⌨️ Spelling Quest' :
+      '🎯 Daily Quest';
 
-    syncStudyChrome();
     showView('study');
+    localizeStudyUI();
+    syncStudyChrome();
     applyFilter();
   }
 
@@ -505,15 +517,20 @@
     document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
     document.querySelectorAll('.stab').forEach(b => b.classList.toggle('active', b.dataset.status === state.status));
     $('questBannerMini').classList.toggle('show', quest.active);
-    $('typeBar').style.display = quest.active ? 'none' : 'flex';
-    $('studyControls').style.display = quest.active ? 'none' : 'flex';
+    $('questBannerMini').classList.toggle('retry-phase', quest.active && quest.inRetryPhase);
+    $('toggleFilterBtn').style.display = quest.active ? 'none' : 'inline-flex';
+    $('filterDrawer').classList.toggle('open', !quest.active && filterOpen);
+    $('toggleFilterBtn').classList.toggle('active', filterOpen);
+    const hasFilter = state.type !== 'ALL' || state.deck !== 'ALL' || state.status !== 'all' || Boolean(state.query.trim()) || state.shuffled;
+    $('toggleFilterBtn').classList.toggle('has-filter', hasFilter);
     $('flashActions').style.display = state.mode === 'flashcard' ? 'grid' : 'none';
     updateSpeedBtn();
   }
 
   function updateSpeedBtn() {
+    const zh = isChineseUI();
     const btn = $('speedToggleBtn');
-    btn.textContent = prefs.slowAudio ? '🐢 0.75× 慢速' : '🔊 1.0× 正常';
+    btn.textContent = prefs.slowAudio ? (zh ? '🐢 0.75× 慢速' : '🐢 0.75× Slow') : (zh ? '🔊 1.0× 正常' : '🔊 1.0× Normal');
     btn.classList.toggle('active', prefs.slowAudio);
   }
 
@@ -524,8 +541,12 @@
     renderHome();
   }
 
-  // --- FILTERS & DECKS ---
+  // --- FILTERS ---
   function renderTypes() {
+    const zh = isChineseUI();
+    const labels = zh
+      ? { ALL: '全部', concept: '概念', trap: '易错坑', word: '字词' }
+      : { ALL: 'All', concept: 'Concepts', trap: 'Exam Traps', word: 'Words' };
     const counts = { ALL: currentCards.length, word: 0, concept: 0, trap: 0 };
     for (const c of currentCards) counts[c.type] = (counts[c.type] || 0) + 1;
     const bar = $('typeBar');
@@ -534,16 +555,17 @@
       const btn = document.createElement('button');
       btn.className = 'tpill' + (state.type === t ? ' active' : '');
       const icon = t === 'word' ? '🔤 ' : t === 'concept' ? '📘 ' : t === 'trap' ? '⚠️ ' : '';
-      btn.textContent = `${icon}${TYPE_LABELS[t]} ${counts[t] || 0}`;
+      btn.textContent = `${icon}${labels[t]} ${counts[t] || 0}`;
       btn.onclick = () => {
         state.type = t; state.deck = 'ALL'; state.index = 0; state.flipped = false;
-        renderTypes(); renderDecks(); applyFilter();
+        renderTypes(); renderDecks(); syncStudyChrome(); applyFilter();
       };
       bar.appendChild(btn);
     }
   }
 
   function renderDecks() {
+    const zh = isChineseUI();
     const sel = $('deckSelect');
     const set = new Set();
     for (const c of currentCards) {
@@ -551,7 +573,7 @@
       if (c.deck) set.add(c.deck);
     }
     const decks = Array.from(set);
-    sel.innerHTML = `<option value="ALL">All decks (${decks.length})</option>`;
+    sel.innerHTML = `<option value="ALL">${zh ? `全部单元 (${decks.length})` : `All units (${decks.length})`}</option>`;
     for (const d of decks) {
       const opt = document.createElement('option');
       opt.value = d; opt.textContent = d;
@@ -564,7 +586,6 @@
     if (!c || c.subject === 'Chinese' || c.type !== 'word') return false;
     const f = (c.front || '').trim();
     if (!f || f.length > 22) return false;
-    // Allow letters, spaces (max 2 words), apostrophe, hyphen — reject comparisons, arrows, slashes, punctuation
     if (!/^[A-Za-z][A-Za-z'\- ]*[A-Za-z]$/.test(f) && !/^[A-Za-z]$/.test(f)) return false;
     if (f.split(/\s+/).length > 2) return false;
     if (/\bvs\b/i.test(f)) return false;
@@ -572,7 +593,7 @@
   }
 
   function basePool() {
-    if (quest.active) return quest.cards.slice();
+    if (quest.active) return quest.inRetryPhase ? quest.retryQueue.slice() : quest.cards.slice();
     const q = state.query.trim().toLowerCase();
     return currentCards.filter(c => {
       if (state.type !== 'ALL' && c.type !== state.type) return false;
@@ -586,17 +607,16 @@
   }
 
   function updateUndoUI() {
+    const zh = isChineseUI();
     const n = historyStack.length;
     $('undoBtn').disabled = n === 0;
-    $('undoBtn').textContent = n ? `↩ Undo (${n})` : '↩ Undo';
-    $('histCount').textContent = n;
+    $('undoBtn').textContent = n ? (zh ? `↩ 撤回 (${n})` : `↩ Undo (${n})`) : (zh ? '↩ 撤回' : '↩ Undo');
+    $('historyBtn').innerHTML = `${zh ? '🕘 历史' : '🕘 History'} <span id="histCount">${n}</span>`;
   }
 
   function applyFilter() {
     let pool = basePool();
-    if (state.mode === 'spelling') {
-      pool = pool.filter(isSpellable);
-    }
+    if (state.mode === 'spelling') pool = pool.filter(isSpellable);
 
     let nNew = 0, nAgain = 0, nGood = 0, nDue = 0;
     for (const c of pool) {
@@ -614,52 +634,76 @@
 
     if (quest.active) {
       filtered = pool;
-      const done = quest.pos;
-      const total = quest.cards.length;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      $('progressFill').style.width = `${pct}%`;
-      $('masteredText').textContent = `${pct}% done`;
-      $('progressText').textContent = `${done} / ${total}`;
-      $('questMiniText').textContent = `🎯 本轮闯关：第 ${Math.min(done + 1, total)} / ${total} 题`;
-      $('questMiniScore').textContent = `✅ ${quest.right} · ❌ ${quest.wrong}`;
+      if (quest.inRetryPhase) {
+        const left = quest.retryQueue.length;
+        $('progressFill').style.width = '92%';
+        $('masteredText').textContent = `${left} to fix`;
+        $('progressText').textContent = `Retry`;
+        $('questMiniText').textContent = `🔁 Fix Your Mistakes · ${left} left`;
+        $('questMiniScore').textContent = `✓ ${quest.firstTryRight} · ✗ ${quest.firstTryWrong}`;
+      } else {
+        const done = quest.pos;
+        const total = quest.initialTotal;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        $('progressFill').style.width = `${pct}%`;
+        $('masteredText').textContent = `${pct}%`;
+        $('progressText').textContent = `${done} / ${total}`;
+        $('questMiniText').textContent = `🎯 Quest · Card ${Math.min(done + 1, total)} of ${total}`;
+        $('questMiniScore').textContent = `✓ ${quest.firstTryRight} · ✗ ${quest.firstTryWrong}`;
+      }
+      state.index = quest.inRetryPhase ? 0 : Math.min(quest.pos, Math.max(0, filtered.length - 1));
     } else {
+      const zh = isChineseUI();
       const pct = pool.length ? Math.round((nGood / pool.length) * 100) : 0;
       $('progressFill').style.width = `${pct}%`;
-      $('masteredText').textContent = `${pct}% mastered`;
+      $('masteredText').textContent = zh ? `${pct}% 已掌握` : `${pct}% mastered`;
       $('progressText').textContent = `${nGood} / ${pool.length}`;
 
       filtered = pool.filter(c => {
         if (state.status === 'all') return true;
         if (state.status === 'due') return isCardDue(c.id);
-        const st = progress[c.id] || 'new';
-        return st === state.status;
+        return (progress[c.id] || 'new') === state.status;
       });
+      if (state.shuffled) filtered = shuffleArray(filtered);
+      if (pinnedCardId) {
+        const pos = filtered.findIndex(c => c.id === pinnedCardId);
+        if (pos !== -1) state.index = pos;
+        pinnedCardId = null;
+      }
+      if (state.index >= filtered.length) state.index = Math.max(0, filtered.length - 1);
     }
 
-    if (state.shuffled && !quest.active) {
-      filtered = shuffleArray(filtered);
-    }
-
-    if (pinnedCardId) {
-      const pos = filtered.findIndex(c => c.id === pinnedCardId);
-      if (pos !== -1) state.index = pos;
-      pinnedCardId = null;
-    }
-
-    if (quest.active) {
-      state.index = Math.min(quest.pos, Math.max(0, filtered.length - 1));
-    } else if (state.index >= filtered.length) {
-      state.index = Math.max(0, filtered.length - 1);
-    }
+    syncStudyChrome();
     updateUndoUI();
     renderActiveMode();
   }
 
-  // --- RICH COACH BOX RENDERER (Shared across Flashcard, Quiz & Spelling) ---
+  // --- PARSE PRACTICE QUESTIONS FOR TAP-TO-REVEAL ---
+  function parsePracticeItems(raw) {
+    if (!raw) return [];
+    if (Array.isArray(raw)) return raw;
+    const text = String(raw).trim();
+    if (!text) return [];
+    // Split on Q1:/Q2:/Q3: or 例题1：/例题2：
+    const chunks = text.split(/\n(?=(?:Q\d+:|例题\d+[：:]))/g).map(s => s.trim()).filter(Boolean);
+    const items = [];
+    for (const ch of chunks) {
+      const m = ch.match(/([\s\S]*?)\n(?:Answer:|→\s*答案[：:])\s*([\s\S]*)/i);
+      if (m) {
+        items.push({ q: m[1].trim(), a: m[2].trim() });
+      } else {
+        items.push({ q: ch, a: '' });
+      }
+    }
+    return items;
+  }
+
+  // --- SHARED COACH BOX RENDERER ---
   function renderRichBoxes(container, card) {
     container.innerHTML = '';
     const isZh = card.subject === 'Chinese';
-    const addBox = (cls, label, text) => {
+
+    const addTextBox = (cls, label, text) => {
       if (!text) return;
       const box = document.createElement('div');
       box.className = 'rich-box' + (cls ? ' ' + cls : '');
@@ -672,30 +716,76 @@
       box.appendChild(body);
       container.appendChild(box);
     };
-    addBox('', isZh ? '💡 详细讲解' : '💡 Explanation · 详细讲解', card.explain);
-    addBox('ex', isZh ? '📝 举例示范' : '📝 Example · 举例示范', card.example);
-    addBox('prac', isZh ? '✏️ 实战例题 & 解析' : '✏️ Practice & Solutions · 实战例题', card.practice);
-    addBox('tip', isZh ? '🎯 记忆口诀 & 避坑' : '🎯 Tip & Watch Out · 记忆与避坑', card.tip);
+
+    addTextBox('', isZh ? '💡 详细讲解' : '💡 Explanation', card.explain);
+    addTextBox('ex', isZh ? '📝 举例示范' : '📝 Example', card.example);
+
+    // Interactive Tap-to-Reveal Practice Questions!
+    const pracItems = parsePracticeItems(card.practice);
+    if (pracItems.length) {
+      const box = document.createElement('div');
+      box.className = 'rich-box prac';
+      const lbl = document.createElement('div');
+      lbl.className = 'rich-label';
+      lbl.textContent = isZh ? '✏️ 实战例题（先想再看解析）' : '✏️ Try It Yourself (Tap to Reveal)';
+      box.appendChild(lbl);
+
+      const list = document.createElement('div');
+      list.className = 'prac-list';
+      for (const item of pracItems) {
+        const row = document.createElement('div');
+        row.className = 'prac-item';
+        const qEl = document.createElement('div');
+        qEl.className = 'prac-q';
+        qEl.textContent = item.q;
+        row.appendChild(qEl);
+
+        if (item.a) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'prac-toggle';
+          btn.textContent = isZh ? '👁 查看解析' : '👁 Show Answer';
+          const aEl = document.createElement('div');
+          aEl.className = 'prac-a';
+          aEl.textContent = item.a;
+          btn.onclick = ev => {
+            ev.stopPropagation();
+            const open = aEl.classList.toggle('open');
+            btn.textContent = open
+              ? (isZh ? '隐藏解析' : 'Hide Answer')
+              : (isZh ? '👁 查看解析' : '👁 Show Answer');
+          };
+          row.appendChild(btn);
+          row.appendChild(aEl);
+        }
+        list.appendChild(row);
+      }
+      box.appendChild(list);
+      container.appendChild(box);
+    }
+
+    addTextBox('tip', isZh ? '🎯 记忆口诀 & 避坑' : '🎯 Tip & Watch Out', card.tip);
   }
 
-  // --- RENDER ACTIVE STUDY MODE ---
+  // --- RENDER ACTIVE MODE ---
   function renderActiveMode() {
     $('cardWrap').style.display = 'none';
     $('quizWrap').style.display = 'none';
     $('spellWrap').style.display = 'none';
     $('emptyState').style.display = 'none';
 
+    const zh = isChineseUI();
     if (!filtered.length) {
       $('emptyState').style.display = 'block';
       if (state.mode === 'spelling') {
-        $('emptyTitle').textContent = '当前筛选下没有可拼写的英语单词';
-        $('emptyDesc').textContent = '听写模式适用于英语/数学/科学/社科的英文单词卡（中文和长句概念请切到「翻卡」或「4选1快测」）。';
+        $('emptyTitle').textContent = 'No spellable words in this filter';
+        $('emptyDesc').textContent = 'Spelling mode works on single English words and short terms. Switch to Cards or Quiz for concepts and traps.';
       } else if (state.status === 'due') {
-        $('emptyTitle').textContent = '太棒了！今日到期复习已全部清零 🎉';
-        $('emptyDesc').textContent = '切换到 All 或 New 继续学新卡，或者回首页开一局今日闯关！';
+        $('emptyTitle').textContent = zh ? '今日到期复习已全部清零 🎉' : 'All caught up for today! 🎉';
+        $('emptyDesc').textContent = zh ? '点「筛选」切到全部或未学继续刷。' : 'Open Filters and switch to All or New to keep learning.';
       } else {
-        $('emptyTitle').textContent = '这一组已经全部完成啦！🎉';
-        $('emptyDesc').textContent = '点 Undo 撤回上一张，或者切换上方筛选/模式继续刷。';
+        $('emptyTitle').textContent = zh ? '这一组已经全部完成啦！🎉' : 'All done in this set! 🎉';
+        $('emptyDesc').textContent = zh ? '点撤回或切换筛选继续练习。' : 'Tap Undo or open Filters to choose another set.';
       }
       $('posLabel').textContent = '0 / 0';
       return;
@@ -714,9 +804,12 @@
     wrap.style.display = 'block';
     wrap.classList.toggle('flipped', state.flipped);
 
-    const subjName = card.subject === 'SS' ? 'Social Studies' : card.subject;
-    const tLabel = card.type === 'concept' ? 'Concept' : card.type === 'trap' ? 'Trap' : 'Word';
-    const srsText = getBoxLabel(card.id);
+    const cardZh = card.subject === 'Chinese';
+    const subjName = card.subject === 'SS' ? 'Social Studies' : cardZh ? '语文' : card.subject;
+    const tLabel = cardZh
+      ? (card.type === 'concept' ? '概念' : card.type === 'trap' ? '易错坑' : '字词')
+      : (card.type === 'concept' ? 'Concept' : card.type === 'trap' ? 'Exam Trap' : 'Word');
+    const srsText = getBoxLabel(card.id, cardZh);
     const misses = srs[card.id]?.wrong || 0;
 
     $('frontSubject').className = 'badge ' + card.subject; $('frontSubject').textContent = subjName;
@@ -730,7 +823,7 @@
     $('backSrs').style.display = srsText ? 'inline-block' : 'none';
     $('backSrs').textContent = srsText;
     $('frontMiss').style.display = misses > 0 ? 'inline-block' : 'none';
-    $('frontMiss').textContent = `错 ${misses} 次`;
+    $('frontMiss').textContent = cardZh ? `错 ${misses} 次` : `Missed ${misses}×`;
 
     const ft = $('frontText');
     ft.textContent = card.front || '';
@@ -749,13 +842,16 @@
     else richWrap.innerHTML = '';
     backBody.scrollTop = 0;
 
-    const stLabel = progress[card.id] === 'good' ? 'Mastered' : progress[card.id] === 'again' ? 'Practice Again' : 'New';
+    const stLabel = progress[card.id] === 'good'
+      ? (cardZh ? '已掌握' : 'Mastered')
+      : progress[card.id] === 'again'
+        ? (cardZh ? '需重练' : 'Again')
+        : (cardZh ? '未学' : 'New');
     $('cardIdLabel').textContent = `${card.id} · ${stLabel}`;
   }
 
-  // --- QUIZ MODE (4-CHOICE) ---
+  // --- QUIZ MODE ---
   function buildDistractors(card) {
-    // Prefer cards from the same subject & same type in deckCache
     const subjList = deckCache[card.subject] || currentCards;
     const sameType = subjList.filter(c => c.id !== card.id && c.type === card.type && c.back && c.back !== card.back);
     const sameSubj = subjList.filter(c => c.id !== card.id && c.back && c.back !== card.back);
@@ -775,9 +871,12 @@
   function renderQuizCard(card) {
     quizAnswered = false;
     $('quizWrap').style.display = 'flex';
-    const subjName = card.subject === 'SS' ? 'Social Studies' : card.subject;
-    const tLabel = card.type === 'concept' ? 'Concept' : card.type === 'trap' ? 'Trap' : 'Word';
-    const srsText = getBoxLabel(card.id);
+    const cardZh = card.subject === 'Chinese';
+    const subjName = card.subject === 'SS' ? 'Social Studies' : cardZh ? '语文' : card.subject;
+    const tLabel = cardZh
+      ? (card.type === 'concept' ? '概念' : card.type === 'trap' ? '易错坑' : '字词')
+      : (card.type === 'concept' ? 'Concept' : card.type === 'trap' ? 'Exam Trap' : 'Word');
+    const srsText = getBoxLabel(card.id, cardZh);
 
     $('quizSubject').className = 'badge ' + card.subject; $('quizSubject').textContent = subjName;
     $('quizType').className = 'badge type-' + card.type; $('quizType').textContent = tLabel;
@@ -788,10 +887,9 @@
     $('quizChunk').textContent = card.chunk || card.deck || '';
     $('quizChunk').style.display = (card.chunk || card.deck) ? 'inline-block' : 'none';
 
-    const distractors = buildDistractors(card);
     const options = shuffleArray([
       { text: card.back, correct: true },
-      ...distractors.map(t => ({ text: t, correct: false }))
+      ...buildDistractors(card).map(t => ({ text: t, correct: false }))
     ]);
 
     const optWrap = $('quizOptions');
@@ -819,6 +917,7 @@
   function handleQuizAnswer(clickedBtn, isCorrect, card, optWrap, options) {
     if (quizAnswered) return;
     quizAnswered = true;
+    const cardZh = card.subject === 'Chinese';
     const buttons = optWrap.querySelectorAll('.quiz-opt');
     buttons.forEach((b, i) => {
       b.disabled = true;
@@ -830,16 +929,22 @@
 
     const banner = $('quizFeedbackBanner');
     banner.className = 'feedback-banner ' + (isCorrect ? 'ok' : 'bad');
-    banner.textContent = isCorrect
-      ? `✅ 答对了！+1 ⭐（记忆等级升级：${getBoxLabel(card.id)}）`
-      : `❌ 没关系，记住正确答案！（已加入今日重练）`;
+    if (cardZh) {
+      banner.textContent = isCorrect
+        ? `✅ 答对了！+1 ⭐（${getBoxLabel(card.id, true)}）`
+        : '❌ 再看一遍正确答案，稍后会再考一次！';
+    } else {
+      banner.textContent = isCorrect
+        ? `✅ Correct! +1 ⭐ (${getBoxLabel(card.id, false)})`
+        : '❌ Not quite — review the answer below. We will try it again!';
+    }
 
     renderRichBoxes($('quizRich'), card);
     $('quizFeedback').classList.add('show');
-    $('quizNextBtn').textContent = quest.active && quest.pos + 1 >= quest.cards.length ? '查看闯关成绩 🏆' : '下一题 →';
+    $('quizNextBtn').textContent = cardZh ? '下一题 →' : 'Next →';
   }
 
-  // --- SPELLING / DICTATION MODE ---
+  // --- SPELLING MODE ---
   function maskWordInText(text, word) {
     if (!text || !word) return text || '';
     const esc = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -849,18 +954,13 @@
   function renderSpellSlots(word, peek) {
     const wrap = $('spellSlots');
     wrap.innerHTML = '';
-    let shownLetters = 0;
+    let shown = 0;
     for (let i = 0; i < word.length; i++) {
       const ch = word[i];
       const span = document.createElement('span');
-      if (ch === ' ' || ch === '-' || ch === "'") {
-        span.textContent = ch === ' ' ? '\u00A0\u00A0' : ch;
-      } else if (shownLetters < peek) {
-        span.textContent = ch;
-        shownLetters++;
-      } else {
-        span.textContent = '_';
-      }
+      if (ch === ' ' || ch === '-' || ch === "'") span.textContent = ch === ' ' ? '\u00A0\u00A0' : ch;
+      else if (shown < peek) { span.textContent = ch; shown++; }
+      else span.textContent = '_';
       wrap.appendChild(span);
     }
   }
@@ -872,27 +972,21 @@
     const b = target.trim();
     const maxLen = Math.max(a.length, b.length);
     for (let i = 0; i < maxLen; i++) {
-      const ca = a[i];
-      const cb = b[i];
+      const ca = a[i], cb = b[i];
       const span = document.createElement('span');
       if (ca !== undefined && cb !== undefined && ca.toLowerCase() === cb.toLowerCase()) {
-        span.className = 'ch-ok';
-        span.textContent = cb;
+        span.className = 'ch-ok'; span.textContent = cb;
       } else if (ca !== undefined && cb !== undefined) {
-        span.className = 'ch-bad';
-        span.textContent = ca;
+        span.className = 'ch-bad'; span.textContent = ca;
         wrap.appendChild(span);
         const fix = document.createElement('span');
-        fix.className = 'ch-miss';
-        fix.textContent = cb;
+        fix.className = 'ch-miss'; fix.textContent = cb;
         wrap.appendChild(fix);
         continue;
       } else if (cb !== undefined) {
-        span.className = 'ch-miss';
-        span.textContent = cb;
+        span.className = 'ch-miss'; span.textContent = cb;
       } else {
-        span.className = 'ch-bad';
-        span.textContent = ca;
+        span.className = 'ch-bad'; span.textContent = ca;
       }
       wrap.appendChild(span);
     }
@@ -905,20 +999,18 @@
     $('spellWrap').style.display = 'flex';
 
     const subjName = card.subject === 'SS' ? 'Social Studies' : card.subject;
-    const srsText = getBoxLabel(card.id);
+    const srsText = getBoxLabel(card.id, false);
     $('spellSubject').className = 'badge ' + card.subject; $('spellSubject').textContent = subjName;
     $('spellDeckBadge').textContent = card.deck || 'Dictation';
     $('spellSrs').style.display = srsText ? 'inline-block' : 'none';
     $('spellSrs').textContent = srsText;
     $('spellEligibleNote').textContent = `${card.front.replace(/\s/g, '').length} letters`;
 
-    // Build hint without leaking target word!
     const parts = [];
-    if (card.back) parts.push(`📖 释义提示：${maskWordInText(card.back, card.front)}`);
-    if (card.example) parts.push(`💬 例句：${maskWordInText(card.example, card.front)}`);
-    if (!parts.length && card.chunk) parts.push(`提示：${card.chunk}`);
+    if (card.back) parts.push(`Meaning: ${maskWordInText(card.back, card.front)}`);
+    if (card.example) parts.push(`Sentence: ${maskWordInText(card.example, card.front)}`);
+    if (!parts.length && card.chunk) parts.push(`Clue: ${card.chunk}`);
     $('spellHint').textContent = parts.join('\n');
-    $('spellHint').style.whiteSpace = 'pre-line';
 
     renderSpellSlots(card.front, 0);
     $('spellInput').value = '';
@@ -929,7 +1021,6 @@
     $('spellRich').innerHTML = '';
     $('spellRetryBtn').style.display = 'none';
 
-    // Auto-speak word cleanly
     setTimeout(() => {
       if (state.view === 'study' && state.mode === 'spelling' && filtered[state.index]?.id === card.id) {
         speakText(card.speak || card.front, card.lang || 'en-US', prefs.slowAudio);
@@ -943,12 +1034,8 @@
     const card = filtered[state.index];
     const target = (card.front || '').trim();
     const typed = ($('spellInput').value || '').trim();
-    if (!typed) {
-      $('spellInput').focus();
-      return;
-    }
+    if (!typed) { $('spellInput').focus(); return; }
 
-    // Normalize smart apostrophes
     const norm = s => s.replace(/[’‘]/g, "'").toLowerCase();
     const isExact = norm(typed) === norm(target);
 
@@ -962,25 +1049,25 @@
     if (isExact) {
       banner.className = 'feedback-banner ok';
       banner.textContent = spellWasWrong
-        ? `👏 纠正成功！"${target}" 拼对啦！`
-        : `🎉 完美拼写！"${target}" +1 ⭐（${getBoxLabel(card.id)}）`;
+        ? `👏 Nice fix! "${target}" locked in!`
+        : `🎉 Spot on! "${target}" +1 ⭐ (${getBoxLabel(card.id, false)})`;
       $('spellDiff').innerHTML = `<span class="ch-ok">${target}</span>`;
       $('spellInput').disabled = true;
       $('spellCheckBtn').disabled = true;
       $('spellRetryBtn').style.display = 'none';
     } else {
       banner.className = 'feedback-banner bad';
-      banner.textContent = `❌ 差一点点！正确拼写：${target}（红字划掉＝多写/写错，黄字＝漏写/正确字母）`;
+      banner.textContent = `❌ Correct spelling: ${target} (red = extra/wrong, yellow = missing/correct)`;
       renderSpellDiff(typed, target);
       $('spellRetryBtn').style.display = 'flex';
     }
 
     renderRichBoxes($('spellRich'), card);
     $('spellFeedback').classList.add('show');
-    $('spellNextBtn').textContent = quest.active && quest.pos + 1 >= quest.cards.length ? '查看闯关成绩 🏆' : '下一个词 →';
+    $('spellNextBtn').textContent = 'Next Word →';
   }
 
-  // --- SRS UPDATE & ADVANCEMENT ---
+  // --- SRS UPDATE & SAME-SESSION MASTERY LOOP ---
   function applySrsOutcome(card, status, isSpelling, advanceNow) {
     const prevProg = progress[card.id] || null;
     const prevSrs = srs[card.id] ? Object.assign({}, srs[card.id]) : null;
@@ -1007,10 +1094,16 @@
     recordStudyActivity(status === 'good', isSpelling);
 
     if (quest.active) {
-      if (status === 'good') quest.right++;
-      else {
-        quest.wrong++;
-        if (!quest.missedIds.includes(card.id)) quest.missedIds.push(card.id);
+      if (!quest.inRetryPhase) {
+        if (status === 'good') quest.firstTryRight++;
+        else {
+          quest.firstTryWrong++;
+          if (!quest.retryQueue.some(c => c.id === card.id)) quest.retryQueue.push(card);
+        }
+      } else {
+        // Retry phase: pop front card; if still wrong, move to back until nailed!
+        const cur = quest.retryQueue.shift();
+        if (status !== 'good' && cur) quest.retryQueue.push(cur);
       }
     }
 
@@ -1020,17 +1113,32 @@
   function advanceCard(lastStatus) {
     state.flipped = false;
     if (quest.active) {
-      quest.pos++;
-      if (quest.pos >= quest.cards.length) {
-        finishQuest();
+      if (!quest.inRetryPhase) {
+        quest.pos++;
+        if (quest.pos >= quest.cards.length) {
+          if (quest.retryQueue.length > 0) {
+            quest.inRetryPhase = true;
+            showToast(`Almost done! Let's fix the ${quest.retryQueue.length} card${quest.retryQueue.length > 1 ? 's' : ''} you missed.`);
+            applyFilter();
+            return;
+          }
+          finishQuest();
+          return;
+        }
+        applyFilter();
+        return;
+      } else {
+        if (quest.retryQueue.length === 0) {
+          finishQuest();
+          return;
+        }
+        applyFilter();
         return;
       }
-      applyFilter();
-      return;
     }
-    if (state.status !== 'all' && state.status !== lastStatus) {
-      applyFilter();
-    } else {
+
+    if (state.status !== 'all' && state.status !== lastStatus) applyFilter();
+    else {
       state.index = (state.index + 1) % Math.max(1, filtered.length);
       applyFilter();
     }
@@ -1038,8 +1146,7 @@
 
   function markCard(status) {
     if (!filtered.length) return;
-    const card = filtered[state.index];
-    applySrsOutcome(card, status, false, true);
+    applySrsOutcome(filtered[state.index], status, false, true);
   }
 
   function undoLast() {
@@ -1053,12 +1160,17 @@
     saveProgress();
     saveSrs();
 
-    if (quest.active && quest.pos > 0) {
-      quest.pos--;
-      if (entry.next === 'good' && quest.right > 0) quest.right--;
-      if (entry.next === 'again' && quest.wrong > 0) quest.wrong--;
+    if (quest.active) {
+      if (!quest.inRetryPhase && quest.pos > 0) {
+        quest.pos--;
+        if (entry.next === 'good' && quest.firstTryRight > 0) quest.firstTryRight--;
+        if (entry.next === 'again') {
+          if (quest.firstTryWrong > 0) quest.firstTryWrong--;
+          quest.retryQueue = quest.retryQueue.filter(c => c.id !== entry.id);
+        }
+      }
       applyFilter();
-      showToast('已撤回上一题');
+      showToast('Undid last card');
       return;
     }
 
@@ -1067,46 +1179,37 @@
       if (state.type !== 'ALL' && card.type !== state.type) state.type = 'ALL';
       if (state.deck !== 'ALL' && card.deck !== state.deck) state.deck = 'ALL';
       const restoredSt = entry.prev || 'new';
-      if (state.status !== 'all' && state.status !== restoredSt) {
-        state.status = 'all';
-        document.querySelectorAll('.stab').forEach(b => b.classList.toggle('active', b.dataset.status === 'all'));
-      }
+      if (state.status !== 'all' && state.status !== restoredSt) state.status = 'all';
       pinnedCardId = card.id;
       state.flipped = false;
       renderTypes(); renderDecks(); applyFilter();
-      showToast(`已撤回：${(card.front || '').slice(0, 24)}`);
+      showToast(isChineseUI() ? `已撤回：${(card.front || '').slice(0, 20)}` : `Restored: ${(card.front || '').slice(0, 24)}`);
     } else updateUndoUI();
   }
 
-  // --- QUEST COMPLETION CELEBRATION + CONFETTI ---
+  // --- QUEST CELEBRATION ---
   function finishQuest() {
     stats.questsCompleted = (stats.questsCompleted || 0) + 1;
-    stats.stars += 5; // Bonus 5 stars for finishing a round!
+    stats.stars += 5;
     saveStats();
     const newly = checkAndUnlockBadges();
 
-    const total = quest.cards.length;
-    const acc = total ? Math.round((quest.right / total) * 100) : 100;
-    $('celTitle').textContent = acc >= 85 ? '🏆 超级射手！闯关大胜利！' : '⚽ 闯关完成！越练越强！';
-    $('celSub').textContent = `本轮共完成 ${total} 题（答对 ${quest.right} 题 · 待巩固 ${quest.wrong} 题），额外奖励 +5 ⭐！`;
+    const total = quest.initialTotal;
+    const acc = total ? Math.round((quest.firstTryRight / total) * 100) : 100;
+    $('celTitle').textContent = acc >= 85 ? '🏆 Goal Scored! Awesome Job!' : '⚽ Quest Complete! Every Mistake Fixed!';
+    $('celSub').textContent = quest.firstTryWrong > 0
+      ? `Finished all ${total} cards and fixed every mistake! Bonus +5 ⭐.`
+      : `Clean sweep across all ${total} cards! Bonus +5 ⭐.`;
     $('celAcc').textContent = `${acc}%`;
-    $('celStars').textContent = `+${quest.right + 5}`;
-    $('celStreak').textContent = `${stats.streak} 天`;
+    $('celStars').textContent = `+${quest.firstTryRight + 5}`;
+    $('celStreak').textContent = `${stats.streak}d`;
 
     const nb = $('celNewBadges');
     if (newly.length) {
       nb.style.display = 'block';
-      nb.textContent = `🎉 解锁新徽章：${newly.map(b => `${b.icon} ${b.name}`).join(' · ')}`;
+      nb.textContent = `🎉 New Badge: ${newly.map(b => `${b.icon} ${b.name}`).join(' · ')}`;
     } else {
       nb.style.display = 'none';
-    }
-
-    const retryBtn = $('celRetryMissedBtn');
-    if (quest.missedIds.length) {
-      retryBtn.style.display = 'flex';
-      retryBtn.textContent = `🔥 立刻复盘本轮 ${quest.missedIds.length} 道错题`;
-    } else {
-      retryBtn.style.display = 'none';
     }
 
     $('celebrateModal').classList.add('open');
@@ -1119,7 +1222,7 @@
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     const colors = ['#2563eb', '#16a34a', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4'];
-    const pieces = Array.from({ length: 95 }, () => ({
+    const pieces = Array.from({ length: 90 }, () => ({
       x: Math.random() * canvas.width,
       y: -20 - Math.random() * 140,
       w: 7 + Math.random() * 6,
@@ -1134,24 +1237,19 @@
     function step() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (const p of pieces) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vrot;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
+        p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
         ctx.fillStyle = p.color;
         ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
         ctx.restore();
       }
-      frames++;
-      if (frames < 130) requestAnimationFrame(step);
+      if (++frames < 125) requestAnimationFrame(step);
       else ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
     requestAnimationFrame(step);
   }
 
-  // --- PARENT DIAGNOSTICS VIEW ---
+  // --- PARENT REPORT (3-STAGE MASTERY PATH + STUBBORN MISTAKES + HEATMAP) ---
   async function openDiagnostics() {
     await loadAllSubjects();
     showView('diag');
@@ -1160,42 +1258,77 @@
 
   function renderDiagnostics() {
     const m = computeMetrics();
-    const totalCards = SUBJECT_CONFIG.reduce((s, c) => s + (SUBJECT_META[c.key]?.total || 0), 0);
     $('diagKpis').innerHTML = `
-      <div class="diag-kpi"><div class="num" style="color:var(--good);">${m.totalMastered}</div><div class="lbl">已掌握 / ${totalCards}</div></div>
-      <div class="diag-kpi"><div class="num" style="color:var(--accent);">${m.solidMastered}</div><div class="lbl">稳固牢记 (Box 3–4)</div></div>
-      <div class="diag-kpi"><div class="num" style="color:var(--warn);">${m.totalDue}</div><div class="lbl">今日待复习</div></div>
-      <div class="diag-kpi"><div class="num" style="color:var(--again);">${m.stubbornCount}</div><div class="lbl">累计错题卡</div></div>
-      <div class="diag-kpi"><div class="num">${stats.streak} 天</div><div class="lbl">连胜 · 今日 ${stats.todayCount} 题</div></div>
+      <div class="diag-kpi"><div class="num" style="color:var(--good);">${m.totalMastered}</div><div class="lbl">Mastered / ${m.totalCards.toLocaleString()}</div></div>
+      <div class="diag-kpi"><div class="num" style="color:var(--accent);">${m.solidMastered}</div><div class="lbl">Solid (Box 3–4)</div></div>
+      <div class="diag-kpi"><div class="num" style="color:var(--warn);">${m.totalDue}</div><div class="lbl">Due Today</div></div>
+      <div class="diag-kpi"><div class="num" style="color:var(--again);">${m.stubbornCount}</div><div class="lbl">Missed Cards</div></div>
+      <div class="diag-kpi"><div class="num">${stats.streak}d</div><div class="lbl">Streak · ${stats.todayCount} today</div></div>
     `;
 
-    // Stubborn wrong list
-    const allCards = [];
+    // 3-Stage Mastery Path per subject
+    const pathList = $('masteryPathList');
+    pathList.innerHTML = '';
+    const stages = [
+      { key: 'concept', label: '1. Concepts' },
+      { key: 'trap', label: '2. Exam Traps' },
+      { key: 'word', label: '3. Words' }
+    ];
     for (const cfg of SUBJECT_CONFIG) {
-      for (const c of (deckCache[cfg.key] || [])) allCards.push(c);
+      const items = deckCache[cfg.key] || [];
+      const row = document.createElement('div');
+      row.className = 'path-row';
+      const title = document.createElement('div');
+      title.className = 'path-title';
+      title.textContent = `${cfg.icon} ${cfg.title}`;
+      row.appendChild(title);
+
+      const sg = document.createElement('div');
+      sg.className = 'stage-grid';
+      for (const st of stages) {
+        const subset = items.filter(c => c.type === st.key);
+        let learned = 0, solid = 0;
+        for (const c of subset) {
+          if (progress[c.id] === 'good') learned++;
+          if (progress[c.id] === 'good' && (srs[c.id]?.box || 0) >= 3) solid++;
+        }
+        const pct = subset.length ? Math.round((learned / subset.length) * 100) : 0;
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'stage-pill';
+        pill.innerHTML = `
+          <div class="stage-pill-top">
+            <span>${st.label}</span>
+            <span style="color:${pct >= 80 ? 'var(--good)' : 'var(--accent)'};">${pct}%</span>
+          </div>
+          <div class="mini-bar"><div class="mini-fill" style="width:${pct}%;background:${pct >= 80 ? 'var(--good)' : cfg.color};"></div></div>
+          <div class="stage-pill-sub">${learned}/${subset.length} learned · ${solid} solid</div>
+        `;
+        pill.onclick = () => openSubject(cfg.key, { type: st.key });
+        sg.appendChild(pill);
+      }
+      row.appendChild(sg);
+      pathList.appendChild(row);
     }
+
+    // Most missed cards
+    const allCards = [];
+    for (const cfg of SUBJECT_CONFIG) for (const c of (deckCache[cfg.key] || [])) allCards.push(c);
     const stubborn = allCards
       .filter(c => (srs[c.id]?.wrong || 0) > 0 || progress[c.id] === 'again')
       .sort((a, b) => (srs[b.id]?.wrong || 0) - (srs[a.id]?.wrong || 0));
 
-    $('stubbornSummary').textContent = stubborn.length ? `共 ${stubborn.length} 张，展示前 20 张` : '暂无错题记录 🎉';
+    $('stubbornSummary').textContent = stubborn.length ? `${stubborn.length} cards (showing top 20)` : 'Zero missed cards 🎉';
     const sList = $('stubbornList');
     sList.innerHTML = '';
     if (!stubborn.length) {
-      sList.innerHTML = '<div style="font-size:13.5px;color:var(--muted);padding:8px 0;">目前还没有标记过 Again 或答错的卡片，继续保持！</div>';
+      sList.innerHTML = '<div style="font-size:13.5px;color:var(--muted);padding:6px 0;">No missed cards yet — great start!</div>';
     } else {
       for (const c of stubborn.slice(0, 20)) {
         const w = srs[c.id]?.wrong || 1;
         const row = document.createElement('div');
         row.className = 'hist-item';
-        row.innerHTML = `
-          <div class="hist-info">
-            <div class="hist-front"></div>
-            <div class="hist-meta"></div>
-          </div>
-          <span class="pill-red">错 ${w} 次</span>
-          <button class="hist-restore">去练</button>
-        `;
+        row.innerHTML = `<div class="hist-info"><div class="hist-front"></div><div class="hist-meta"></div></div><span class="pill-red">${w}× missed</span><button class="hist-restore">Practice</button>`;
         row.querySelector('.hist-front').textContent = c.front;
         row.querySelector('.hist-meta').textContent = `${c.subject} · ${c.deck}`;
         row.querySelector('.hist-restore').onclick = async () => {
@@ -1207,18 +1340,17 @@
       }
     }
 
-    // Subject filter pills for heatmap
+    // Unit-by-unit heatmap
     const tabs = $('diagSubjTabs');
     tabs.innerHTML = '';
     for (const k of ['ALL', ...SUBJECT_CONFIG.map(x => x.key)]) {
       const b = document.createElement('button');
       b.className = 'tpill' + (diagSubj === k ? ' active' : '');
-      b.textContent = k === 'ALL' ? '全部 5 科' : k;
+      b.textContent = k === 'ALL' ? 'All 5' : k;
       b.onclick = () => { diagSubj = k; renderDiagnostics(); };
       tabs.appendChild(b);
     }
 
-    // Deck-by-deck heatmap sorted by weakness (most wrong/again first, then lowest mastery %)
     const decks = [];
     for (const cfg of SUBJECT_CONFIG) {
       if (diagSubj !== 'ALL' && diagSubj !== cfg.key) continue;
@@ -1240,12 +1372,7 @@
       }
     }
 
-    decks.sort((x, y) => {
-      if (y.a !== x.a) return y.a - x.a;
-      if (y.wrongs !== x.wrongs) return y.wrongs - x.wrongs;
-      if (y.due !== x.due) return y.due - x.due;
-      return x.pct - y.pct;
-    });
+    decks.sort((x, y) => (y.a - x.a) || (y.wrongs - x.wrongs) || (y.due - x.due) || (x.pct - y.pct));
 
     const hm = $('deckHeatmap');
     hm.innerHTML = '';
@@ -1257,9 +1384,9 @@
         <div class="deck-diag-top">
           <div class="deck-diag-name">${d.subj} · ${d.deck}</div>
           <div class="deck-diag-meta">
-            ${d.a > 0 ? `<span class="pill-red">🔴 ${d.a} 待攻克</span>` : ''}
-            ${d.wrongs > 0 ? `<span class="pill-amber">累计错 ${d.wrongs} 次</span>` : ''}
-            ${d.due > 0 ? `<span class="pill-amber">⏰ ${d.due} 待复习</span>` : ''}
+            ${d.a > 0 ? `<span class="pill-red">${d.a} again</span>` : ''}
+            ${d.wrongs > 0 ? `<span class="pill-amber">${d.wrongs} misses</span>` : ''}
+            ${d.due > 0 ? `<span class="pill-amber">⏰ ${d.due} due</span>` : ''}
             <span class="pill-green">${d.pct}% (${d.g}/${d.total})</span>
           </div>
         </div>
@@ -1270,8 +1397,8 @@
     }
   }
 
-  // --- BADGES MODAL ---
-  function renderBadgesModal() {
+  // --- BADGES & BACKUP MODAL ---
+  function renderMoreModal() {
     checkAndUnlockBadges();
     const grid = $('badgeGrid');
     grid.innerHTML = '';
@@ -1288,13 +1415,13 @@
       `;
       grid.appendChild(el);
     }
-    $('badgesSubtext').textContent = `已解锁 ${stats.unlockedBadges.length} / ${BADGES.length} 枚徽章 · 累计 ${stats.stars} 颗星星 · 最高连胜 ${stats.bestStreak} 天`;
+    $('badgesSubtext').textContent = `${stats.unlockedBadges.length} / ${BADGES.length} badges unlocked · ${stats.stars} stars · Best streak: ${stats.bestStreak}d`;
   }
 
-  // --- SPEECH SYNTHESIS ---
+  // --- SPEECH ---
   function cleanSpeechText(txt) {
     return (txt || '')
-      .replace(/[📘🏮📐🔬🌍🔤⚠️💡📝✏️🎯🔥⭐✅❌🐢🔊🗣️👑🏆⚽🎉]/g, ' ')
+      .replace(/[📘🏮📐🔬🌍🔤⚠️💡📝✏️🎯🔥⭐✅❌🐢🔊🗣️👑🏆⚽🎉👁]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
   }
@@ -1304,8 +1431,7 @@
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(cleanSpeechText(text));
     u.lang = lang || 'en-US';
-    const base = u.lang.startsWith('zh') ? 0.92 : 0.9;
-    u.rate = slow ? 0.68 : base;
+    u.rate = slow ? 0.68 : (u.lang.startsWith('zh') ? 0.92 : 0.9);
     window.speechSynthesis.speak(u);
   }
 
@@ -1313,8 +1439,7 @@
     if (e) e.stopPropagation();
     if (!filtered.length) return;
     const card = filtered[state.index];
-    const lang = card.lang || (card.subject === 'Chinese' ? 'zh-CN' : 'en-US');
-    speakText(card.speak || card.front || '', lang, prefs.slowAudio);
+    speakText(card.speak || card.front || '', card.lang || (card.subject === 'Chinese' ? 'zh-CN' : 'en-US'), prefs.slowAudio);
   }
 
   function speakBackExplain(e) {
@@ -1322,13 +1447,9 @@
     if (!filtered.length) return;
     const card = filtered[state.index];
     if (card.subject === 'Chinese') {
-      const txt = [card.back, card.explain, card.example].filter(Boolean).join('。');
-      speakText(txt, 'zh-CN', prefs.slowAudio);
+      speakText([card.back, card.explain, card.example].filter(Boolean).join('。'), 'zh-CN', prefs.slowAudio);
     } else {
-      // Read English example or English part of explain (before 中文点拨/中文详讲)
-      const enExplain = (card.explain || '').split(/中文(?:点拨|详讲)/)[0].trim();
-      const enExample = (card.example || '').replace(/（[^）]*）/g, '').trim();
-      const txt = enExample || enExplain || card.back || '';
+      const txt = card.example || card.explain || card.back || '';
       speakText(txt, 'en-US', prefs.slowAudio);
     }
   }
@@ -1337,17 +1458,15 @@
   function jumpToCard(id) {
     const card = cardMap[id];
     if (!card) return;
-    state.type = 'ALL'; state.deck = 'ALL'; state.query = '';
+    state.type = 'ALL'; state.deck = 'ALL'; state.query = ''; state.status = 'all';
     $('searchInput').value = '';
-    state.status = 'all';
-    document.querySelectorAll('.stab').forEach(b => b.classList.toggle('active', b.dataset.status === 'all'));
     pinnedCardId = id; state.flipped = false;
     $('historyModal').classList.remove('open');
     renderTypes(); renderDecks(); applyFilter();
-    showToast(`已跳转到：${(card.front || '').slice(0, 24)}`);
   }
 
   function renderHistoryList() {
+    const zh = isChineseUI();
     const q = ($('histSearch').value || '').trim().toLowerCase();
     const list = $('histList');
     list.innerHTML = '';
@@ -1356,16 +1475,16 @@
       return c && (!q || `${c.front} ${c.deck} ${c.id}`.toLowerCase().includes(q));
     });
     if (!items.length) {
-      list.innerHTML = '<div style="text-align:center;color:var(--muted);padding:24px;">暂无刷题历史</div>';
+      list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:24px;">${zh ? '暂无刷题历史' : 'No practiced cards yet.'}</div>`;
       return;
     }
     for (const h of items) {
       const c = cardMap[h.id];
       const row = document.createElement('div');
       row.className = 'hist-item';
-      row.innerHTML = `<div class="hist-info"><div class="hist-front"></div><div class="hist-meta"></div></div><button class="hist-restore">打开</button>`;
+      row.innerHTML = `<div class="hist-info"><div class="hist-front"></div><div class="hist-meta"></div></div><button class="hist-restore">${zh ? '打开' : 'Open'}</button>`;
       row.querySelector('.hist-front').textContent = c.front;
-      row.querySelector('.hist-meta').textContent = `${TYPE_LABELS[c.type] || c.type} · ${h.next === 'good' ? '✅ Got it' : '🔁 Again'}`;
+      row.querySelector('.hist-meta').textContent = `${c.type} · ${h.next === 'good' ? '✓ Got it' : '↺ Again'}`;
       row.querySelector('.hist-restore').onclick = () => jumpToCard(c.id);
       list.appendChild(row);
     }
@@ -1379,7 +1498,7 @@
     a.href = URL.createObjectURL(blob);
     a.download = `austin-flashcards-backup-${todayStr()}.json`;
     a.click();
-    showToast('已导出完整学习进度备份！');
+    showToast('Backup exported!');
   };
   $('importBtn').onclick = () => $('importFile').click();
   $('importFile').onchange = e => {
@@ -1394,10 +1513,10 @@
           if (data.srs) Object.assign(srs, data.srs);
           if (data.stats) Object.assign(stats, data.stats);
           saveProgress(); saveSrs(); saveStats();
-          renderHome();
-          showToast('进度与间隔复习数据已恢复！');
+          renderHome(); renderMoreModal();
+          showToast('Progress restored!');
         }
-      } catch (err) { alert('备份文件格式无效。'); }
+      } catch (err) { alert('Invalid backup file.'); }
     };
     reader.readAsText(file);
   };
@@ -1409,19 +1528,23 @@
   $('openDiagBtn').onclick = openDiagnostics;
   $('diagHomeBtn').onclick = goHome;
   $('diagPracticeWrongBtn').onclick = () => startQuest('stubborn');
-  $('openBadgesBtn').onclick = () => { renderBadgesModal(); $('badgesModal').classList.add('open'); };
-  $('closeBadgesBtn').onclick = () => $('badgesModal').classList.remove('open');
-  $('badgesModal').onclick = e => { if (e.target.id === 'badgesModal') $('badgesModal').classList.remove('open'); };
-  $('streakPill').onclick = () => { renderBadgesModal(); $('badgesModal').classList.add('open'); };
-  $('starsPill').onclick = () => { renderBadgesModal(); $('badgesModal').classList.add('open'); };
+  $('openMoreBtn').onclick = () => { renderMoreModal(); $('moreModal').classList.add('open'); };
+  $('closeMoreBtn').onclick = () => $('moreModal').classList.remove('open');
+  $('moreModal').onclick = e => { if (e.target.id === 'moreModal') $('moreModal').classList.remove('open'); };
+  $('streakPill').onclick = () => { renderMoreModal(); $('moreModal').classList.add('open'); };
+  $('starsPill').onclick = () => { renderMoreModal(); $('moreModal').classList.add('open'); };
   $('duePill').onclick = () => startQuest('daily');
 
   $('homeBtn').onclick = goHome;
+  $('toggleFilterBtn').onclick = () => {
+    filterOpen = !filterOpen;
+    syncStudyChrome();
+  };
   $('speedToggleBtn').onclick = () => {
     prefs.slowAudio = !prefs.slowAudio;
     savePrefs();
     updateSpeedBtn();
-    showToast(prefs.slowAudio ? '已切换为 0.75× 慢速朗读' : '已恢复 1.0× 正常语速');
+    showToast(prefs.slowAudio ? 'Slow audio (0.75×)' : 'Normal audio (1.0×)');
   };
 
   $('modeBar').onclick = e => {
@@ -1438,8 +1561,6 @@
   $('statusTabs').onclick = e => {
     const btn = e.target.closest('.stab');
     if (!btn) return;
-    document.querySelectorAll('.stab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
     state.status = btn.dataset.status; state.index = 0; state.flipped = false; applyFilter();
   };
   $('shuffleBtn').onclick = () => {
@@ -1449,7 +1570,10 @@
   };
   $('resetBtn').onclick = () => {
     const pool = basePool();
-    if (!pool.length || !confirm(`确定清除当前 ${pool.length} 张卡片的进度与复习记录吗？`)) return;
+    const msg = isChineseUI()
+      ? `确定清除当前 ${pool.length} 张卡片的进度吗？`
+      : `Clear saved progress for these ${pool.length} cards?`;
+    if (!pool.length || !confirm(msg)) return;
     for (const c of pool) { delete progress[c.id]; delete srs[c.id]; }
     saveProgress(); saveSrs(); state.index = 0; state.flipped = false; applyFilter();
   };
@@ -1460,7 +1584,6 @@
   $('historyModal').onclick = e => { if (e.target.id === 'historyModal') $('historyModal').classList.remove('open'); };
   $('histSearch').oninput = renderHistoryList;
 
-  // Flashcard flip & swipe
   function flipCard() {
     if (!filtered.length || state.mode !== 'flashcard') return;
     state.flipped = !state.flipped;
@@ -1477,21 +1600,15 @@
   $('againBtn').onclick = () => markCard('again');
   $('goodBtn').onclick = () => markCard('good');
   $('prevBtn').onclick = () => {
-    if (!filtered.length) return;
-    if (quest.active) {
-      if (quest.pos > 0) { quest.pos--; applyFilter(); }
-      return;
-    }
+    if (!filtered.length || quest.inRetryPhase) return;
+    if (quest.active) { if (quest.pos > 0) { quest.pos--; applyFilter(); } return; }
     state.index = (state.index - 1 + filtered.length) % filtered.length;
     state.flipped = false;
     renderActiveMode();
   };
   $('nextBtn').onclick = () => {
-    if (!filtered.length) return;
-    if (quest.active) {
-      if (quest.pos + 1 < quest.cards.length) { quest.pos++; applyFilter(); }
-      return;
-    }
+    if (!filtered.length || quest.inRetryPhase) return;
+    if (quest.active) { if (quest.pos + 1 < quest.cards.length) { quest.pos++; applyFilter(); } return; }
     state.index = (state.index + 1) % filtered.length;
     state.flipped = false;
     renderActiveMode();
@@ -1503,14 +1620,8 @@
   $('quizSpeakBtn').onclick = speakFront;
   $('quizNextBtn').onclick = () => advanceCard(progress[filtered[state.index]?.id] || 'good');
 
-  $('spellPlayBtn').onclick = () => {
-    const c = filtered[state.index];
-    if (c) speakText(c.speak || c.front, c.lang || 'en-US', false);
-  };
-  $('spellSlowBtn').onclick = () => {
-    const c = filtered[state.index];
-    if (c) speakText(c.speak || c.front, c.lang || 'en-US', true);
-  };
+  $('spellPlayBtn').onclick = () => { const c = filtered[state.index]; if (c) speakText(c.speak || c.front, c.lang || 'en-US', false); };
+  $('spellSlowBtn').onclick = () => { const c = filtered[state.index]; if (c) speakText(c.speak || c.front, c.lang || 'en-US', true); };
   $('spellPeekBtn').onclick = () => {
     const c = filtered[state.index];
     if (!c) return;
@@ -1527,26 +1638,8 @@
   };
   $('spellNextBtn').onclick = () => advanceCard(progress[filtered[state.index]?.id] || 'good');
 
-  // Celebration modal buttons
-  $('celRetryMissedBtn').onclick = () => {
-    $('celebrateModal').classList.remove('open');
-    const missed = quest.cards.filter(c => quest.missedIds.includes(c.id));
-    if (!missed.length) return goHome();
-    quest = { active: true, kind: 'stubborn', subjectFilter: quest.subjectFilter, cards: missed, pos: 0, right: 0, wrong: 0, missedIds: [] };
-    currentCards = missed;
-    rebuildCardMap(missed);
-    $('studyTitle').textContent = '🔥 复盘本轮错题';
-    syncStudyChrome();
-    applyFilter();
-  };
-  $('celAnotherBtn').onclick = () => {
-    $('celebrateModal').classList.remove('open');
-    startQuest(quest.kind || 'daily');
-  };
-  $('celHomeBtn').onclick = () => {
-    $('celebrateModal').classList.remove('open');
-    goHome();
-  };
+  $('celAnotherBtn').onclick = () => { $('celebrateModal').classList.remove('open'); startQuest(quest.kind || 'daily'); };
+  $('celHomeBtn').onclick = () => { $('celebrateModal').classList.remove('open'); goHome(); };
 
   $('cardWrap').addEventListener('touchstart', e => {
     if (!e.touches.length) return;
@@ -1555,9 +1648,7 @@
   }, { passive: true });
   $('cardWrap').addEventListener('touchmove', e => {
     if (!e.touches.length) return;
-    if (Math.abs(e.touches[0].clientX - startX) > 12 || Math.abs(e.touches[0].clientY - startY) > 12) {
-      touchMoved = true;
-    }
+    if (Math.abs(e.touches[0].clientX - startX) > 12 || Math.abs(e.touches[0].clientY - startY) > 12) touchMoved = true;
   }, { passive: true });
   $('cardWrap').addEventListener('touchend', e => {
     if (!e.changedTouches.length) return;
