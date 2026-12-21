@@ -198,7 +198,7 @@
     perspective: 1200px; min-height: 320px; padding: 4px 0;
   }
   .card-wrap {
-    width: 100%; min-height: 320px; max-height: 470px; height: 50vh;
+    width: 100%; min-height: 360px; max-height: 600px; height: clamp(380px, 56vh, 580px);
     position: relative; cursor: pointer; touch-action: pan-y;
   }
   .card-inner {
@@ -212,11 +212,11 @@
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 24px; box-shadow: var(--shadow);
-    padding: 22px 24px; display: flex; flex-direction: column; justify-content: space-between;
-    overflow-y: auto;
+    padding: 18px 22px; display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
   }
   .face.back { transform: rotateY(180deg); background: #fcfdff; }
-  .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
   .badges-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .badge {
     font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: var(--muted);
@@ -231,14 +231,40 @@
   .badge.type-trap { background: #fee2e2; color: #b91c1c; }
   .deck-label { font-size: 12px; color: var(--muted); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 56%; }
   .card-body {
-    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 14px 6px; gap: 14px;
+    flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 14px 4px; gap: 14px;
   }
+  .card-body.rich {
+    align-items: stretch; justify-content: flex-start; text-align: left;
+    gap: 10px; padding: 12px 2px 6px;
+  }
+  .card-body.rich .front-text.long {
+    font-size: clamp(18px, 2.8vw, 22px); line-height: 1.35; color: var(--text);
+  }
+  .card-body.rich .back-text {
+    max-width: 100%; font-size: clamp(15px, 2.2vw, 17.5px); font-weight: 650; line-height: 1.52;
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px;
+  }
+  .rich-sections { display: flex; flex-direction: column; gap: 9px; width: 100%; }
+  .rich-box {
+    border-radius: 13px; padding: 10px 13px; border-left: 4px solid var(--accent);
+    background: #eff6ff; font-size: clamp(14px, 2vw, 15.5px); line-height: 1.58;
+    color: var(--text); white-space: pre-line; word-break: break-word;
+  }
+  .rich-box.ex { border-left-color: var(--good); background: #f0fdf4; }
+  .rich-box.tip { border-left-color: var(--warn); background: #fffbeb; }
+  .rich-label {
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; margin-bottom: 4px;
+    display: flex; align-items: center; gap: 5px; color: var(--accent);
+  }
+  .rich-box.ex .rich-label { color: var(--good); }
+  .rich-box.tip .rich-label { color: #b45309; }
   .front-text { font-size: clamp(26px, 5.5vw, 44px); font-weight: 800; line-height: 1.28; word-break: break-word; }
   .front-text.long { font-size: clamp(19px, 3.2vw, 25px); font-weight: 750; line-height: 1.45; }
   .chunk-text { font-size: clamp(13.5px, 2.5vw, 16px); color: var(--muted); background: #f3f5f8; padding: 6px 14px; border-radius: 999px; font-weight: 600; }
   .back-text { font-size: clamp(17px, 3vw, 22px); line-height: 1.56; color: var(--text); max-width: 96%; word-break: break-word; }
-  .card-footer { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); gap: 8px; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); gap: 8px; flex-shrink: 0; padding-top: 8px; border-top: 1px solid #f1f5f9; }
   .speak-btn {
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
     border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 650; cursor: pointer; flex-shrink: 0;
@@ -375,9 +401,10 @@
               </div>
               <span class="deck-label" id="backDeck">Deck</span>
             </div>
-            <div class="card-body">
+            <div class="card-body" id="backBody">
               <div class="front-text long" id="backTitle"></div>
               <div class="back-text" id="backText"></div>
+              <div class="rich-sections" id="backRich"></div>
             </div>
             <div class="card-footer">
               <span id="cardIdLabel">ID</span>
@@ -594,7 +621,7 @@ function basePool() {
     if (state.type !== 'ALL' && c.type !== state.type) return false;
     if (state.deck !== 'ALL' && c.deck !== state.deck) return false;
     if (q) {
-      const hay = `${c.front} ${c.chunk || ''} ${c.back} ${c.deck || ''} ${c.id}`.toLowerCase();
+      const hay = `${c.front} ${c.chunk || ''} ${c.back} ${c.explain || ''} ${c.example || ''} ${c.tip || ''} ${c.deck || ''} ${c.id}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -680,6 +707,33 @@ function renderCard() {
   $('frontChunk').style.display = card.chunk ? 'inline-block' : 'none';
   $('backTitle').textContent = card.front || '';
   $('backText').textContent = card.back || '';
+
+  const richWrap = $('backRich');
+  const backBody = $('backBody');
+  richWrap.innerHTML = '';
+  const hasRich = Boolean(card.explain || card.example || card.tip);
+  backBody.classList.toggle('rich', hasRich);
+  if (hasRich) {
+    const isZh = card.subject === 'Chinese';
+    const addBox = (cls, label, text) => {
+      if (!text) return;
+      const box = document.createElement('div');
+      box.className = 'rich-box' + (cls ? ' ' + cls : '');
+      const lbl = document.createElement('div');
+      lbl.className = 'rich-label';
+      lbl.textContent = label;
+      const body = document.createElement('div');
+      body.textContent = text;
+      box.appendChild(lbl);
+      box.appendChild(body);
+      richWrap.appendChild(box);
+    };
+    addBox('', isZh ? '💡 详细讲解' : '💡 Explanation · 详细讲解', card.explain);
+    addBox('ex', isZh ? '📝 举例示范' : '📝 Example · 举例示范', card.example);
+    addBox('tip', isZh ? '🎯 记忆口诀 & 避坑' : '🎯 Tip & Watch Out · 记忆与避坑', card.tip);
+  }
+  backBody.scrollTop = 0;
+
   const stLabel = progress[card.id] === 'good' ? 'Mastered' : progress[card.id] === 'again' ? 'Practice Again' : 'New';
   $('cardIdLabel').textContent = `${card.id} · ${stLabel}`;
   $('posLabel').textContent = `${state.index + 1} / ${filtered.length}`;
@@ -689,6 +743,7 @@ function flipCard() {
   if (!filtered.length) return;
   state.flipped = !state.flipped;
   $('cardWrap').classList.toggle('flipped', state.flipped);
+  if (state.flipped) $('backBody').scrollTop = 0;
 }
 
 function markCard(status) {
@@ -835,7 +890,11 @@ $('historyBtn').onclick = () => { $('historyModal').classList.add('open'); rende
 $('closeHistBtn').onclick = () => $('historyModal').classList.remove('open');
 $('historyModal').onclick = e => { if (e.target.id === 'historyModal') $('historyModal').classList.remove('open'); };
 $('histSearch').oninput = renderHistoryList;
-$('cardWrap').onclick = flipCard;
+let startX = 0, startY = 0, touchMoved = false, lastTouchEnd = 0;
+$('cardWrap').onclick = () => {
+  if (touchMoved && Date.now() - lastTouchEnd < 400) return;
+  flipCard();
+};
 $('flipBtn').onclick = flipCard;
 $('againBtn').onclick = () => markCard('again');
 $('goodBtn').onclick = () => markCard('good');
@@ -844,16 +903,26 @@ $('nextBtn').onclick = () => { if (!filtered.length) return; state.index = (stat
 $('speakFrontBtn').onclick = speakCurrent;
 $('speakBackBtn').onclick = speakCurrent;
 
-let startX = 0, startY = 0;
 $('cardWrap').addEventListener('touchstart', e => {
   if (!e.touches.length) return;
   startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+  touchMoved = false;
+}, { passive: true });
+$('cardWrap').addEventListener('touchmove', e => {
+  if (!e.touches.length) return;
+  if (Math.abs(e.touches[0].clientX - startX) > 12 || Math.abs(e.touches[0].clientY - startY) > 12) {
+    touchMoved = true;
+  }
 }, { passive: true });
 $('cardWrap').addEventListener('touchend', e => {
   if (!e.changedTouches.length) return;
+  lastTouchEnd = Date.now();
   const dx = e.changedTouches[0].clientX - startX;
   const dy = e.changedTouches[0].clientY - startY;
-  if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) markCard(dx > 0 ? 'good' : 'again');
+  if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    touchMoved = true;
+    markCard(dx > 0 ? 'good' : 'again');
+  }
 }, { passive: true });
 
 document.addEventListener('keydown', e => {
