@@ -418,6 +418,42 @@ select { flex: 1 1 200px; min-width: 150px; }
 
 .front-text { font-size: clamp(28px, 5.2vw, 46px); font-weight: 800; line-height: 1.28; letter-spacing: -0.02em; word-break: break-word; }
 .front-text.long { font-size: clamp(19px, 2.9vw, 24px); font-weight: 760; line-height: 1.42; letter-spacing: -0.015em; }
+.front-text.zh-single {
+  font-size: clamp(88px, 16vw, 136px);
+  font-weight: 600;
+  line-height: 1;
+  width: clamp(144px, 25vw, 206px);
+  height: clamp(144px, 25vw, 206px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  border: 2px solid #f4c6a8;
+  background-color: #fffcf9;
+  background-image:
+    linear-gradient(to right, transparent calc(50% - 0.5px), rgba(234, 88, 12, 0.18) calc(50% - 0.5px), rgba(234, 88, 12, 0.18) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), rgba(234, 88, 12, 0.18) calc(50% - 0.5px), rgba(234, 88, 12, 0.18) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+  font-family: "Kaiti SC", "STKaiti", "BiauKai", "PingFang SC", "Hiragino Sans GB", serif;
+  color: #1c1917;
+  letter-spacing: 0;
+}
+.front-text.zh-word {
+  font-size: clamp(42px, 7.6vw, 66px);
+  font-weight: 780;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+}
+.front-text.zh-phrase {
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 780;
+  line-height: 1.32;
+}
+.card-body.rich .front-text.zh-back-single {
+  font-size: clamp(32px, 5vw, 42px);
+  font-family: "Kaiti SC", "STKaiti", "BiauKai", "PingFang SC", serif;
+  font-weight: 700;
+}
 .chunk-text { font-size: clamp(13px, 2.2vw, 15px); color: var(--muted); background: #f3f6fa; padding: 6px 14px; border-radius: 999px; font-weight: 600; }
 
 .card-body.rich .front-text.long {

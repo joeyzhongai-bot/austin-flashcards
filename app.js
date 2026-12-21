@@ -1006,12 +1006,22 @@
     $('frontMiss').textContent = cardZh ? `错 ${misses} 次` : `Missed ${misses}×`;
 
     const ft = $('frontText');
-    ft.textContent = card.front || '';
-    ft.classList.toggle('long', (card.front || '').length > 26 || card.type === 'trap');
+    const fr = (card.front || '').trim();
+    ft.textContent = fr;
+    const isZhSingle = cardZh && /^[\u4e00-\u9fff]$/.test(fr);
+    const isZhWord = cardZh && !isZhSingle && fr.length <= 4 && /^[\u4e00-\u9fff《》·\s]+$/.test(fr);
+    const isZhPhrase = cardZh && !isZhSingle && !isZhWord && fr.length <= 14 && card.type !== 'trap';
+    ft.className = 'front-text' +
+      (isZhSingle ? ' zh-single' :
+       isZhWord ? ' zh-word' :
+       isZhPhrase ? ' zh-phrase' :
+       (fr.length > 26 || card.type === 'trap') ? ' long' : '');
 
     $('frontChunk').textContent = card.chunk || '';
     $('frontChunk').style.display = card.chunk ? 'inline-block' : 'none';
-    $('backTitle').textContent = card.front || '';
+    const bt = $('backTitle');
+    bt.textContent = fr;
+    bt.className = 'front-text long' + (isZhSingle ? ' zh-back-single' : '');
     renderBackLead($('backText'), card.back || '');
 
     const richWrap = $('backRich');
