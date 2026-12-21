@@ -1,0 +1,22 @@
+{
+  "name": "Austin Flashcards",
+  "short_name": "Flashcards",
+  "description": "Grade 1\u20132 Complete 5-Subject Flashcards for iPad (Words, Concepts & Traps)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
