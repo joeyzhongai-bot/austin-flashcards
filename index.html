@@ -24,11 +24,12 @@
       </div>
     </div>
 
-    <!-- DAILY FOCUS CARD -->
+    <!-- DAILY 40-MIN STUDY PLAN HERO -->
     <div class="quest-hero">
       <div class="quest-top">
-        <h2 class="quest-title" id="questHeroTitle">Today's 15-Card Quest</h2>
+        <h2 class="quest-title" id="questHeroTitle">Today's 40-Min Study Plan</h2>
         <div class="quest-pills">
+          <span class="q-stat-pill" id="timerPill">⏱ 0 / 40m</span>
           <span class="q-stat-pill" id="streakPill">🔥 0d</span>
           <span class="q-stat-pill" id="starsPill">⭐ 0</span>
           <span class="q-stat-pill" id="duePill">⏰ 0 due</span>
@@ -36,9 +37,33 @@
       </div>
 
       <div class="quest-bar-row">
-        <span id="dailyGoalText">0 / 15 today</span>
+        <span id="dailyGoalText">0 / 40 min · 0 cards today</span>
         <div class="quest-bar"><div class="quest-fill" id="dailyGoalFill" style="width:0%;"></div></div>
         <span id="dailyGoalPct">0%</span>
+      </div>
+
+      <!-- 4-BLOCK 40-MIN GUIDED ROUTINE -->
+      <div class="plan-grid" id="planGrid">
+        <button class="plan-step" id="planStep1" type="button">
+          <div class="plan-step-top"><span class="plan-num">1 · ~10m</span><span class="plan-chk" id="planChk1">20 cards</span></div>
+          <div class="plan-name">🔄 Due &amp; Traps</div>
+          <div class="plan-desc">Clear due SRS &amp; missed</div>
+        </button>
+        <button class="plan-step" id="planStep2" type="button">
+          <div class="plan-step-top"><span class="plan-num">2 · ~12m</span><span class="plan-chk" id="planChk2">12 cards</span></div>
+          <div class="plan-name">🧠 Concept Dive</div>
+          <div class="plan-desc">Diagrams &amp; Q&amp;A practice</div>
+        </button>
+        <button class="plan-step" id="planStep3" type="button">
+          <div class="plan-step-top"><span class="plan-num">3 · ~9m</span><span class="plan-chk" id="planChk3">15 words</span></div>
+          <div class="plan-name">⌨️ EN Spelling</div>
+          <div class="plan-desc">Listen &amp; type dictation</div>
+        </button>
+        <button class="plan-step" id="planStep4" type="button">
+          <div class="plan-step-top"><span class="plan-num">4 · ~9m</span><span class="plan-chk" id="planChk4">15 chars</span></div>
+          <div class="plan-name">✍️ 语文听写</div>
+          <div class="plan-desc">Pinyin → 田字格 writing</div>
+        </button>
       </div>
 
       <div class="quest-actions">
@@ -50,9 +75,9 @@
           <option value="Science">Science</option>
           <option value="SS">Social Studies</option>
         </select>
-        <button class="quest-cta" id="startDailyQuestBtn">▶ Start Quest</button>
+        <button class="quest-cta" id="startDailyQuestBtn">▶ Next Block</button>
         <button class="quest-cta secondary" id="startStubbornBtn">Missed (<span id="stubbornCount">0</span>)</button>
-        <button class="quest-cta secondary" id="startSpellingQuickBtn">⌨️ Spelling</button>
+        <button class="quest-cta secondary" id="startStarredBtn">★ Starred (<span id="starredCount">0</span>)</button>
       </div>
     </div>
 
@@ -75,11 +100,15 @@
         <button class="mode-tab active" data-mode="flashcard" id="tabFlash">Cards</button>
         <button class="mode-tab" data-mode="quiz" id="tabQuiz">Quiz</button>
         <button class="mode-tab" data-mode="spelling" id="tabSpell">Spell</button>
+        <button class="mode-tab" data-mode="zhdict" id="tabZhDict" style="display:none;">✍️ 听写</button>
       </div>
-      <button class="icon-btn" id="toggleFilterBtn">
-        <span class="filter-dot"></span>
-        <span id="filterBtnLabel">Filters</span>
-      </button>
+      <div class="btn-row">
+        <span class="live-timer-pill" id="studyTimerPill" title="Today's active study time">⏱ 0m</span>
+        <button class="icon-btn" id="toggleFilterBtn">
+          <span class="filter-dot"></span>
+          <span id="filterBtnLabel">Filters</span>
+        </button>
+      </div>
     </div>
 
     <!-- COLLAPSIBLE FILTER DRAWER -->
@@ -92,6 +121,7 @@
       <div class="status-tabs" id="statusTabs">
         <button class="stab active" data-status="all"><span id="lblAll">All</span> <span id="cntAll">0</span></button>
         <button class="stab" data-status="due"><span id="lblDue">Due</span> <span id="cntDue">0</span></button>
+        <button class="stab" data-status="starred"><span id="lblStarred">★ Starred</span> <span id="cntStarred">0</span></button>
         <button class="stab" data-status="new"><span id="lblNew">New</span> <span id="cntNew">0</span></button>
         <button class="stab" data-status="again"><span id="lblAgain">Again</span> <span id="cntAgain">0</span></button>
         <button class="stab" data-status="good"><span id="lblGood">Mastered</span> <span id="cntGood">0</span></button>
@@ -128,7 +158,10 @@
                 <span class="badge srs-pill" id="frontSrs" style="display:none;"></span>
                 <span class="badge miss-pill" id="frontMiss" style="display:none;"></span>
               </div>
-              <span class="deck-label" id="frontDeck">Unit</span>
+              <div class="meta-right">
+                <span class="deck-label" id="frontDeck">Unit</span>
+                <button class="star-btn" id="frontStarBtn" type="button" aria-label="Star card">☆</button>
+              </div>
             </div>
             <div class="card-body">
               <div class="front-text" id="frontText"></div>
@@ -148,7 +181,10 @@
                 <span class="badge" id="backType">Word</span>
                 <span class="badge srs-pill" id="backSrs" style="display:none;"></span>
               </div>
-              <span class="deck-label" id="backDeck">Unit</span>
+              <div class="meta-right">
+                <span class="deck-label" id="backDeck">Unit</span>
+                <button class="star-btn" id="backStarBtn" type="button" aria-label="Star card">☆</button>
+              </div>
             </div>
             <div class="card-body-wrap">
               <div class="card-body" id="backBody">
@@ -177,7 +213,10 @@
             <span class="badge" id="quizType">Concept</span>
             <span class="badge srs-pill" id="quizSrs" style="display:none;"></span>
           </div>
-          <button class="speak-btn" id="quizSpeakBtn" type="button">🔊 Audio</button>
+          <div class="audio-group">
+            <button class="speak-btn" id="quizSpeakBtn" type="button">🔊 Audio</button>
+            <button class="star-btn" id="quizStarBtn" type="button" aria-label="Star card">☆</button>
+          </div>
         </div>
         <div class="quiz-prompt" id="quizPrompt"></div>
         <div class="chunk-text" id="quizChunk" style="align-self:flex-start;"></div>
@@ -197,7 +236,10 @@
             <span class="badge type-word" id="spellDeckBadge">Dictation</span>
             <span class="badge srs-pill" id="spellSrs" style="display:none;"></span>
           </div>
-          <span class="deck-label" id="spellEligibleNote"></span>
+          <div class="meta-right">
+            <span class="deck-label" id="spellEligibleNote"></span>
+            <button class="star-btn" id="spellStarBtn" type="button" aria-label="Star card">☆</button>
+          </div>
         </div>
         <div class="spell-audio-row">
           <button class="spell-play-btn" id="spellPlayBtn" type="button">🔊 Listen</button>
@@ -217,6 +259,56 @@
           <div style="display:flex;gap:8px;">
             <button class="act-btn btn-again" id="spellRetryBtn" style="flex:1;display:none;">✍️ Type It Once</button>
             <button class="act-btn btn-good" id="spellNextBtn" style="flex:1;">Next Word →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHINESE PINYIN → TIANZIGE HANDWRITING DICTATION MODE -->
+      <div class="interactive-card" id="zhDictWrap" style="display:none;">
+        <div class="card-meta">
+          <div class="badges-left">
+            <span class="badge Chinese">语文</span>
+            <span class="badge type-word" id="zhDictDeck">写字表</span>
+            <span class="badge srs-pill" id="zhDictSrs" style="display:none;"></span>
+          </div>
+          <div class="meta-right">
+            <span class="deck-label" id="zhDictChunk"></span>
+            <button class="star-btn" id="zhDictStarBtn" type="button" aria-label="收藏重点">☆</button>
+          </div>
+        </div>
+
+        <div class="zhdict-prompt-box">
+          <div class="zhdict-pinyin" id="zhDictPinyin">guān</div>
+          <div class="zhdict-clue" id="zhDictClue"></div>
+        </div>
+
+        <div class="spell-audio-row" style="justify-content:space-between;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="spell-play-btn" id="zhDictPlayBtn" type="button">🔊 听读音</button>
+            <button class="spell-play-btn slow" id="zhDictSlowBtn" type="button">🐢 慢速</button>
+          </div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button class="icon-btn" id="zhPadUndoBtn" type="button">↺ 撤一笔</button>
+            <button class="icon-btn" id="zhPadClearBtn" type="button">🧹 清空</button>
+          </div>
+        </div>
+
+        <div class="tzg-pad-wrap">
+          <canvas id="tzgCanvas"></canvas>
+          <div class="tzg-pad-hint" id="tzgPadHint">用 Apple Pencil / 手指在田字格内默写（也可写在练习本上），写完点下方「核对答案」</div>
+        </div>
+
+        <button class="act-btn btn-good" id="zhDictRevealBtn" type="button" style="width:100%;">👁 核对答案</button>
+
+        <div class="quiz-feedback" id="zhDictFeedback">
+          <div class="zhdict-answer-box">
+            <div class="zhdict-answer-chars" id="zhDictAnswerChars"></div>
+            <div class="zhdict-answer-meta" id="zhDictAnswerMeta"></div>
+          </div>
+          <div class="rich-sections" id="zhDictRich"></div>
+          <div style="display:flex;gap:9px;">
+            <button class="act-btn btn-again" id="zhDictWrongBtn" type="button" style="flex:1;">✗ 写错了（稍后重默）</button>
+            <button class="act-btn btn-good" id="zhDictRightBtn" type="button" style="flex:1;">✓ 写对了（过关 →）</button>
           </div>
         </div>
       </div>
@@ -248,7 +340,10 @@
         <button class="icon-btn" id="diagHomeBtn">← Home</button>
         <div class="brand" style="font-size:18px;">📊 Parent Report</div>
       </div>
-      <button class="icon-btn primary" id="diagPracticeWrongBtn">🔥 Practice Missed</button>
+      <div class="btn-row">
+        <button class="icon-btn" id="printWorksheetBtn">🖨️ Print Worksheet</button>
+        <button class="icon-btn primary" id="diagPracticeWrongBtn">🔥 Practice Missed</button>
+      </div>
     </div>
 
     <div class="diag-kpi-grid" id="diagKpis"></div>
@@ -328,6 +423,7 @@
   </div>
 </div>
 
+<div id="printSheet" aria-hidden="true"></div>
 <div class="toast" id="toast"></div>
 
 <script src="./meta.js"></script>
