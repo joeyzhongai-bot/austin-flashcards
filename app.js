@@ -342,7 +342,7 @@
         </div>
         <div>
           <h3 class="subj-title">${cfg.title}</h3>
-          <div class="subj-sub">${sm.concept} Concepts · ${sm.trap} Traps · ${sm.word} Words</div>
+          <div class="subj-sub">${sm.word} Words · ${sm.concept} Concepts · ${sm.trap} Traps</div>
         </div>
         <div class="mini-bar"><div class="mini-fill" style="width:${pct}%;background:${cfg.color};"></div></div>
         <div class="subj-foot">
@@ -373,7 +373,7 @@
     $('stubbornCount').textContent = m.stubbornCount;
     $('starredCount').textContent = m.starredCount;
 
-    const defaults = { 1: '20 cards', 2: '12 cards', 3: '15 words', 4: '15 chars' };
+    const defaults = { 1: '15 words', 2: '15 chars', 3: '12 cards', 4: '20 cards' };
     for (let i = 1; i <= 4; i++) {
       const done = Boolean(stats.todayBlocks && stats.todayBlocks[`plan${i}`]);
       $('planStep' + i).classList.toggle('done', done);
@@ -401,8 +401,8 @@
     $('tabFlash').textContent = zh ? '翻卡' : 'Cards';
     $('tabQuiz').textContent = zh ? '4选1快测' : 'Quiz';
     $('tabSpell').textContent = 'Spell';
-    $('tabSpell').style.display = (zh || (quest.active && quest.kind !== 'spelling' && quest.kind !== 'plan3')) ? 'none' : 'inline-block';
-    $('tabZhDict').style.display = ((state.subject === 'Chinese' && !quest.active) || (quest.active && quest.kind === 'plan4')) ? 'inline-block' : 'none';
+    $('tabSpell').style.display = (zh || (quest.active && quest.kind !== 'spelling' && quest.kind !== 'plan1')) ? 'none' : 'inline-block';
+    $('tabZhDict').style.display = ((state.subject === 'Chinese' && !quest.active) || (quest.active && quest.kind === 'plan2')) ? 'inline-block' : 'none';
     $('filterBtnLabel').textContent = zh ? '筛选' : 'Filters';
     $('searchInput').placeholder = zh ? '搜索课文、字词、知识点...' : 'Search words, concepts, or traps...';
     $('lblAll').textContent = zh ? '全部' : 'All';
@@ -474,14 +474,14 @@
     applyFilter();
   }
 
-  // --- 40-MINUTE 4-BLOCK QUEST BUILDER WITH SAME-SESSION RETRY LOOP ---
+  // --- 40-MINUTE 4-BLOCK QUEST BUILDER (1. EN Words -> 2. ZH Words -> 3. Concepts -> 4. Traps & Due) ---
   async function startQuest(kind) {
     await loadAllSubjects();
     touchInteraction();
     const subjFilter = $('questSubjectSelect').value || 'ALL';
-    const subjects = (kind === 'spelling' || kind === 'plan3')
+    const subjects = (kind === 'spelling' || kind === 'plan1')
       ? ['English']
-      : (kind === 'plan4')
+      : (kind === 'plan2')
         ? ['Chinese']
         : (subjFilter === 'ALL' ? SUBJECT_CONFIG.map(c => c.key) : [subjFilter]);
 
@@ -513,20 +513,8 @@
         showToast('No missed cards yet — practicing 15 Exam Traps!');
       }
       title = '🔥 Missed Cards';
-    } else if (kind === 'plan2') {
-      // Block 2 (~12 min): 12 Concept Deep Dive cards (balanced across subjects if ALL)
-      const concepts = pool.filter(c => c.type === 'concept');
-      const dueOrStar = concepts.filter(c => starred[c.id] || isCardDue(c.id) || progress[c.id] === 'again');
-      // Interleave subjects so all 5 get steady concept progress!
-      const unseenBySubj = subjects.map(s => shuffleArray((deckCache[s] || []).filter(c => c.type === 'concept' && !progress[c.id])));
-      const interleaved = [];
-      for (let i = 0; i < 20; i++) {
-        for (const list of unseenBySubj) if (list[i]) interleaved.push(list[i]);
-      }
-      picked = uniquePick([...dueOrStar, ...interleaved, ...shuffleArray(concepts)], 12);
-      title = '🧠 Block 2 · Concept Dive';
-    } else if (kind === 'spelling' || kind === 'plan3') {
-      // Block 3 (~9 min): 15 English Spelling Dictation words
+    } else if (kind === 'spelling' || kind === 'plan1') {
+      // Block 1 (~10 min): 15 English Words & Spelling
       const spellable = pool.filter(isSpellable);
       const dueOrWrong = spellable.filter(c => starred[c.id] || isCardDue(c.id) || progress[c.id] === 'again');
       const priority = spellable.filter(c => !progress[c.id] && /Tricky|Story|Power|Sight Words \(Module|Calendar/i.test(c.deck));
@@ -538,9 +526,9 @@
         ...shuffleArray(spellable)
       ], 15);
       targetMode = 'spelling';
-      title = '⌨️ Block 3 · EN Spelling';
-    } else if (kind === 'plan4') {
-      // Block 4 (~9 min): 15 Chinese Pinyin → Tianzige Handwriting Dictation cards
+      title = '⌨️ Block 1 · EN Words';
+    } else if (kind === 'plan2') {
+      // Block 2 (~10 min): 15 Chinese Characters/Words Pinyin → Tianzige Dictation
       const zhPool = (deckCache['Chinese'] || []).filter(isZhDictatable);
       const mustWrite = zhPool.filter(c => /写字|词语表/.test(c.deck));
       const dueOrWrong = mustWrite.filter(c => starred[c.id] || isCardDue(c.id) || progress[c.id] === 'again');
@@ -553,28 +541,37 @@
         ...shuffleArray(mustWrite)
       ], 15);
       targetMode = 'zhdict';
-      title = '✍️ 第4关 · 语文看拼音默写';
+      title = '✍️ 第2关 · 语文字词默写';
+    } else if (kind === 'plan3') {
+      // Block 3 (~12 min): 12 Concepts Deep Dive across subjects
+      const concepts = pool.filter(c => c.type === 'concept');
+      const dueOrStar = concepts.filter(c => starred[c.id] || isCardDue(c.id) || progress[c.id] === 'again');
+      const unseenBySubj = subjects.map(s => shuffleArray((deckCache[s] || []).filter(c => c.type === 'concept' && !progress[c.id])));
+      const interleaved = [];
+      for (let i = 0; i < 20; i++) {
+        for (const list of unseenBySubj) if (list[i]) interleaved.push(list[i]);
+      }
+      picked = uniquePick([...dueOrStar, ...interleaved, ...shuffleArray(concepts)], 12);
+      title = '📘 Block 3 · Concepts';
     } else {
-      // Block 1 / Daily (~10 min): 20 Warm-Up, Due Reviews, Starred & Exam Traps
+      // Block 4 (~8 min): 20 Exam Traps, Due Reviews & Missed Cards
       const starredCards = pool.filter(c => starred[c.id]);
       const dueAndAgain = pool.filter(c => isCardDue(c.id) || progress[c.id] === 'again')
         .sort((a, b) => (srs[b.id]?.wrong || 0) - (srs[a.id]?.wrong || 0));
       const newTraps = shuffleArray(pool.filter(c => !progress[c.id] && c.type === 'trap'));
+      const allTraps = shuffleArray(pool.filter(c => c.type === 'trap'));
       const newConcepts = shuffleArray(pool.filter(c => !progress[c.id] && c.type === 'concept'));
-      const newWords = shuffleArray(pool.filter(c => !progress[c.id] && c.type === 'word' && (c.explain || c.example)));
 
       picked = uniquePick([
+        ...newTraps.slice(0, 8),
         ...starredCards.slice(0, 4),
         ...dueAndAgain.slice(0, 10),
-        ...newTraps.slice(0, 4),
-        ...newConcepts.slice(0, 3),
-        ...newWords.slice(0, 6),
+        ...allTraps,
         ...dueAndAgain,
-        ...newTraps,
         ...newConcepts,
         ...shuffleArray(pool)
       ], 20);
-      title = '🔄 Block 1 · Due & Traps';
+      title = '⚠️ Block 4 · Traps & Due';
     }
 
     if (!picked.length) {
@@ -595,7 +592,7 @@
       firstTryWrong: 0
     };
 
-    state.subject = kind === 'plan4' ? 'Chinese' : kind.toUpperCase();
+    state.subject = kind === 'plan2' ? 'Chinese' : kind.toUpperCase();
     state.mode = targetMode;
     state.type = 'ALL';
     state.deck = 'ALL';
@@ -666,17 +663,17 @@
     renderHome();
   }
 
-  // --- FILTERS ---
+  // --- FILTERS (Words -> Concepts -> Traps) ---
   function renderTypes() {
     const zh = isChineseUI();
     const labels = zh
-      ? { ALL: '全部', concept: '概念', trap: '易错坑', word: '字词' }
-      : { ALL: 'All', concept: 'Concepts', trap: 'Exam Traps', word: 'Words' };
+      ? { ALL: '全部', word: '字词', concept: '知识点', trap: '易错题' }
+      : { ALL: 'All', word: 'Words', concept: 'Concepts', trap: 'Exam Traps' };
     const counts = { ALL: currentCards.length, word: 0, concept: 0, trap: 0 };
     for (const c of currentCards) counts[c.type] = (counts[c.type] || 0) + 1;
     const bar = $('typeBar');
     bar.innerHTML = '';
-    for (const t of ['ALL', 'concept', 'trap', 'word']) {
+    for (const t of ['ALL', 'word', 'concept', 'trap']) {
       const btn = document.createElement('button');
       btn.className = 'tpill' + (state.type === t ? ' active' : '');
       const icon = t === 'word' ? '🔤 ' : t === 'concept' ? '📘 ' : t === 'trap' ? '⚠️ ' : '';
@@ -1162,7 +1159,7 @@
     const cardZh = card.subject === 'Chinese';
     const subjName = card.subject === 'SS' ? 'Social Studies' : cardZh ? '语文' : card.subject;
     const tLabel = cardZh
-      ? (card.type === 'concept' ? '概念' : card.type === 'trap' ? '易错坑' : '字词')
+      ? (card.type === 'concept' ? '知识点' : card.type === 'trap' ? '易错题' : '字词')
       : (card.type === 'concept' ? 'Concept' : card.type === 'trap' ? 'Exam Trap' : 'Word');
     const srsText = getBoxLabel(card.id, cardZh);
     const misses = srs[card.id]?.wrong || 0;
@@ -1243,7 +1240,7 @@
     const cardZh = card.subject === 'Chinese';
     const subjName = card.subject === 'SS' ? 'Social Studies' : cardZh ? '语文' : card.subject;
     const tLabel = cardZh
-      ? (card.type === 'concept' ? '概念' : card.type === 'trap' ? '易错坑' : '字词')
+      ? (card.type === 'concept' ? '知识点' : card.type === 'trap' ? '易错题' : '字词')
       : (card.type === 'concept' ? 'Concept' : card.type === 'trap' ? 'Exam Trap' : 'Word');
     const srsText = getBoxLabel(card.id, cardZh);
 
@@ -1829,13 +1826,13 @@
       <div class="diag-kpi"><div class="num">${mins}/${DAILY_GOAL_MIN}m</div><div class="lbl">Today · 🔥 ${stats.streak}d streak</div></div>
     `;
 
-    // 3-Stage Mastery Path per subject
+    // 3-Stage Mastery Path per subject (1. Words -> 2. Concepts -> 3. Exam Traps)
     const pathList = $('masteryPathList');
     pathList.innerHTML = '';
     const stages = [
-      { key: 'concept', label: '1. Concepts' },
-      { key: 'trap', label: '2. Exam Traps' },
-      { key: 'word', label: '3. Words' }
+      { key: 'word', label: '1. Words' },
+      { key: 'concept', label: '2. Concepts' },
+      { key: 'trap', label: '3. Exam Traps' }
     ];
     for (const cfg of SUBJECT_CONFIG) {
       const items = deckCache[cfg.key] || [];
@@ -2165,7 +2162,7 @@
   $('timerPill').onclick = () => { renderMoreModal(); $('moreModal').classList.add('open'); };
   $('streakPill').onclick = () => { renderMoreModal(); $('moreModal').classList.add('open'); };
   $('starsPill').onclick = () => { renderMoreModal(); $('moreModal').classList.add('open'); };
-  $('duePill').onclick = () => startQuest('plan1');
+  $('duePill').onclick = () => startQuest('plan4');
 
   $('homeBtn').onclick = goHome;
   $('toggleFilterBtn').onclick = () => {
