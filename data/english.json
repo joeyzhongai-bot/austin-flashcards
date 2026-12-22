@@ -3026,10 +3026,11 @@
     "deck": "HMH G2 Power Words",
     "front": "argue",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: disagree loudly",
+    "back": "To speak back and forth strongly or angrily when people disagree.",
     "lang": "en-US",
     "speak": "argue",
-    "type": "word"
+    "type": "word",
+    "example": "Instead of starting to argue, the brothers took turns choosing the game."
   },
   {
     "id": "FC-EPW-02",
@@ -3037,10 +3038,11 @@
     "deck": "HMH G2 Power Words",
     "front": "blamed",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: said someone caused a problem",
+    "back": "Said that a person or thing caused a mistake or problem.",
     "lang": "en-US",
     "speak": "blamed",
-    "type": "word"
+    "type": "word",
+    "example": "Nobody blamed the puppy for knocking over the water bowl by accident."
   },
   {
     "id": "FC-EPW-04",
@@ -3048,10 +3050,11 @@
     "deck": "HMH G2 Power Words",
     "front": "respectful",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: polite and caring toward others",
+    "back": "Polite, considerate, and careful about other people's feelings and ideas.",
     "lang": "en-US",
     "speak": "respectful",
-    "type": "word"
+    "type": "word",
+    "example": "Listening quietly while a classmate speaks is a respectful habit."
   },
   {
     "id": "FC-EPW-06",
@@ -3059,10 +3062,11 @@
     "deck": "HMH G2 Power Words",
     "front": "compliment",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: kind praise",
+    "back": "Kind words of praise telling someone what you admire about them or their work.",
     "lang": "en-US",
     "speak": "compliment",
-    "type": "word"
+    "type": "word",
+    "example": "Leo gave Maya a kind compliment on her colorful watercolor painting."
   },
   {
     "id": "FC-EPW-07",
@@ -3070,10 +3074,11 @@
     "deck": "HMH G2 Power Words",
     "front": "elected",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: chosen by voting",
+    "back": "Chosen for a leadership job by people casting votes.",
     "lang": "en-US",
     "speak": "elected",
-    "type": "word"
+    "type": "word",
+    "example": "Our second-grade class elected Sofia to be the library helper this month."
   },
   {
     "id": "FC-EPW-08",
@@ -3081,10 +3086,11 @@
     "deck": "HMH G2 Power Words",
     "front": "local",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: nearby in your community",
+    "back": "Belonging to your own neighborhood, town, or nearby community.",
     "lang": "en-US",
     "speak": "local",
-    "type": "word"
+    "type": "word",
+    "example": "Every Saturday we buy fresh strawberries at our local farmers' market."
   },
   {
     "id": "FC-EPW-09",
@@ -3092,10 +3098,11 @@
     "deck": "HMH G2 Power Words",
     "front": "mock",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: pretend practice, like a mock election",
+    "back": "Not real, but done for practice so learners see how a real event works.",
     "lang": "en-US",
     "speak": "mock",
-    "type": "word"
+    "type": "word",
+    "example": "Our class held a mock vote with paper ballots to learn how citizens choose leaders."
   },
   {
     "id": "FC-EPW-10",
@@ -3103,10 +3110,11 @@
     "deck": "HMH G2 Power Words",
     "front": "proper",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: correct and polite",
+    "back": "Correct, suitable, and right for the situation.",
     "lang": "en-US",
     "speak": "proper",
-    "type": "word"
+    "type": "word",
+    "example": "Please put every library book back in its proper spot on the shelf."
   },
   {
     "id": "FC-EPW-11",
@@ -3114,10 +3122,11 @@
     "deck": "HMH G2 Power Words",
     "front": "realize",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: understand suddenly",
+    "back": "To suddenly notice, figure out, or understand something clearly.",
     "lang": "en-US",
     "speak": "realize",
-    "type": "word"
+    "type": "word",
+    "example": "I did not realize my sweater was inside out until I looked in the mirror."
   },
   {
     "id": "FC-EPW-12",
@@ -3125,10 +3134,11 @@
     "deck": "HMH G2 Power Words",
     "front": "useful",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: helpful",
+    "back": "Helpful and practical for getting a task done well.",
     "lang": "en-US",
     "speak": "useful",
-    "type": "word"
+    "type": "word",
+    "example": "A flashlight is very useful when you are camping at night."
   },
   {
     "id": "FC-EPW-13",
@@ -3136,10 +3146,11 @@
     "deck": "HMH G2 Power Words",
     "front": "advice",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: helpful idea on what to do",
+    "back": "Helpful suggestions about the wisest thing to do next.",
     "lang": "en-US",
     "speak": "advice",
-    "type": "word"
+    "type": "word",
+    "example": "Coach gave me great advice on how to aim my soccer kick."
   },
   {
     "id": "FC-EPW-14",
@@ -3147,10 +3158,11 @@
     "deck": "HMH G2 Power Words",
     "front": "earned",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: got through hard work",
+    "back": "Gained a reward, pay, or praise through effort and hard work.",
     "lang": "en-US",
     "speak": "earned",
-    "type": "word"
+    "type": "word",
+    "example": "Ben earned enough chore stickers to pick a new chapter book."
   },
   {
     "id": "FC-EPW-15",
@@ -3158,10 +3170,11 @@
     "deck": "HMH G2 Power Words",
     "front": "equal",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: treated fairly the same",
+    "back": "The exact same in size, number, value, or fair treatment.",
     "lang": "en-US",
     "speak": "equal",
-    "type": "word"
+    "type": "word",
+    "example": "We cut the blueberry pie into six equal slices so everyone got a fair share."
   },
   {
     "id": "FC-EPW-16",
@@ -3169,10 +3182,11 @@
     "deck": "HMH G2 Power Words",
     "front": "honored",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: showed great respect",
+    "back": "Celebrated publicly and shown deep admiration for doing something great.",
     "lang": "en-US",
     "speak": "honored",
-    "type": "word"
+    "type": "word",
+    "example": "Our school honored the firefighters at a special morning assembly."
   },
   {
     "id": "FC-EPW-17",
@@ -3180,10 +3194,11 @@
     "deck": "HMH G2 Power Words",
     "front": "politics",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: government and voting",
+    "back": "The work of running a government, making laws, and campaigning for votes.",
     "lang": "en-US",
     "speak": "politics",
-    "type": "word"
+    "type": "word",
+    "example": "In social studies we read a biography about a leader who entered politics to help her city."
   },
   {
     "id": "FC-EPW-18",
@@ -3191,10 +3206,11 @@
     "deck": "HMH G2 Power Words",
     "front": "filament",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: the thin wire inside a lightbulb that glows",
+    "back": "The thin wire inside an old-style light bulb that glows brightly when electricity flows through it.",
     "lang": "en-US",
     "speak": "filament",
-    "type": "word"
+    "type": "word",
+    "example": "Thomas Edison tested many materials before finding a filament that glowed for hours."
   },
   {
     "id": "FC-EPW-19",
@@ -3202,10 +3218,11 @@
     "deck": "HMH G2 Power Words",
     "front": "persistent",
     "chunk": "HMH Textbook Power Word",
-    "back": "Meaning: never giving up",
+    "back": "Keeping on trying steadily without giving up, even when a task is tough.",
     "lang": "en-US",
     "speak": "persistent",
-    "type": "word"
+    "type": "word",
+    "example": "The persistent beaver rebuilt its wooden dam after the heavy rainstorm."
   },
   {
     "id": "FC-EST-01",
@@ -3466,10 +3483,11 @@
     "deck": "G2 Phonics · 1. Short Vowels & Consonant Blends",
     "front": "snap",
     "chunk": "Short a (/æ/)",
-    "back": "Grade 2 Phonics pattern: Short a (/æ/). Sound it out clearly and spell it!",
+    "back": "To break suddenly with a sharp cracking sound, or click your fingers (Phonics: sn- blend + short a).",
     "lang": "en-US",
     "speak": "snap",
-    "type": "word"
+    "type": "word",
+    "example": "I heard a dry twig snap under my shoe on the forest trail."
   },
   {
     "id": "FC-E2PH-005",
@@ -3477,10 +3495,11 @@
     "deck": "G2 Phonics · 1. Short Vowels & Consonant Blends",
     "front": "stamp",
     "chunk": "Short a (/æ/)",
-    "back": "Grade 2 Phonics pattern: Short a (/æ/). Sound it out clearly and spell it!",
+    "back": "A small sticky paper square put on mail, or to bring your foot down hard (Phonics: st- / -mp blends + short a).",
     "lang": "en-US",
     "speak": "stamp",
-    "type": "word"
+    "type": "word",
+    "example": "Austin put a colorful stamp on the corner of the postcard."
   },
   {
     "id": "FC-E2PH-006",
@@ -3488,10 +3507,11 @@
     "deck": "G2 Phonics · 1. Short Vowels & Consonant Blends",
     "front": "net",
     "chunk": "Short e (/e/)",
-    "back": "Grade 2 Phonics pattern: Short e (/e/). Sound it out clearly and spell it!",
+    "back": "Open mesh woven from string or cord used to catch fish, bugs, or a ball (Phonics: CVC closed syllable with short e).",
     "lang": "en-US",
     "speak": "net",
-    "type": "word"
+    "type": "word",
+    "example": "The soccer ball flew right into the back of the net!"
   },
   {
     "id": "FC-E2PH-008",
@@ -3499,10 +3519,11 @@
     "deck": "G2 Phonics · 1. Short Vowels & Consonant Blends",
     "front": "dress",
     "chunk": "Short e (/e/)",
-    "back": "Grade 2 Phonics pattern: Short e (/e/). Sound it out clearly and spell it!",
+    "back": "A one-piece outfit with a top and skirt, or to put on clothes (Phonics: dr- blend + short e + double -ss).",
     "lang": "en-US",
     "speak": "dress",
-    "type": "word"
+    "type": "word",
+    "example": "My sister wore a sunny yellow dress to the birthday party."
   },
   {
     "id": "FC-E2PH-009",
@@ -3510,10 +3531,11 @@
     "deck": "G2 Phonics · 1. Short Vowels & Consonant Blends",
     "front": "spend",
     "chunk": "Short e (/e/)",
-    "back": "Grade 2 Phonics pattern: Short e (/e/). Sound it out clearly and spell it!",
+    "back": "To pay money to buy things, or pass time doing an activity (Phonics: sp- / -nd blends + short e).",
     "lang": "en-US",
     "speak": "spend",
-    "type": "word"
+    "type": "word",
+    "example": "We love to spend Saturday afternoon playing at the park."
   },
   {
     "id": "FC-E2PH-010",
@@ -3521,10 +3543,11 @@
     "deck": "G2 Phonics · 1. Short Vowels & Consonant Blends",
     "front": "check",
     "chunk": "Short e (/e/)",
-    "back": "Grade 2 Phonics pattern: Short e (/e/). Sound it out clearly and spell it!",
+    "back": "To inspect something carefully to make sure it is right or safe (Phonics: ch- digraph + short e + -ck).",
     "lang": "en-US",
     "speak": "check",
-    "type": "word"
+    "type": "word",
+    "example": "Always check your spelling answers before handing in your test."
   },
   {
     "id": "FC-E2PH-011",
@@ -3532,10 +3555,11 @@
     "deck": "G2 Phonics · 1. Short Vowels & Consonant Blends",
     "front": "skip",
     "chunk": "Short i (/ɪ/)",
-    "back": "Grade 2 Phonics pattern: Short i (/ɪ/). Sound it out clearly and spell it!",
+    "back": "To move forward lightly with little hops on each foot, or pass over something (Phonics: sk- blend + short i).",
     "lang": "en-US",
     "speak": "skip",
-    "type": "word"
+    "type": "word",
+    "example": "The happy kids began to skip down the sidewalk after school."
   },
   {
     "id": "FC-E2PH-012",
@@ -3543,10 +3567,11 @@
     "deck": "G2 Phonics · 1. Short Vowels & Consonant Blends",
     "front": "grin",
     "chunk": "Short i (/ɪ/)",
-    "back": "Grade 2 Phonics pattern: Short i (/ɪ/). Sound it out clearly and spell it!",
+    "back": "A big, wide smile (Phonics: gr- blend + short i).",
     "lang": "en-US",
     "speak": "grin",
-    "type": "word"
+    "type": "word",
+    "example": "Austin gave a big grin when he scored a goal."
   },
   {
     "id": "FC-E2PH-013",
@@ -3554,10 +3579,11 @@
     "deck": "G2 Phonics · 1. Short Vowels & Consonant Blends",
     "front": "crisp",
     "chunk": "Short i (/ɪ/)",
-    "back": "Grade 2 Phonics pattern: Short i (/ɪ/). Sound it out clearly and spell it!",
+    "back": "Crunchy and fresh, or cool and clear (Phonics: cr- / -sp blends + short i).",
     "lang": "en-US",
     "speak": "crisp",
-    "type": "word"
+    "type": "word",
+    "example": "Biting into a cold, crisp apple feels great after gym class."
   },
   {
     "id": "FC-E2PH-014",
@@ -3565,10 +3591,11 @@
     "deck": "G2 Phonics · 1. Short Vowels & Consonant Blends",
     "front": "trick",
     "chunk": "Short i (/ɪ/)",
-    "back": "Grade 2 Phonics pattern: Short i (/ɪ/). Sound it out clearly and spell it!",
+    "back": "A clever stunt, magic act, or playful joke meant to surprise someone (Phonics: tr- blend + short i + -ck).",
     "lang": "en-US",
     "speak": "trick",
-    "type": "word"
+    "type": "word",
+    "example": "Our puppy learned a new trick and can shake paws on command."
   },
   {
     "id": "FC-E2PH-015",
@@ -3576,10 +3603,11 @@
     "deck": "G2 Phonics · 1. Short Vowels & Consonant Blends",
     "front": "switch",
     "chunk": "Short i (/ɪ/)",
-    "back": "Grade 2 Phonics pattern: Short i (/ɪ/). Sound it out clearly and spell it!",
+    "back": "A button or lever that turns power on and off, or to trade places (Phonics: sw- blend + short i + -tch).",
     "lang": "en-US",
     "speak": "switch",
-    "type": "word"
+    "type": "word",
+    "example": "Please flip the wall switch to turn off the bedroom light."
   },
   {
     "id": "FC-E2PH-016",
@@ -3587,10 +3615,11 @@
     "deck": "G2 Phonics · 1. Short Vowels & Consonant Blends",
     "front": "spot",
     "chunk": "Short o (/ɒ/)",
-    "back": "Grade 2 Phonics pattern: Short o (/ɒ/). Sound it out clearly and spell it!",
+    "back": "A small round mark or dot, or a particular place (Phonics: sp- blend + short o).",
     "lang": "en-US",
     "speak": "spot",
-    "type": "word"
+    "type": "word",
+    "example": "The friendly puppy has a black spot right over one ear."
   },
   {
     "id": "FC-E2PH-018",
@@ -3598,10 +3627,11 @@
     "deck": "G2 Phonics · 1. Short Vowels & Consonant Blends",
     "front": "block",
     "chunk": "Short o (/ɒ/)",
-    "back": "Grade 2 Phonics pattern: Short o (/ɒ/). Sound it out clearly and spell it!",
+    "back": "A solid cube of wood or plastic for building, or to stop something from passing (Phonics: bl- blend + short o + -ck).",
     "lang": "en-US",
     "speak": "block",
-    "type": "word"
+    "type": "word",
+    "example": "The goalie jumped sideways to block the fast shot."
   },
   {
     "id": "FC-E2PH-020",
@@ -3609,10 +3639,11 @@
     "deck": "G2 Phonics · 1. Short Vowels & Consonant Blends",
     "front": "strong",
     "chunk": "Short o (/ɒ/)",
-    "back": "Grade 2 Phonics pattern: Short o (/ɒ/). Sound it out clearly and spell it!",
+    "back": "Having great muscle or power, and tough to break (Phonics: str- 3-letter blend + short o + -ng).",
     "lang": "en-US",
     "speak": "strong",
-    "type": "word"
+    "type": "word",
+    "example": "Ants are tiny insects, yet they are strong enough to carry big leaves."
   },
   {
     "id": "FC-E2PH-023",
@@ -3620,10 +3651,11 @@
     "deck": "G2 Phonics · 1. Short Vowels & Consonant Blends",
     "front": "crunch",
     "chunk": "Short u (/ʌ/)",
-    "back": "Grade 2 Phonics pattern: Short u (/ʌ/). Sound it out clearly and spell it!",
+    "back": "To chew hard, noisy food, or the crisp sound of crushing dry leaves (Phonics: cr- blend + short u + -nch).",
     "lang": "en-US",
     "speak": "crunch",
-    "type": "word"
+    "type": "word",
+    "example": "We could hear the dry autumn leaves crunch under our boots."
   },
   {
     "id": "FC-E2PH-024",
@@ -3631,10 +3663,11 @@
     "deck": "G2 Phonics · 1. Short Vowels & Consonant Blends",
     "front": "brush",
     "chunk": "Short u (/ʌ/)",
-    "back": "Grade 2 Phonics pattern: Short u (/ʌ/). Sound it out clearly and spell it!",
+    "back": "A tool with bristles used for cleaning teeth, neatening hair, or painting (Phonics: br- blend + short u + -sh digraph).",
     "lang": "en-US",
     "speak": "brush",
-    "type": "word"
+    "type": "word",
+    "example": "Remember to brush your teeth every morning and every night."
   },
   {
     "id": "FC-E2PH-026",
@@ -3642,10 +3675,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "-tch",
     "chunk": "ch / tch (use -tch right after a single short vowel!)",
-    "back": "Grade 2 Phonics pattern: ch / tch (use -tch right after a single short vowel!). Sound it out clearly and spell it!",
+    "back": "Spells /ch/ right after a single short vowel: catch, match, pitch, watch.",
     "lang": "en-US",
     "speak": "tch",
-    "type": "word"
+    "type": "word",
+    "example": "Try to catch the ball on the next pitch to win the match."
   },
   {
     "id": "FC-E2PH-027",
@@ -3653,10 +3687,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "chase",
     "chunk": "ch / tch (use -tch right after a single short vowel!)",
-    "back": "Grade 2 Phonics pattern: ch / tch (use -tch right after a single short vowel!). Sound it out clearly and spell it!",
+    "back": "To run fast after someone or something in order to catch up (Phonics: ch- digraph + long a with silent -e).",
     "lang": "en-US",
     "speak": "chase",
-    "type": "word"
+    "type": "word",
+    "example": "Our dog loves to chase butterflies across the green yard."
   },
   {
     "id": "FC-E2PH-028",
@@ -3664,10 +3699,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "lunch",
     "chunk": "ch / tch (use -tch right after a single short vowel!)",
-    "back": "Grade 2 Phonics pattern: ch / tch (use -tch right after a single short vowel!). Sound it out clearly and spell it!",
+    "back": "The midday meal eaten between morning and evening (Phonics: short u + -ch digraph after consonant n).",
     "lang": "en-US",
     "speak": "lunch",
-    "type": "word"
+    "type": "word",
+    "example": "We ate warm noodles and sliced pears for lunch at school today."
   },
   {
     "id": "FC-E2PH-029",
@@ -3675,10 +3711,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "reach",
     "chunk": "ch / tch (use -tch right after a single short vowel!)",
-    "back": "Grade 2 Phonics pattern: ch / tch (use -tch right after a single short vowel!). Sound it out clearly and spell it!",
+    "back": "To stretch out your arm to touch or grab something, or arrive at a place (Phonics: ea long /ē/ + -ch digraph).",
     "lang": "en-US",
     "speak": "reach",
-    "type": "word"
+    "type": "word",
+    "example": "He stood on his tiptoes to reach the storybook on the top shelf."
   },
   {
     "id": "FC-E2PH-030",
@@ -3686,10 +3723,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "catch",
     "chunk": "ch / tch (use -tch right after a single short vowel!)",
-    "back": "Grade 2 Phonics pattern: ch / tch (use -tch right after a single short vowel!). Sound it out clearly and spell it!",
+    "back": "To grab and hold an object moving through the air (Phonics: short a + -tch trigraph).",
     "lang": "en-US",
     "speak": "catch",
-    "type": "word"
+    "type": "word",
+    "example": "Hold both hands up ready so you can catch the flying disc."
   },
   {
     "id": "FC-E2PH-031",
@@ -3697,10 +3735,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "match",
     "chunk": "ch / tch (use -tch right after a single short vowel!)",
-    "back": "Grade 2 Phonics pattern: ch / tch (use -tch right after a single short vowel!). Sound it out clearly and spell it!",
+    "back": "A sports contest between two sides, or two items that go together as a pair (Phonics: short a + -tch trigraph).",
     "lang": "en-US",
     "speak": "match",
-    "type": "word"
+    "type": "word",
+    "example": "Do your left sock and right sock match this morning?"
   },
   {
     "id": "FC-E2PH-032",
@@ -3708,10 +3747,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "stretch",
     "chunk": "ch / tch (use -tch right after a single short vowel!)",
-    "back": "Grade 2 Phonics pattern: ch / tch (use -tch right after a single short vowel!). Sound it out clearly and spell it!",
+    "back": "To extend your arms, legs, or body to full length, or pull something wider (Phonics: str- blend + short e + -tch).",
     "lang": "en-US",
     "speak": "stretch",
-    "type": "word"
+    "type": "word",
+    "example": "Our gym teacher tells us to stretch our legs before running laps."
   },
   {
     "id": "FC-E2PH-034",
@@ -3719,10 +3759,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "sh",
     "chunk": "sh",
-    "back": "Grade 2 Phonics pattern: sh. Sound it out clearly and spell it!",
+    "back": "Consonant digraph where s and h team up to spell the quiet /sh/ sound: ship, shine, flash, brush.",
     "lang": "en-US",
     "speak": "sh",
-    "type": "word"
+    "type": "word",
+    "example": "A sudden flash of sunlight made the wet shells shine on the shore."
   },
   {
     "id": "FC-E2PH-035",
@@ -3730,10 +3771,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "shine",
     "chunk": "sh",
-    "back": "Grade 2 Phonics pattern: sh. Sound it out clearly and spell it!",
+    "back": "To give off steady, glowing light or sparkle cleanly (Phonics: sh- digraph + long i with silent -e).",
     "lang": "en-US",
     "speak": "shine",
-    "type": "word"
+    "type": "word",
+    "example": "Stars shine clearly in the dark sky far away from city lights."
   },
   {
     "id": "FC-E2PH-037",
@@ -3741,10 +3783,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "flash",
     "chunk": "sh",
-    "back": "Grade 2 Phonics pattern: sh. Sound it out clearly and spell it!",
+    "back": "A sudden, brief burst of bright light (Phonics: fl- blend + short a + -sh digraph).",
     "lang": "en-US",
     "speak": "flash",
-    "type": "word"
+    "type": "word",
+    "example": "We noticed a flash of lightning seconds before the thunder rumbled."
   },
   {
     "id": "FC-E2PH-038",
@@ -3752,10 +3795,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "finish",
     "chunk": "sh",
-    "back": "Grade 2 Phonics pattern: sh. Sound it out clearly and spell it!",
+    "back": "To complete a task, race, or meal all the way to the end (Phonics: two short-i syllables + final -sh digraph).",
     "lang": "en-US",
     "speak": "finish",
-    "type": "word"
+    "type": "word",
+    "example": "I want to finish my math worksheet before dinner is served."
   },
   {
     "id": "FC-E2PH-039",
@@ -3763,10 +3807,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "shelter",
     "chunk": "sh",
-    "back": "Grade 2 Phonics pattern: sh. Sound it out clearly and spell it!",
+    "back": "A safe, covered place that protects people or animals from bad weather or danger (Phonics: sh- digraph + short e + -er).",
     "lang": "en-US",
     "speak": "shelter",
-    "type": "word"
+    "type": "word",
+    "example": "The hikers waited under a wooden shelter until the heavy rain stopped."
   },
   {
     "id": "FC-E2PH-040",
@@ -3774,10 +3819,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "th",
     "chunk": "th",
-    "back": "Grade 2 Phonics pattern: th. Sound it out clearly and spell it!",
+    "back": "Consonant digraph that spells unvoiced /th/ (soft air) or voiced /th/ (buzzing tongue): bath, thick, earth, smooth.",
     "lang": "en-US",
     "speak": "th",
-    "type": "word"
+    "type": "word",
+    "example": "This thick blanket feels warm and smooth on chilly evenings."
   },
   {
     "id": "FC-E2PH-041",
@@ -3785,10 +3831,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "bath",
     "chunk": "th",
-    "back": "Grade 2 Phonics pattern: th. Sound it out clearly and spell it!",
+    "back": "Washing your body in a tub of warm water and soap (Phonics: short a + unvoiced -th digraph).",
     "lang": "en-US",
     "speak": "bath",
-    "type": "word"
+    "type": "word",
+    "example": "After digging in the muddy garden, our terrier needed a warm bath."
   },
   {
     "id": "FC-E2PH-042",
@@ -3796,10 +3843,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "thick",
     "chunk": "th",
-    "back": "Grade 2 Phonics pattern: th. Sound it out clearly and spell it!",
+    "back": "Wide from one surface to the other; the opposite of thin (Phonics: unvoiced th- digraph + short i + -ck).",
     "lang": "en-US",
     "speak": "thick",
-    "type": "word"
+    "type": "word",
+    "example": "Dad cut a thick slice of crusty homemade bread for toast."
   },
   {
     "id": "FC-E2PH-043",
@@ -3807,10 +3855,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "throw",
     "chunk": "th",
-    "back": "Grade 2 Phonics pattern: th. Sound it out clearly and spell it!",
+    "back": "To launch something through the air with a swing of your arm (Phonics: thr- blend with th digraph + ow long /ō/).",
     "lang": "en-US",
     "speak": "throw",
-    "type": "word"
+    "type": "word",
+    "example": "How far can you throw a foam ball across the playground?"
   },
   {
     "id": "FC-E2PH-044",
@@ -3818,10 +3867,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "tooth",
     "chunk": "th",
-    "back": "Grade 2 Phonics pattern: th. Sound it out clearly and spell it!",
+    "back": "One of the hard white parts in your mouth used for biting and chewing (Phonics: oo long /oo/ + unvoiced -th).",
     "lang": "en-US",
     "speak": "tooth",
-    "type": "word"
+    "type": "word",
+    "example": "My wiggly front tooth finally came out while I ate an apple!"
   },
   {
     "id": "FC-E2PH-045",
@@ -3829,10 +3879,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "earth",
     "chunk": "th",
-    "back": "Grade 2 Phonics pattern: th. Sound it out clearly and spell it!",
+    "back": "Our home planet that orbits the sun, or soil and ground underfoot (Phonics: ear /ɜːr/ + unvoiced -th digraph).",
     "lang": "en-US",
     "speak": "earth",
-    "type": "word"
+    "type": "word",
+    "example": "From space, planet Earth looks like a blue marble swirled with white clouds."
   },
   {
     "id": "FC-E2PH-046",
@@ -3840,10 +3891,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "smooth",
     "chunk": "th",
-    "back": "Grade 2 Phonics pattern: th. Sound it out clearly and spell it!",
+    "back": "Flat and even to touch, without any bumps or rough spots (Phonics: sm- blend + oo long /oo/ + voiced -th).",
     "lang": "en-US",
     "speak": "smooth",
-    "type": "word"
+    "type": "word",
+    "example": "We skipped flat, smooth pebbles across the calm pond."
   },
   {
     "id": "FC-E2PH-047",
@@ -3851,10 +3903,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "-ck",
     "chunk": "wh / ph / ck (use -ck right after a single short vowel!)",
-    "back": "Grade 2 Phonics pattern: wh / ph / ck (use -ck right after a single short vowel!). Sound it out clearly and spell it!",
+    "back": "Consonant digraph that spells /k/ right after a single short vowel: duck, pocket, thick, clock.",
     "lang": "en-US",
     "speak": "ck",
-    "type": "word"
+    "type": "word",
+    "example": "A yellow duck stood on a flat rock beside the wooden dock."
   },
   {
     "id": "FC-E2PH-048",
@@ -3862,10 +3915,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "whale",
     "chunk": "wh / ph / ck (use -ck right after a single short vowel!)",
-    "back": "Grade 2 Phonics pattern: wh / ph / ck (use -ck right after a single short vowel!). Sound it out clearly and spell it!",
+    "back": "A huge ocean mammal that breathes air through a blowhole on top of its head (Phonics: wh- digraph + long a with silent -e).",
     "lang": "en-US",
     "speak": "whale",
-    "type": "word"
+    "type": "word",
+    "example": "A giant humpback whale leaped high out of the ocean waves."
   },
   {
     "id": "FC-E2PH-049",
@@ -3873,10 +3927,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "whistle",
     "chunk": "wh / ph / ck (use -ck right after a single short vowel!)",
-    "back": "Grade 2 Phonics pattern: wh / ph / ck (use -ck right after a single short vowel!). Sound it out clearly and spell it!",
+    "back": "A small signaling tool that makes a shrill sound when blown, or a tune made through puckered lips (Phonics: wh- digraph + short i + silent t).",
     "lang": "en-US",
     "speak": "whistle",
-    "type": "word"
+    "type": "word",
+    "example": "The referee blew her whistle to start the second half of the game."
   },
   {
     "id": "FC-E2PH-050",
@@ -3884,10 +3939,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "phone",
     "chunk": "wh / ph / ck (use -ck right after a single short vowel!)",
-    "back": "Grade 2 Phonics pattern: wh / ph / ck (use -ck right after a single short vowel!). Sound it out clearly and spell it!",
+    "back": "A device used to talk with or message someone far away (Phonics: ph- digraph spelling /f/ + long o with silent -e).",
     "lang": "en-US",
     "speak": "phone",
-    "type": "word"
+    "type": "word",
+    "example": "Grandma called on the phone to wish me a wonderful weekend."
   },
   {
     "id": "FC-E2PH-051",
@@ -3895,10 +3951,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "graph",
     "chunk": "wh / ph / ck (use -ck right after a single short vowel!)",
-    "back": "Grade 2 Phonics pattern: wh / ph / ck (use -ck right after a single short vowel!). Sound it out clearly and spell it!",
+    "back": "A math chart using bars, lines, or symbols to compare numbers clearly (Phonics: gr- blend + short a + -ph spelling /f/).",
     "lang": "en-US",
     "speak": "graph",
-    "type": "word"
+    "type": "word",
+    "example": "Our class made a colorful bar graph showing everyone's favorite season."
   },
   {
     "id": "FC-E2PH-052",
@@ -3906,10 +3963,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "photo",
     "chunk": "wh / ph / ck (use -ck right after a single short vowel!)",
-    "back": "Grade 2 Phonics pattern: wh / ph / ck (use -ck right after a single short vowel!). Sound it out clearly and spell it!",
+    "back": "A real-life picture captured with a camera (Phonics: ph- digraph spelling /f/ + two open long-o syllables).",
     "lang": "en-US",
     "speak": "photo",
-    "type": "word"
+    "type": "word",
+    "example": "Mom framed a cheerful family photo from our summer beach trip."
   },
   {
     "id": "FC-E2PH-053",
@@ -3917,10 +3975,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "duck",
     "chunk": "wh / ph / ck (use -ck right after a single short vowel!)",
-    "back": "Grade 2 Phonics pattern: wh / ph / ck (use -ck right after a single short vowel!). Sound it out clearly and spell it!",
+    "back": "A quacking water bird with webbed feet and a flat bill, or to bend down fast (Phonics: short u + -ck digraph).",
     "lang": "en-US",
     "speak": "duck",
-    "type": "word"
+    "type": "word",
+    "example": "A mother duck paddled across the pond with five fuzzy ducklings."
   },
   {
     "id": "FC-E2PH-054",
@@ -3928,10 +3987,11 @@
     "deck": "G2 Phonics · 2. Consonant Digraphs",
     "front": "pocket",
     "chunk": "wh / ph / ck (use -ck right after a single short vowel!)",
-    "back": "Grade 2 Phonics pattern: wh / ph / ck (use -ck right after a single short vowel!). Sound it out clearly and spell it!",
+    "back": "A small cloth pouch sewn into pants, a coat, or a bag for carrying small items (Phonics: short o + -ck digraph + -et).",
     "lang": "en-US",
     "speak": "pocket",
-    "type": "word"
+    "type": "word",
+    "example": "I kept a shiny seashell safe inside my coat pocket."
   },
   {
     "id": "FC-E2PH-055",
@@ -3939,10 +3999,11 @@
     "deck": "G2 Phonics · 3. Open vs. Closed Syllables",
     "front": "hi",
     "chunk": "Open Syllables (syllable ends in a vowel → vowel says its LONG name)",
-    "back": "Grade 2 Phonics pattern: Open Syllables (syllable ends in a vowel → vowel says its LONG name). Sound it out clearly and spell it!",
+    "back": "A short, friendly word used to greet someone (Phonics: 1-syllable open syllable ending in a vowel → long /ī/).",
     "lang": "en-US",
     "speak": "hi",
-    "type": "word"
+    "type": "word",
+    "example": "I waved and said hi to my neighbor on the walk to school."
   },
   {
     "id": "FC-E2PH-056",
@@ -3950,10 +4011,11 @@
     "deck": "G2 Phonics · 3. Open vs. Closed Syllables",
     "front": "no",
     "chunk": "Open Syllables (syllable ends in a vowel → vowel says its LONG name)",
-    "back": "Grade 2 Phonics pattern: Open Syllables (syllable ends in a vowel → vowel says its LONG name). Sound it out clearly and spell it!",
+    "back": "The opposite of yes; used to refuse or decline something (Phonics: 1-syllable open syllable ending in a vowel → long /ō/).",
     "lang": "en-US",
     "speak": "no",
-    "type": "word"
+    "type": "word",
+    "example": "When asked if anyone wanted to stop playing early, everyone shouted no!"
   },
   {
     "id": "FC-E2PH-060",
@@ -3961,10 +4023,11 @@
     "deck": "G2 Phonics · 3. Open vs. Closed Syllables",
     "front": "ti-ger",
     "chunk": "Open Syllables (syllable ends in a vowel → vowel says its LONG name)",
-    "back": "Grade 2 Phonics pattern: Open Syllables (syllable ends in a vowel → vowel says its LONG name). Sound it out clearly and spell it!",
+    "back": "A large, powerful wild cat with orange fur and black stripes (Phonics: open 1st syllable ends in a vowel → long /ī/).",
     "lang": "en-US",
     "speak": "tiger",
-    "type": "word"
+    "type": "word",
+    "example": "We watched an orange tiger rest quietly beside the waterfall at the zoo."
   },
   {
     "id": "FC-E2PH-061",
@@ -3972,10 +4035,11 @@
     "deck": "G2 Phonics · 3. Open vs. Closed Syllables",
     "front": "ro-bot",
     "chunk": "Open Syllables (syllable ends in a vowel → vowel says its LONG name)",
-    "back": "Grade 2 Phonics pattern: Open Syllables (syllable ends in a vowel → vowel says its LONG name). Sound it out clearly and spell it!",
+    "back": "A programmable machine built to move and carry out tasks automatically (Phonics: open 1st syllable ends in a vowel → long /ō/).",
     "lang": "en-US",
     "speak": "robot",
-    "type": "word"
+    "type": "word",
+    "example": "Austin built a rolling robot out of blocks, gears, and a small motor."
   },
   {
     "id": "FC-E2PH-062",
@@ -3983,10 +4047,11 @@
     "deck": "G2 Phonics · 3. Open vs. Closed Syllables",
     "front": "pa-per",
     "chunk": "Open Syllables (syllable ends in a vowel → vowel says its LONG name)",
-    "back": "Grade 2 Phonics pattern: Open Syllables (syllable ends in a vowel → vowel says its LONG name). Sound it out clearly and spell it!",
+    "back": "Thin, flat sheets used for writing, drawing, printing, or origami (Phonics: open 1st syllable ends in a vowel → long /ā/).",
     "lang": "en-US",
     "speak": "paper",
-    "type": "word"
+    "type": "word",
+    "example": "Fold a clean sheet of paper in half to make a thank-you card."
   },
   {
     "id": "FC-E2PH-063",
@@ -3994,10 +4059,11 @@
     "deck": "G2 Phonics · 3. Open vs. Closed Syllables",
     "front": "mu-sic",
     "chunk": "Open Syllables (syllable ends in a vowel → vowel says its LONG name)",
-    "back": "Grade 2 Phonics pattern: Open Syllables (syllable ends in a vowel → vowel says its LONG name). Sound it out clearly and spell it!",
+    "back": "Melodies and rhythms played on instruments or sung with voices (Phonics: open 1st syllable ends in a vowel → long /yoo/).",
     "lang": "en-US",
     "speak": "music",
-    "type": "word"
+    "type": "word",
+    "example": "Everyone clapped along to the lively music at the school concert."
   },
   {
     "id": "FC-E2PH-067",
@@ -4005,10 +4071,11 @@
     "deck": "G2 Phonics · 3. Open vs. Closed Syllables",
     "front": "met",
     "chunk": "Closed Syllables (vowel is closed in by a consonant → vowel says its SHORT sound)",
-    "back": "Grade 2 Phonics pattern: Closed Syllables (vowel is closed in by a consonant → vowel says its SHORT sound). Sound it out clearly and spell it!",
+    "back": "Past tense of meet: came together with someone face to face (Phonics: CVC closed syllable ending in a consonant → short /ĕ/).",
     "lang": "en-US",
     "speak": "met",
-    "type": "word"
+    "type": "word",
+    "example": "I met my best friend on the very first morning of first grade."
   },
   {
     "id": "FC-E2PH-068",
@@ -4016,10 +4083,11 @@
     "deck": "G2 Phonics · 3. Open vs. Closed Syllables",
     "front": "rab-bit",
     "chunk": "Closed Syllables (vowel is closed in by a consonant → vowel says its SHORT sound)",
-    "back": "Grade 2 Phonics pattern: Closed Syllables (vowel is closed in by a consonant → vowel says its SHORT sound). Sound it out clearly and spell it!",
+    "back": "A furry animal with long ears, a fluffy tail, and strong hind legs for hopping (Phonics: two closed syllables VC/CV → short /ă/ + short /ĭ/).",
     "lang": "en-US",
     "speak": "rabbit",
-    "type": "word"
+    "type": "word",
+    "example": "A gentle white rabbit munched on crunchy carrots in the garden."
   },
   {
     "id": "FC-E2PH-069",
@@ -4027,10 +4095,11 @@
     "deck": "G2 Phonics · 3. Open vs. Closed Syllables",
     "front": "nap-kin",
     "chunk": "Closed Syllables (vowel is closed in by a consonant → vowel says its SHORT sound)",
-    "back": "Grade 2 Phonics pattern: Closed Syllables (vowel is closed in by a consonant → vowel says its SHORT sound). Sound it out clearly and spell it!",
+    "back": "A square piece of cloth or soft tissue for wiping your mouth and fingers at meals (Phonics: two closed syllables VC/CV → short /ă/ + short /ĭ/).",
     "lang": "en-US",
     "speak": "napkin",
-    "type": "word"
+    "type": "word",
+    "example": "Please set a folded napkin beside every plate on the dinner table."
   },
   {
     "id": "FC-E2PH-070",
@@ -4038,10 +4107,11 @@
     "deck": "G2 Phonics · 3. Open vs. Closed Syllables",
     "front": "bas-ket",
     "chunk": "Closed Syllables (vowel is closed in by a consonant → vowel says its SHORT sound)",
-    "back": "Grade 2 Phonics pattern: Closed Syllables (vowel is closed in by a consonant → vowel says its SHORT sound). Sound it out clearly and spell it!",
+    "back": "A woven container with a handle for carrying snacks or laundry, or the netted hoop on a court (Phonics: two closed syllables VC/CV → short /ă/ + short /ĕ/).",
     "lang": "en-US",
     "speak": "basket",
-    "type": "word"
+    "type": "word",
+    "example": "Grandma carried a woven basket filled with sweet red strawberries."
   },
   {
     "id": "FC-E2PH-071",
@@ -4049,10 +4119,11 @@
     "deck": "G2 Phonics · 3. Open vs. Closed Syllables",
     "front": "pic-nic",
     "chunk": "Closed Syllables (vowel is closed in by a consonant → vowel says its SHORT sound)",
-    "back": "Grade 2 Phonics pattern: Closed Syllables (vowel is closed in by a consonant → vowel says its SHORT sound). Sound it out clearly and spell it!",
+    "back": "An outdoor meal eaten on a blanket or bench in a park or field (Phonics: two closed syllables VC/CV → short /ĭ/ in both syllables).",
     "lang": "en-US",
     "speak": "picnic",
-    "type": "word"
+    "type": "word",
+    "example": "On Sunday, our family packed sandwiches for a sunny picnic by the lake."
   },
   {
     "id": "FC-E2PH-072",
@@ -4060,10 +4131,11 @@
     "deck": "G2 Phonics · 3. Open vs. Closed Syllables",
     "front": "mag-net",
     "chunk": "Closed Syllables (vowel is closed in by a consonant → vowel says its SHORT sound)",
-    "back": "Grade 2 Phonics pattern: Closed Syllables (vowel is closed in by a consonant → vowel says its SHORT sound). Sound it out clearly and spell it!",
+    "back": "A piece of special metal that pulls iron and steel objects toward itself (Phonics: two closed syllables VC/CV → short /ă/ + short /ĕ/).",
     "lang": "en-US",
     "speak": "magnet",
-    "type": "word"
+    "type": "word",
+    "example": "This red horseshoe magnet can lift ten steel paperclips at once!"
   },
   {
     "id": "FC-E2PH-073",
@@ -4071,10 +4143,11 @@
     "deck": "G2 Phonics · 4. R-Controlled Vowels",
     "front": "ar",
     "chunk": "ar",
-    "back": "Grade 2 Phonics pattern: ar. Sound it out clearly and spell it!",
+    "back": "R-controlled vowel ('Bossy R') pattern that spells the /ar/ sound: park, shark, smart, market.",
     "lang": "en-US",
     "speak": "ar",
-    "type": "word"
+    "type": "word",
+    "example": "We walked past the busy market to play at the sunny park before dark."
   },
   {
     "id": "FC-E2PH-074",
@@ -4082,10 +4155,11 @@
     "deck": "G2 Phonics · 4. R-Controlled Vowels",
     "front": "park",
     "chunk": "ar",
-    "back": "Grade 2 Phonics pattern: ar. Sound it out clearly and spell it!",
+    "back": "A public outdoor area with lawns, trees, and play equipment, or to leave a vehicle in a space (Phonics: r-controlled ar /ar/).",
     "lang": "en-US",
     "speak": "park",
-    "type": "word"
+    "type": "word",
+    "example": "Let's ride our scooters along the shady path in the neighborhood park."
   },
   {
     "id": "FC-E2PH-075",
@@ -4093,10 +4167,11 @@
     "deck": "G2 Phonics · 4. R-Controlled Vowels",
     "front": "party",
     "chunk": "ar",
-    "back": "Grade 2 Phonics pattern: ar. Sound it out clearly and spell it!",
+    "back": "A cheerful gathering where guests celebrate with games, treats, and friends (Phonics: r-controlled ar /ar/ + final -y long /ē/).",
     "lang": "en-US",
     "speak": "party",
-    "type": "word"
+    "type": "word",
+    "example": "We played freeze dance and shared cupcakes at Leo's class party."
   },
   {
     "id": "FC-E2PH-076",
@@ -4104,10 +4179,11 @@
     "deck": "G2 Phonics · 4. R-Controlled Vowels",
     "front": "smart",
     "chunk": "ar",
-    "back": "Grade 2 Phonics pattern: ar. Sound it out clearly and spell it!",
+    "back": "Quick to understand, clever at solving problems, or wise and sensible (Phonics: sm- blend + r-controlled ar /ar/).",
     "lang": "en-US",
     "speak": "smart",
-    "type": "word"
+    "type": "word",
+    "example": "Buckling your helmet every time you ride a bike is a smart habit."
   },
   {
     "id": "FC-E2PH-077",
@@ -4115,10 +4191,11 @@
     "deck": "G2 Phonics · 4. R-Controlled Vowels",
     "front": "shark",
     "chunk": "ar",
-    "back": "Grade 2 Phonics pattern: ar. Sound it out clearly and spell it!",
+    "back": "A sleek ocean fish with cartilage bones, a dorsal fin, and rows of sharp teeth (Phonics: sh- digraph + r-controlled ar /ar/).",
     "lang": "en-US",
     "speak": "shark",
-    "type": "word"
+    "type": "word",
+    "example": "In our favorite story, Clark is an enthusiastic shark who learns self-control."
   },
   {
     "id": "FC-E2PH-078",
@@ -4126,10 +4203,11 @@
     "deck": "G2 Phonics · 4. R-Controlled Vowels",
     "front": "market",
     "chunk": "ar",
-    "back": "Grade 2 Phonics pattern: ar. Sound it out clearly and spell it!",
+    "back": "A lively store or outdoor stalls where shoppers buy fresh produce and groceries (Phonics: r-controlled ar /ar/ + closed syllable -ket).",
     "lang": "en-US",
     "speak": "market",
-    "type": "word"
+    "type": "word",
+    "example": "Dad picked out ripe peaches and crisp greens at the morning market."
   },
   {
     "id": "FC-E2PH-079",
@@ -4137,10 +4215,11 @@
     "deck": "G2 Phonics · 4. R-Controlled Vowels",
     "front": "fork",
     "chunk": "or / ore",
-    "back": "Grade 2 Phonics pattern: or / ore. Sound it out clearly and spell it!",
+    "back": "An eating utensil with prongs used to lift solid food to your mouth (Phonics: r-controlled or /or/).",
     "lang": "en-US",
     "speak": "fork",
-    "type": "word"
+    "type": "word",
+    "example": "Use your fork to twirl the spaghetti neatly before taking a bite."
   },
   {
     "id": "FC-E2PH-080",
@@ -4148,10 +4227,11 @@
     "deck": "G2 Phonics · 4. R-Controlled Vowels",
     "front": "storm",
     "chunk": "or / ore",
-    "back": "Grade 2 Phonics pattern: or / ore. Sound it out clearly and spell it!",
+    "back": "Rough weather bringing dark clouds, gusty winds, downpours, or thunder (Phonics: st- blend + r-controlled or /or/).",
     "lang": "en-US",
     "speak": "storm",
-    "type": "word"
+    "type": "word",
+    "example": "We read comic books snugly indoors while the loud storm blew outside."
   },
   {
     "id": "FC-E2PH-081",
@@ -4159,10 +4239,11 @@
     "deck": "G2 Phonics · 4. R-Controlled Vowels",
     "front": "sport",
     "chunk": "or / ore",
-    "back": "Grade 2 Phonics pattern: or / ore. Sound it out clearly and spell it!",
+    "back": "An athletic game played by rules for exercise and fun, like soccer or tennis (Phonics: sp- blend + r-controlled or /or/).",
     "lang": "en-US",
     "speak": "sport",
-    "type": "word"
+    "type": "word",
+    "example": "Soccer is Austin's favorite sport to play at recess with classmates."
   },
   {
     "id": "FC-E2PH-082",
@@ -4170,10 +4251,11 @@
     "deck": "G2 Phonics · 4. R-Controlled Vowels",
     "front": "north",
     "chunk": "or / ore",
-    "back": "Grade 2 Phonics pattern: or / ore. Sound it out clearly and spell it!",
+    "back": "The compass direction pointing toward the top of standard maps and the Arctic (Phonics: r-controlled or /or/ + unvoiced -th).",
     "lang": "en-US",
     "speak": "north",
-    "type": "word"
+    "type": "word",
+    "example": "Flocks of wild geese fly south before winter and return north in spring."
   },
   {
     "id": "FC-E2PH-083",
@@ -4181,10 +4263,11 @@
     "deck": "G2 Phonics · 4. R-Controlled Vowels",
     "front": "score",
     "chunk": "or / ore",
-    "back": "Grade 2 Phonics pattern: or / ore. Sound it out clearly and spell it!",
+    "back": "The total points earned in a game or quiz, or to win a point (Phonics: sc- blend + r-controlled -ore /or/).",
     "lang": "en-US",
     "speak": "score",
-    "type": "word"
+    "type": "word",
+    "example": "Our players passed unselfishly to score the winning goal before the buzzer."
   },
   {
     "id": "FC-E2PH-086",
@@ -4192,10 +4275,11 @@
     "deck": "G2 Phonics · 4. R-Controlled Vowels",
     "front": "person",
     "chunk": "er / ir / ur (all say /ɜːr/!)",
-    "back": "Grade 2 Phonics pattern: er / ir / ur (all say /ɜːr/!). Sound it out clearly and spell it!",
+    "back": "One individual human being—an adult or a child (Phonics: r-controlled er /ɜːr/ + -son).",
     "lang": "en-US",
     "speak": "person",
-    "type": "word"
+    "type": "word",
+    "example": "Every person in our reading circle shared one interesting fact from the biography."
   },
   {
     "id": "FC-E2PH-089",
@@ -4203,10 +4287,11 @@
     "deck": "G2 Phonics · 4. R-Controlled Vowels",
     "front": "shirt",
     "chunk": "er / ir / ur (all say /ɜːr/!)",
-    "back": "Grade 2 Phonics pattern: er / ir / ur (all say /ɜːr/!). Sound it out clearly and spell it!",
+    "back": "A piece of clothing worn on the upper body with sleeves and a collar or crew neck (Phonics: sh- digraph + r-controlled ir /ɜːr/).",
     "lang": "en-US",
     "speak": "shirt",
-    "type": "word"
+    "type": "word",
+    "example": "He tucked in his neat collared shirt before stepping onto the stage."
   },
   {
     "id": "FC-E2PH-092",
@@ -4214,10 +4299,11 @@
     "deck": "G2 Phonics · 4. R-Controlled Vowels",
     "front": "turn",
     "chunk": "er / ir / ur (all say /ɜːr/!)",
-    "back": "Grade 2 Phonics pattern: er / ir / ur (all say /ɜːr/!). Sound it out clearly and spell it!",
+    "back": "To rotate or change direction, or your scheduled chance to act next in a game (Phonics: r-controlled ur /ɜːr/).",
     "lang": "en-US",
     "speak": "turn",
-    "type": "word"
+    "type": "word",
+    "example": "Wait calmly in line until it is your turn on the climbing wall."
   },
   {
     "id": "FC-E2PH-093",
@@ -4225,10 +4311,11 @@
     "deck": "G2 Phonics · 4. R-Controlled Vowels",
     "front": "hurt",
     "chunk": "er / ir / ur (all say /ɜːr/!)",
-    "back": "Grade 2 Phonics pattern: er / ir / ur (all say /ɜːr/!). Sound it out clearly and spell it!",
+    "back": "To ache with physical pain or suffer an injury (Phonics: r-controlled ur /ɜːr/).",
     "lang": "en-US",
     "speak": "hurt",
-    "type": "word"
+    "type": "word",
+    "example": "Falling on the grass did not hurt because I wore padded shin guards."
   },
   {
     "id": "FC-E2PH-094",
@@ -4236,10 +4323,11 @@
     "deck": "G2 Phonics · 4. R-Controlled Vowels",
     "front": "nurse",
     "chunk": "er / ir / ur (all say /ɜːr/!)",
-    "back": "Grade 2 Phonics pattern: er / ir / ur (all say /ɜːr/!). Sound it out clearly and spell it!",
+    "back": "A trained healthcare worker who looks after sick or injured patients (Phonics: r-controlled ur /ɜːr/ + silent -e).",
     "lang": "en-US",
     "speak": "nurse",
-    "type": "word"
+    "type": "word",
+    "example": "The caring school nurse cleaned my scraped knee and put on a bandage."
   },
   {
     "id": "FC-E2PH-095",
@@ -4247,10 +4335,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "igh",
     "chunk": "Long Vowel Teams Review (ai/ay, ee/ea, oa/ow, igh)",
-    "back": "Grade 2 Phonics pattern: Long Vowel Teams Review (ai/ay, ee/ea, oa/ow, igh). Sound it out clearly and spell it!",
+    "back": "3-letter vowel team that spells the long /ī/ sound (gh is silent): high, night, light, bright, right.",
     "lang": "en-US",
     "speak": "igh",
-    "type": "word"
+    "type": "word",
+    "example": "A bright light shone high in the night sky."
   },
   {
     "id": "FC-E2PH-096",
@@ -4258,10 +4347,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "train",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A connected line of rail cars rolling along tracks, or to practice for a sport (Phonics: tr- blend + ai vowel team long /ā/).",
     "lang": "en-US",
     "speak": "train",
-    "type": "word"
+    "type": "word",
+    "example": "We rode a high-speed train from Shanghai to visit our cousins."
   },
   {
     "id": "FC-E2PH-097",
@@ -4269,10 +4359,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "wait",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "To stay in place patiently until someone arrives or an event begins (Phonics: ai vowel team spelling long /ā/).",
     "lang": "en-US",
     "speak": "wait",
-    "type": "word"
+    "type": "word",
+    "example": "Please wait behind the yellow safety line until the subway stops completely."
   },
   {
     "id": "FC-E2PH-098",
@@ -4280,10 +4371,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "paint",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Colored liquid brushed onto paper or walls, or to create art with a brush (Phonics: ai vowel team long /ā/ + -nt blend).",
     "lang": "en-US",
     "speak": "paint",
-    "type": "word"
+    "type": "word",
+    "example": "In art class, we mixed blue and yellow paint to make bright green."
   },
   {
     "id": "FC-E2PH-104",
@@ -4291,10 +4383,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "team",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A group of players or partners cooperating toward a shared goal (Phonics: ea vowel pair spelling long /ē/).",
     "lang": "en-US",
     "speak": "team",
-    "type": "word"
+    "type": "word",
+    "example": "Everyone on our relay team cheered loudly for the final runner."
   },
   {
     "id": "FC-E2PH-108",
@@ -4302,10 +4395,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "speak",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "To talk aloud and express thoughts using words or a language (Phonics: sp- blend + ea vowel team long /ē/).",
     "lang": "en-US",
     "speak": "speak",
-    "type": "word"
+    "type": "word",
+    "example": "Remember to speak clearly and face the audience during show-and-tell."
   },
   {
     "id": "FC-E2PH-109",
@@ -4313,10 +4407,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "boat",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A watercraft built to float and travel across rivers, lakes, or seas (Phonics: oa vowel team spelling long /ō/).",
     "lang": "en-US",
     "speak": "boat",
-    "type": "word"
+    "type": "word",
+    "example": "A small wooden row boat glided gently across the misty lake."
   },
   {
     "id": "FC-E2PH-111",
@@ -4324,10 +4419,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "coach",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "An instructor who trains athletes and directs strategy during games (Phonics: oa vowel team long /ō/ + -ch digraph).",
     "lang": "en-US",
     "speak": "coach",
-    "type": "word"
+    "type": "word",
+    "example": "Our soccer coach praised us for passing the ball and helping each other."
   },
   {
     "id": "FC-E2PH-112",
@@ -4335,10 +4431,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "approach",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "To move closer and nearer to a place, person, or moment (Phonics: oa vowel team long /ō/ + -ch digraph).",
     "lang": "en-US",
     "speak": "approach",
-    "type": "word"
+    "type": "word",
+    "example": "Slow down and look both ways whenever you approach a busy crosswalk."
   },
   {
     "id": "FC-E2PH-113",
@@ -4346,10 +4443,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "snow",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Soft white ice crystals that fall from winter clouds and blanket the ground (Phonics: sn- blend + ow vowel team long /ō/).",
     "lang": "en-US",
     "speak": "snow",
-    "type": "word"
+    "type": "word",
+    "example": "Fresh white snow covered the hillside on a frosty January morning."
   },
   {
     "id": "FC-E2PH-120",
@@ -4357,10 +4455,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "bright",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Shining with strong light, vivid in color, or clever and quick-minded (Phonics: br- blend + igh spelling long /ī/).",
     "lang": "en-US",
     "speak": "bright",
-    "type": "word"
+    "type": "word",
+    "example": "Wear your cap outside today because the midday sun is super bright."
   },
   {
     "id": "FC-E2PH-121",
@@ -4368,10 +4467,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "flight",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "An airplane journey through the sky, or the act of flying (Phonics: fl- blend + igh spelling long /ī/).",
     "lang": "en-US",
     "speak": "flight",
-    "type": "word"
+    "type": "word",
+    "example": "Our morning flight landed smoothly ten minutes ahead of schedule."
   },
   {
     "id": "FC-E2PH-122",
@@ -4379,10 +4479,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "oo",
     "chunk": "oo (2 Sounds!) & u",
-    "back": "Grade 2 Phonics pattern: oo (2 Sounds!) & u. Sound it out clearly and spell it!",
+    "back": "Two-sound vowel team! Spells long /oo/ (moon, spoon, room) OR short /ʊ/ like u in put (book, cook, wood, foot).",
     "lang": "en-US",
     "speak": "oo",
-    "type": "word"
+    "type": "word",
+    "example": "I took a good book into my room to read under the full moon."
   },
   {
     "id": "FC-E2PH-123",
@@ -4390,10 +4491,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "moon",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "The natural rocky satellite that orbits Earth and glows in the night sky (Phonics: oo vowel team spelling long /oo/).",
     "lang": "en-US",
     "speak": "moon",
-    "type": "word"
+    "type": "word",
+    "example": "Tonight the full moon looks round and silver above the rooftops."
   },
   {
     "id": "FC-E2PH-124",
@@ -4401,10 +4503,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "spoon",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A shallow oval-bowled utensil used for scooping soup, porridge, or yogurt (Phonics: sp- blend + oo spelling long /oo/).",
     "lang": "en-US",
     "speak": "spoon",
-    "type": "word"
+    "type": "word",
+    "example": "Use a clean spoon to stir honey into the warm oatmeal."
   },
   {
     "id": "FC-E2PH-130",
@@ -4412,10 +4515,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "room",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A walled indoor space inside a home or school, or available open space (Phonics: oo vowel team spelling long /oo/).",
     "lang": "en-US",
     "speak": "room",
-    "type": "word"
+    "type": "word",
+    "example": "Austin tidied his room and organized his dinosaur models on the desk."
   },
   {
     "id": "FC-E2PH-133",
@@ -4423,10 +4527,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "cook",
     "chunk": "Short /ʊ/ (as in book)",
-    "back": "Grade 2 Phonics pattern: Short /ʊ/ (as in book). Sound it out clearly and spell it!",
+    "back": "To prepare food with heat on a stove or grill, or a person who makes meals (Phonics: oo spelling short /ʊ/ as in book).",
     "lang": "en-US",
     "speak": "cook",
-    "type": "word"
+    "type": "word",
+    "example": "On Saturday morning, Dad loves to cook fluffy scrambled eggs for us."
   },
   {
     "id": "FC-E2PH-134",
@@ -4434,10 +4539,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "took",
     "chunk": "Short /ʊ/ (as in book)",
-    "back": "Grade 2 Phonics pattern: Short /ʊ/ (as in book). Sound it out clearly and spell it!",
+    "back": "Past tense of take: carried along, picked up, or traveled on transport (Phonics: oo spelling short /ʊ/ as in book).",
     "lang": "en-US",
     "speak": "took",
-    "type": "word"
+    "type": "word",
+    "example": "We took reusable water bottles along on our class field trip."
   },
   {
     "id": "FC-E2PH-135",
@@ -4445,10 +4551,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "wood",
     "chunk": "Short /ʊ/ (as in book)",
-    "back": "Grade 2 Phonics pattern: Short /ʊ/ (as in book). Sound it out clearly and spell it!",
+    "back": "The solid material inside tree trunks and branches used to build tables and floors (Phonics: oo spelling short /ʊ/ as in book).",
     "lang": "en-US",
     "speak": "wood",
-    "type": "word"
+    "type": "word",
+    "example": "The carpenter sanded the pine wood until every edge felt silky."
   },
   {
     "id": "FC-E2PH-137",
@@ -4456,10 +4563,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "foot",
     "chunk": "Short /ʊ/ (as in book)",
-    "back": "Grade 2 Phonics pattern: Short /ʊ/ (as in book). Sound it out clearly and spell it!",
+    "back": "The body part below your ankle for standing and stepping, or a 12-inch unit of length (Phonics: oo spelling short /ʊ/ as in book).",
     "lang": "en-US",
     "speak": "foot",
-    "type": "word"
+    "type": "word",
+    "example": "He balanced steady on one foot for fifteen seconds during gym warm-ups."
   },
   {
     "id": "FC-E2PH-142",
@@ -4467,10 +4575,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "bush",
     "chunk": "Short /ʊ/ (as in book)",
-    "back": "Grade 2 Phonics pattern: Short /ʊ/ (as in book). Sound it out clearly and spell it!",
+    "back": "A low, leafy shrub with many woody stems growing close to the soil (Phonics: single u spelling short /ʊ/ as in book + -sh).",
     "lang": "en-US",
     "speak": "bush",
-    "type": "word"
+    "type": "word",
+    "example": "A tiny brown wren hopped into the berry bush beside the fence."
   },
   {
     "id": "FC-E2PH-143",
@@ -4478,10 +4587,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "ew",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Vowel team (usually at the end of a word) that spells the long /oo/ sound: flew, grew, chew, drew, threw.",
     "lang": "en-US",
     "speak": "ew",
-    "type": "word"
+    "type": "word",
+    "example": "Our puppy grew fast and loved to chew the rubber ring I threw."
   },
   {
     "id": "FC-E2PH-146",
@@ -4489,10 +4599,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "grew",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Past tense of grow: became taller, larger, or more developed over time (Phonics: gr- blend + ew spelling long /oo/).",
     "lang": "en-US",
     "speak": "grew",
-    "type": "word"
+    "type": "word",
+    "example": "Our sunflower sprout grew taller than the garden gate by July."
   },
   {
     "id": "FC-E2PH-147",
@@ -4500,10 +4611,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "chew",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "To crush and grind food thoroughly with your teeth before swallowing (Phonics: ch- digraph + ew spelling long /oo/).",
     "lang": "en-US",
     "speak": "chew",
-    "type": "word"
+    "type": "word",
+    "example": "Keep your mouth closed and chew slowly while eating crunchy snacks."
   },
   {
     "id": "FC-E2PH-148",
@@ -4511,10 +4623,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "drew",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Past tense of sketch or illustrate: created a picture with a pencil, marker, or chalk (Phonics: dr- blend + ew spelling long /oo/).",
     "lang": "en-US",
     "speak": "drew",
-    "type": "word"
+    "type": "word",
+    "example": "She drew a detailed rocket ship launching past Saturn in her sketchbook."
   },
   {
     "id": "FC-E2PH-149",
@@ -4522,10 +4635,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "threw",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Past tense of toss or hurl: sent an object flying with a swing of the arm (Phonics: thr- blend + ew spelling long /oo/).",
     "lang": "en-US",
     "speak": "threw",
-    "type": "word"
+    "type": "word",
+    "example": "The outfielder caught the fly ball and threw it straight to second base."
   },
   {
     "id": "FC-E2PH-151",
@@ -4533,10 +4647,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "ui",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Vowel team (found in the middle of a word) that spells the long /oo/ sound: fruit, suit, juice, bruise, cruise.",
     "lang": "en-US",
     "speak": "ui",
-    "type": "word"
+    "type": "word",
+    "example": "He packed a swim suit and drank cold orange juice with fresh fruit."
   },
   {
     "id": "FC-E2PH-152",
@@ -4544,10 +4659,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "fruit",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Sweet, seed-bearing plant foods such as apples, oranges, grapes, and kiwis (Phonics: fr- blend + ui spelling long /oo/).",
     "lang": "en-US",
     "speak": "fruit",
-    "type": "word"
+    "type": "word",
+    "example": "Chilled bowls of sliced fruit make a refreshing afternoon treat."
   },
   {
     "id": "FC-E2PH-153",
@@ -4555,10 +4671,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "suit",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A matching jacket and trousers for dressy events, or special gear for space or diving (Phonics: ui vowel team spelling long /oo/).",
     "lang": "en-US",
     "speak": "suit",
-    "type": "word"
+    "type": "word",
+    "example": "The astronaut tested her pressurized space suit before the mission."
   },
   {
     "id": "FC-E2PH-154",
@@ -4566,10 +4683,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "juice",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "The natural liquid squeezed from ripe apples, oranges, berries, or carrots (Phonics: ui long /oo/ + soft c /s/ + silent -e).",
     "lang": "en-US",
     "speak": "juice",
-    "type": "word"
+    "type": "word",
+    "example": "Mom squeezed sweet tangerines to pour everyone a cup of fresh juice."
   },
   {
     "id": "FC-E2PH-155",
@@ -4577,10 +4695,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "bruise",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A purplish mark under skin after a bump, or a soft brown spot on ripe produce (Phonics: br- blend + ui long /oo/ + s /z/ + silent -e).",
     "lang": "en-US",
     "speak": "bruise",
-    "type": "word"
+    "type": "word",
+    "example": "Bumping my knee on the chair leg left a small purple bruise."
   },
   {
     "id": "FC-E2PH-156",
@@ -4588,10 +4707,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "cruise",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A sightseeing voyage aboard a large passenger ship, or to glide along at an even speed (Phonics: cr- blend + ui long /oo/ + s /z/ + silent -e).",
     "lang": "en-US",
     "speak": "cruise",
-    "type": "word"
+    "type": "word",
+    "example": "My grandparents took an ocean cruise and spotted dolphins from the deck."
   },
   {
     "id": "FC-E2PH-157",
@@ -4599,10 +4719,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "ue",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Vowel team (usually at the end of a word) that spells the long /oo/ or /yoo/ sound: blue, true, glue, clue, due.",
     "lang": "en-US",
     "speak": "ue",
-    "type": "word"
+    "type": "word",
+    "example": "Use a dab of glue to attach the blue paper clue onto your notebook."
   },
   {
     "id": "FC-E2PH-159",
@@ -4610,10 +4731,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "true",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Matching real facts and completely honest; the opposite of false (Phonics: tr- blend + ue spelling long /oo/).",
     "lang": "en-US",
     "speak": "true",
-    "type": "word"
+    "type": "word",
+    "example": "Biographies tell true stories about real people's lives and achievements."
   },
   {
     "id": "FC-E2PH-160",
@@ -4621,10 +4743,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "glue",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A sticky paste or liquid used to bond paper, cardboard, or wood pieces together (Phonics: gl- blend + ue spelling long /oo/).",
     "lang": "en-US",
     "speak": "glue",
-    "type": "word"
+    "type": "word",
+    "example": "Hold the folded paper tabs steady for ten seconds until the craft glue sets."
   },
   {
     "id": "FC-E2PH-161",
@@ -4632,10 +4755,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "clue",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A helpful piece of evidence or hint that guides you to solve a mystery (Phonics: cl- blend + ue spelling long /oo/).",
     "lang": "en-US",
     "speak": "clue",
-    "type": "word"
+    "type": "word",
+    "example": "Crumbs near the mouse hole gave the detective a clear clue."
   },
   {
     "id": "FC-E2PH-162",
@@ -4643,10 +4767,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "due",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Expected to arrive or required to be handed in by a specific date (Phonics: ue vowel team at word end).",
     "lang": "en-US",
     "speak": "due",
-    "type": "word"
+    "type": "word",
+    "example": "Our science poster project is due next Wednesday morning."
   },
   {
     "id": "FC-E2PH-163",
@@ -4654,10 +4779,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "au",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Vowel team (used at the start or middle of a word, never at the end) that spells /aw/: author, pause, sauce, fault.",
     "lang": "en-US",
     "speak": "au",
-    "type": "word"
+    "type": "word",
+    "example": "The author had to pause her story when apple sauce dripped onto her sleeve."
   },
   {
     "id": "FC-E2PH-164",
@@ -4665,10 +4791,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "author",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "The writer who creates the words of a book, article, or story (Phonics: au vowel team spelling /aw/ + -thor).",
     "lang": "en-US",
     "speak": "author",
-    "type": "word"
+    "type": "word",
+    "example": "Brad Meltzer is the author of the Helen Keller biography we read in class."
   },
   {
     "id": "FC-E2PH-166",
@@ -4676,10 +4803,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "pause",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "To stop briefly before continuing on, or a short rest between words or music notes (Phonics: au /aw/ + s /z/ + silent -e).",
     "lang": "en-US",
     "speak": "pause",
-    "type": "word"
+    "type": "word",
+    "example": "Good readers take a brief pause whenever they reach a comma or period."
   },
   {
     "id": "FC-E2PH-167",
@@ -4687,10 +4815,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "cause",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "The event or reason that makes something else happen (Phonics: au /aw/ + s /z/ + silent -e).",
     "lang": "en-US",
     "speak": "cause",
-    "type": "word"
+    "type": "word",
+    "example": "Leaving ice cubes in warm sunlight will cause them to melt into liquid water."
   },
   {
     "id": "FC-E2PH-169",
@@ -4698,10 +4827,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "sauce",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A savory or sweet liquid topping poured over pasta, dumplings, or meat (Phonics: au /aw/ + soft c /s/ + silent -e).",
     "lang": "en-US",
     "speak": "sauce",
-    "type": "word"
+    "type": "word",
+    "example": "Grandpa simmered rich tomato sauce with herbs to spoon over our pasta."
   },
   {
     "id": "FC-E2PH-170",
@@ -4709,10 +4839,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "fault",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Responsibility or blame for a mistake, or a deep crack in underground rock (Phonics: au /aw/ + -lt blend).",
     "lang": "en-US",
     "speak": "fault",
-    "type": "word"
+    "type": "word",
+    "example": "When two friends bump by accident, neither one needs to argue over fault."
   },
   {
     "id": "FC-E2PH-171",
@@ -4720,10 +4851,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "aw",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Vowel team that spells /aw/ at the end of a word or before single n, l, or k: saw, draw, straw, lawn, hawk.",
     "lang": "en-US",
     "speak": "aw",
-    "type": "word"
+    "type": "word",
+    "example": "At dawn, we saw a hawk perched beside the dewy green lawn."
   },
   {
     "id": "FC-E2PH-172",
@@ -4731,10 +4863,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "saw",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Past tense of see (spotted with your eyes), or a toothed metal blade for cutting timber (Phonics: aw vowel team spelling /aw/).",
     "lang": "en-US",
     "speak": "saw",
-    "type": "word"
+    "type": "word",
+    "example": "We saw a bright rainbow arching over the river after the rain shower."
   },
   {
     "id": "FC-E2PH-173",
@@ -4742,10 +4875,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "draw",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "To make lines and pictures using a pencil, pen, or crayon (Phonics: dr- blend + aw spelling /aw/).",
     "lang": "en-US",
     "speak": "draw",
-    "type": "word"
+    "type": "word",
+    "example": "Can you draw a labeled diagram of a plant's roots, stem, and leaves?"
   },
   {
     "id": "FC-E2PH-174",
@@ -4753,10 +4887,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "claw",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A sharp, curved talon on a bird, cat, or bear, or the pinching pincer of a crab (Phonics: cl- blend + aw spelling /aw/).",
     "lang": "en-US",
     "speak": "claw",
-    "type": "word"
+    "type": "word",
+    "example": "A red crab raised one strong claw as waves washed over the sand."
   },
   {
     "id": "FC-E2PH-175",
@@ -4764,10 +4899,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "straw",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A slender hollow tube for sipping drinks, or dried golden grain stalks (Phonics: str- 3-letter blend + aw spelling /aw/).",
     "lang": "en-US",
     "speak": "straw",
-    "type": "word"
+    "type": "word",
+    "example": "She sipped cold lemonade through a striped paper straw."
   },
   {
     "id": "FC-E2PH-176",
@@ -4775,10 +4911,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "lawn",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A neat stretch of mowed green grass around a home or courtyard (Phonics: aw spelling /aw/ before final n).",
     "lang": "en-US",
     "speak": "lawn",
-    "type": "word"
+    "type": "word",
+    "example": "Robins hopped across the damp front lawn searching for earthworms."
   },
   {
     "id": "FC-E2PH-177",
@@ -4786,10 +4923,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "yawn",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "To open your mouth wide and inhale deeply when feeling tired or drowsy (Phonics: aw spelling /aw/ before final n).",
     "lang": "en-US",
     "speak": "yawn",
-    "type": "word"
+    "type": "word",
+    "example": "After a busy day of swimming, Austin gave a big sleepy yawn."
   },
   {
     "id": "FC-E2PH-178",
@@ -4797,10 +4935,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "dawn",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Daybreak—the quiet early hour when the sun first brightens the morning sky (Phonics: aw spelling /aw/ before final n).",
     "lang": "en-US",
     "speak": "dawn",
-    "type": "word"
+    "type": "word",
+    "example": "Songbirds began chirping at dawn as pale pink light filled the horizon."
   },
   {
     "id": "FC-E2PH-179",
@@ -4808,10 +4947,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "hawk",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A keen-eyed bird of prey with wide wings, sharp talons, and a curved beak (Phonics: aw spelling /aw/ before final k).",
     "lang": "en-US",
     "speak": "hawk",
-    "type": "word"
+    "type": "word",
+    "example": "A red-tailed hawk glided high above the meadow riding warm air currents."
   },
   {
     "id": "FC-E2PH-180",
@@ -4819,10 +4959,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "augh",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "4-letter pattern (usually before -t, with silent gh) that spells the /aw/ sound: caught, taught, daughter, naughty.",
     "lang": "en-US",
     "speak": "augh",
-    "type": "word"
+    "type": "word",
+    "example": "Dad taught his daughter how he caught a trout in the mountain stream."
   },
   {
     "id": "FC-E2PH-182",
@@ -4830,10 +4971,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "taught",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Past tense of teach: guided someone to learn a skill, lesson, or subject (Phonics: augh spelling /aw/ before -t; silent gh).",
     "lang": "en-US",
     "speak": "taught",
-    "type": "word"
+    "type": "word",
+    "example": "Coach Chen taught our class how to dribble without looking down at the ball."
   },
   {
     "id": "FC-E2PH-183",
@@ -4841,10 +4983,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "daughter",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A girl or woman in relation to her mother and father (Phonics: augh spelling /aw/ + -ter; silent gh).",
     "lang": "en-US",
     "speak": "daughter",
-    "type": "word"
+    "type": "word",
+    "example": "Mrs. Wang smiled proudly as her daughter recited a poem at the assembly."
   },
   {
     "id": "FC-E2PH-184",
@@ -4852,10 +4995,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "naughty",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Acting mischievous, disobedient, or breaking household rules (Phonics: augh spelling /aw/ + -ty; silent gh).",
     "lang": "en-US",
     "speak": "naughty",
-    "type": "word"
+    "type": "word",
+    "example": "Our naughty puppy chewed the shoelaces right off my sneakers!"
   },
   {
     "id": "FC-E2PH-185",
@@ -4863,10 +5007,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "ea",
     "chunk": "Rule A — ea spelling Short e /e/ (sounds just like short e in bed, NOT long e!)",
-    "back": "Grade 2 Phonics pattern: Rule A — ea spelling Short e /e/ (sounds just like short e in bed, NOT long e!). Sound it out clearly and spell it!",
+    "back": "Special Final Exam rule: while 'ea' often says long /ē/, in a key word family 'ea' spells SHORT /e/ (like bed): bread, head, feather, weather, heavy, sweater.",
     "lang": "en-US",
     "speak": "ea",
-    "type": "word"
+    "type": "word",
+    "example": "In chilly weather, I pull a heavy sweater over my head and toast warm bread."
   },
   {
     "id": "FC-E2PH-186",
@@ -4874,10 +5019,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "bread",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A baked staple food made from flour dough and cut into slices for toast or sandwiches (Phonics: br- blend + ea spelling short /e/).",
     "lang": "en-US",
     "speak": "bread",
-    "type": "word"
+    "type": "word",
+    "example": "The corner bakery smells wonderful when warm loaves of bread come out of the oven."
   },
   {
     "id": "FC-E2PH-187",
@@ -4885,10 +5031,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "head",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "The top part of your body holding your brain, eyes, ears, nose, and mouth (Phonics: ea spelling short /e/ as in bed).",
     "lang": "en-US",
     "speak": "head",
-    "type": "word"
+    "type": "word",
+    "example": "Pull a cozy knit cap onto your head before stepping out into the winter breeze."
   },
   {
     "id": "FC-E2PH-188",
@@ -4896,10 +5043,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "feather",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "One of the lightweight, soft plumes covering a bird's wings and body (Phonics: ea spelling short /e/ + voiced th + -er).",
     "lang": "en-US",
     "speak": "feather",
-    "type": "word"
+    "type": "word",
+    "example": "A single white swan feather floated gently on top of the pond."
   },
   {
     "id": "FC-E2PH-189",
@@ -4907,10 +5055,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "weather",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Daily outdoor sky and air conditions, such as sunshine, wind, rain, or chill (Phonics: ea spelling short /e/ + voiced th + -er).",
     "lang": "en-US",
     "speak": "weather",
-    "type": "word"
+    "type": "word",
+    "example": "Clear autumn weather is ideal for hiking in the hills with family."
   },
   {
     "id": "FC-E2PH-190",
@@ -4918,10 +5067,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "heavy",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Having great weight and hard to lift; the opposite of lightweight (Phonics: ea spelling short /e/ + final -y long /ē/).",
     "lang": "en-US",
     "speak": "heavy",
-    "type": "word"
+    "type": "word",
+    "example": "This cardboard box is too heavy for one kid to carry alone, so let's team up."
   },
   {
     "id": "FC-E2PH-192",
@@ -4929,10 +5079,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "breath",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "The air drawn into and puffed out of your lungs when you inhale and exhale (Phonics: br- blend + ea spelling short /e/ + unvoiced -th).",
     "lang": "en-US",
     "speak": "breath",
-    "type": "word"
+    "type": "word",
+    "example": "Take one slow, steady breath to calm your nerves before your speech."
   },
   {
     "id": "FC-E2PH-193",
@@ -4940,10 +5091,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "thread",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Fine spun cord of cotton or silk passed through a needle eye to stitch fabric (Phonics: thr- blend + ea spelling short /e/).",
     "lang": "en-US",
     "speak": "thread",
-    "type": "word"
+    "type": "word",
+    "example": "Grandpa pulled navy blue thread through the needle to mend my torn sleeve."
   },
   {
     "id": "FC-E2PH-194",
@@ -4951,10 +5103,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "sweater",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A warm knitted pullover or cardigan with long sleeves worn in cool seasons (Phonics: sw- blend + ea spelling short /e/ + -ter).",
     "lang": "en-US",
     "speak": "sweater",
-    "type": "word"
+    "type": "word",
+    "example": "Mom packed an extra wool sweater in my bag in case the evening turned cool."
   },
   {
     "id": "FC-E2PH-195",
@@ -4962,10 +5115,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "spread",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "To smooth a soft topping like jam over toast, or unfold and open out wide (Phonics: spr- 3-letter blend + ea spelling short /e/).",
     "lang": "en-US",
     "speak": "spread",
-    "type": "word"
+    "type": "word",
+    "example": "We spread a checkered blanket under the oak tree before unpacking our lunch."
   },
   {
     "id": "FC-E2PH-196",
@@ -4973,10 +5127,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "healthy",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Strong and well in body and mind, or nutritious and good for growing kids (Phonics: ea spelling short /e/ + -lth + final -y).",
     "lang": "en-US",
     "speak": "healthy",
-    "type": "word"
+    "type": "word",
+    "example": "Daily outdoor play, plenty of sleep, and balanced meals keep you healthy."
   },
   {
     "id": "FC-E2PH-197",
@@ -4984,10 +5139,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "breakfast",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "The first meal eaten in the morning to fuel your day (Phonics: br- blend + ea spelling short /e/ in 1st syllable).",
     "lang": "en-US",
     "speak": "breakfast",
-    "type": "word"
+    "type": "word",
+    "example": "Warm porridge, boiled eggs, and berries make a delicious breakfast before class."
   },
   {
     "id": "FC-E2PH-198",
@@ -4995,10 +5151,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "meant",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "Past tense of mean: planned or intended something, or stood for an idea (Phonics: ea spelling short /e/ + -nt blend).",
     "lang": "en-US",
     "speak": "meant",
-    "type": "word"
+    "type": "word",
+    "example": "He meant to return my ruler after math class, so he brought it over at recess."
   },
   {
     "id": "FC-E2PH-199",
@@ -5006,10 +5163,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "qu",
     "chunk": "Rule B — a spelling Short o /ɒ/ after w or qu (sounds like short o in hot!)",
-    "back": "Grade 2 Phonics pattern: Rule B — a spelling Short o /ɒ/ after w or qu (sounds like short o in hot!). Sound it out clearly and spell it!",
+    "back": "Consonant team spelling /kw/; when 'a' comes right after w or qu, 'a' often spells SHORT /o/ (like hot): squash, squad, watch, wand.",
     "lang": "en-US",
     "speak": "qu",
-    "type": "word"
+    "type": "word",
+    "example": "Our science squad observed a yellow squash during a quick nature quiz."
   },
   {
     "id": "FC-E2PH-201",
@@ -5017,10 +5175,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "watch",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A small timepiece worn on your wrist, or to observe something closely (Phonics: 'a' after w spells short /o/ + -tch).",
     "lang": "en-US",
     "speak": "watch",
-    "type": "word"
+    "type": "word",
+    "example": "Austin glanced at his wrist watch to see when the library bus would arrive."
   },
   {
     "id": "FC-E2PH-203",
@@ -5028,10 +5187,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "wand",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A slender rod waved by a magician or fairy in stories to cast a spell (Phonics: 'a' after w spells short /o/ + -nd blend).",
     "lang": "en-US",
     "speak": "wand",
-    "type": "word"
+    "type": "word",
+    "example": "The stage magician waved a glittery wand and pulled silk scarves from a hat."
   },
   {
     "id": "FC-E2PH-204",
@@ -5039,10 +5199,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "wallet",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A flat folding pocket case used to hold bills, transit cards, and ID safely (Phonics: 'a' after w spells short /o/ + double l).",
     "lang": "en-US",
     "speak": "wallet",
-    "type": "word"
+    "type": "word",
+    "example": "Dad tapped his metro card without even taking it out of his leather wallet."
   },
   {
     "id": "FC-E2PH-205",
@@ -5050,10 +5211,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "waffle",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A crisp batter cake baked with little square pockets that hold fruit or syrup (Phonics: 'a' after w spells short /o/ + -ffle).",
     "lang": "en-US",
     "speak": "waffle",
-    "type": "word"
+    "type": "word",
+    "example": "Strawberries and whipped cream topped the golden waffle on my plate."
   },
   {
     "id": "FC-E2PH-206",
@@ -5061,10 +5223,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "wander",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "To roam around leisurely without a fixed route, or drift off a path (Phonics: 'a' after w spells short /o/ + -nder).",
     "lang": "en-US",
     "speak": "wander",
-    "type": "word"
+    "type": "word",
+    "example": "Stay beside your partner in the museum so nobody will wander off."
   },
   {
     "id": "FC-E2PH-208",
@@ -5072,10 +5235,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "squash",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A firm autumn gourd vegetable like pumpkin or butternut, or to crush flat (Phonics: squ- /skw/ + 'a' after qu spells short /o/ + -sh).",
     "lang": "en-US",
     "speak": "squash",
-    "type": "word"
+    "type": "word",
+    "example": "Put the bread on top of the grocery bag so heavy cans don't squash it."
   },
   {
     "id": "FC-E2PH-209",
@@ -5083,10 +5247,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "squad",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A small organized crew of teammates or helpers working on a shared task (Phonics: squ- /skw/ + 'a' after qu spells short /o/).",
     "lang": "en-US",
     "speak": "squad",
-    "type": "word"
+    "type": "word",
+    "example": "Our classroom recycling squad sorted paper, plastic bottles, and cans neatly."
   },
   {
     "id": "FC-E2PH-210",
@@ -5094,10 +5259,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "swap",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "To trade or exchange one item for another fairly with someone else (Phonics: sw- blend + 'a' after w spells short /o/).",
     "lang": "en-US",
     "speak": "swap",
-    "type": "word"
+    "type": "word",
+    "example": "Would you like to swap your duplicate trading card for my shiny dragon card?"
   },
   {
     "id": "FC-E2PH-211",
@@ -5105,10 +5271,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "swan",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A large, graceful water bird known for white plumage and a long curved neck (Phonics: sw- blend + 'a' after w spells short /o/).",
     "lang": "en-US",
     "speak": "swan",
-    "type": "word"
+    "type": "word",
+    "example": "A graceful white swan glided silently across the lotus pond."
   },
   {
     "id": "FC-E2PH-214",
@@ -5116,10 +5283,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "break",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "To shatter or crack apart into pieces, or a short recess between lessons (Phonics: br- blend + rare ea spelling long /ā/ as in great).",
     "lang": "en-US",
     "speak": "break",
-    "type": "word"
+    "type": "word",
+    "example": "Carry the ceramic mug carefully with both hands so it won't drop and break."
   },
   {
     "id": "FC-E2PH-215",
@@ -5127,10 +5295,11 @@
     "deck": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
     "front": "steak",
     "chunk": "G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns",
-    "back": "Grade 2 Phonics pattern: G2 Phonics · 5. Vowel Teams & Final Exam Special Patterns. Sound it out clearly and spell it!",
+    "back": "A thick slice of beef or large fish cooked in a skillet or on a grill (Phonics: st- blend + rare ea spelling long /ā/ as in great).",
     "lang": "en-US",
     "speak": "steak",
-    "type": "word"
+    "type": "word",
+    "example": "Dad sizzled a peppered beef steak in the pan alongside green beans."
   },
   {
     "id": "FC-E2INF-216",
@@ -5171,10 +5340,11 @@
     "deck": "G2 Phonics · Inflectional Endings",
     "front": "-e",
     "chunk": "Drop silent -e",
-    "back": "Grade 2 Phonics pattern: Drop silent -e. Sound it out clearly and spell it!",
+    "back": "Drop final silent -e before adding a vowel suffix (-ed or -ing): bake → baked / baking, smile → smiled / smiling, hope → hoped / hoping.",
     "lang": "en-US",
     "speak": "e",
-    "type": "word"
+    "type": "word",
+    "example": "Mom smiled while baking muffins as my little brother danced to the radio."
   },
   {
     "id": "FC-E2INF-220",
@@ -5281,10 +5451,11 @@
     "deck": "G2 Phonics · Inflectional Endings",
     "front": "-es",
     "chunk": "Add -es after s, x, z, ch, sh",
-    "back": "Grade 2 Phonics pattern: Add -es after s, x, z, ch, sh. Sound it out clearly and spell it!",
+    "back": "Add -es (instead of -s) to nouns or verbs ending in s, x, z, ch, or sh, adding a syllable: boxes, dishes, buses, watches.",
     "lang": "en-US",
     "speak": "es",
-    "type": "word"
+    "type": "word",
+    "example": "After two yellow buses passed by, we carried the boxes inside and washed the dishes."
   },
   {
     "id": "FC-E2PH-230",
@@ -5292,10 +5463,11 @@
     "deck": "G2 Phonics · Inflectional Endings",
     "front": "ch",
     "chunk": "Add -es after s, x, z, ch, sh",
-    "back": "Grade 2 Phonics pattern: Add -es after s, x, z, ch, sh. Sound it out clearly and spell it!",
+    "back": "Consonant digraph spelling /ch/; nouns and verbs ending in -ch take -es instead of -s: lunch → lunches, bench → benches, catch → catches, watch → watches.",
     "lang": "en-US",
     "speak": "ch",
-    "type": "word"
+    "type": "word",
+    "example": "The coach watches the players unpack their lunches on the shady benches."
   },
   {
     "id": "FC-E2INF-232",
@@ -9315,10 +9487,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "cat",
     "chunk": "G1 Phonics · Short a",
-    "back": "Sound it out by chunk (Short a) and spell it without looking!",
+    "back": "A soft furry house pet that purrs and says meow. (Phonics: -at family)",
     "lang": "en-US",
     "speak": "cat",
-    "type": "word"
+    "type": "word",
+    "example": "Our orange cat loves to nap on the warm windowsill."
   },
   {
     "id": "FC-E1PH-002",
@@ -9326,10 +9499,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "hat",
     "chunk": "G1 Phonics · Short a",
-    "back": "Sound it out by chunk (Short a) and spell it without looking!",
+    "back": "Something you wear on your head for shade or warmth. (Phonics: -at family)",
     "lang": "en-US",
     "speak": "hat",
-    "type": "word"
+    "type": "word",
+    "example": "I wore my wide sun hat to the beach."
   },
   {
     "id": "FC-E1PH-003",
@@ -9337,10 +9511,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "map",
     "chunk": "G1 Phonics · Short a",
-    "back": "Sound it out by chunk (Short a) and spell it without looking!",
+    "back": "A drawing of roads, towns, or lands to help you find your way. (Phonics: -ap family)",
     "lang": "en-US",
     "speak": "map",
-    "type": "word"
+    "type": "word",
+    "example": "We looked at the zoo map to find the giant pandas."
   },
   {
     "id": "FC-E1PH-004",
@@ -9348,10 +9523,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "cap",
     "chunk": "G1 Phonics · Short a",
-    "back": "Sound it out by chunk (Short a) and spell it without looking!",
+    "back": "A soft head covering with a curved visor in front, or a lid on a bottle. (Phonics: -ap family)",
     "lang": "en-US",
     "speak": "cap",
-    "type": "word"
+    "type": "word",
+    "example": "Leo put on his blue baseball cap before the game."
   },
   {
     "id": "FC-E1PH-005",
@@ -9359,10 +9535,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "fan",
     "chunk": "G1 Phonics · Short a",
-    "back": "Sound it out by chunk (Short a) and spell it without looking!",
+    "back": "A machine with spinning blades that blows cool air. (Phonics: -an family)",
     "lang": "en-US",
     "speak": "fan",
-    "type": "word"
+    "type": "word",
+    "example": "Mom turned on the ceiling fan because the room felt warm."
   },
   {
     "id": "FC-E1PH-007",
@@ -9370,10 +9547,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "bag",
     "chunk": "G1 Phonics · Short a",
-    "back": "Sound it out by chunk (Short a) and spell it without looking!",
+    "back": "A sack with handles used to carry books, food, or toys. (Phonics: -ag family)",
     "lang": "en-US",
     "speak": "bag",
-    "type": "word"
+    "type": "word",
+    "example": "I packed an apple and a sandwich in my lunch bag."
   },
   {
     "id": "FC-E1PH-008",
@@ -9381,10 +9559,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "dad",
     "chunk": "G1 Phonics · Short a",
-    "back": "Sound it out by chunk (Short a) and spell it without looking!",
+    "back": "Another warm everyday word for your father. (Phonics: -ad family)",
     "lang": "en-US",
     "speak": "dad",
-    "type": "word"
+    "type": "word",
+    "example": "My dad taught me how to ride a two-wheel bicycle."
   },
   {
     "id": "FC-E1PH-009",
@@ -9392,10 +9571,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "sad",
     "chunk": "G1 Phonics · Short a",
-    "back": "Sound it out by chunk (Short a) and spell it without looking!",
+    "back": "Feeling unhappy, down, or ready to cry. (Phonics: -ad family)",
     "lang": "en-US",
     "speak": "sad",
-    "type": "word"
+    "type": "word",
+    "example": "Maya felt sad when her ice cream scoop fell on the sidewalk."
   },
   {
     "id": "FC-E1PH-010",
@@ -9403,10 +9583,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "jam",
     "chunk": "G1 Phonics · Short a",
-    "back": "Sound it out by chunk (Short a) and spell it without looking!",
+    "back": "Sweet cooked fruit spread that you put on toast. (Phonics: -am family)",
     "lang": "en-US",
     "speak": "jam",
-    "type": "word"
+    "type": "word",
+    "example": "I spread sweet strawberry jam on my warm toast."
   },
   {
     "id": "FC-E1PH-011",
@@ -9414,10 +9595,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "bed",
     "chunk": "G1 Phonics · Short e",
-    "back": "Sound it out by chunk (Short e) and spell it without looking!",
+    "back": "A cozy piece of furniture with a pillow and blanket for sleeping. (Phonics: -ed family)",
     "lang": "en-US",
     "speak": "bed",
-    "type": "word"
+    "type": "word",
+    "example": "I brush my teeth every night before climbing into bed."
   },
   {
     "id": "FC-E1PH-013",
@@ -9425,10 +9607,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "pen",
     "chunk": "G1 Phonics · Short e",
-    "back": "Sound it out by chunk (Short e) and spell it without looking!",
+    "back": "A smooth tool filled with black or colored ink for writing. (Phonics: -en family)",
     "lang": "en-US",
     "speak": "pen",
-    "type": "word"
+    "type": "word",
+    "example": "My teacher wrote a kind note with her blue ink pen."
   },
   {
     "id": "FC-E1PH-014",
@@ -9436,10 +9619,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "hen",
     "chunk": "G1 Phonics · Short e",
-    "back": "Sound it out by chunk (Short e) and spell it without looking!",
+    "back": "A female farm bird that clucks and lays eggs. (Phonics: -en family)",
     "lang": "en-US",
     "speak": "hen",
-    "type": "word"
+    "type": "word",
+    "example": "The brown hen laid three fresh eggs in the barn."
   },
   {
     "id": "FC-E1PH-016",
@@ -9447,10 +9631,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "wet",
     "chunk": "G1 Phonics · Short e",
-    "back": "Sound it out by chunk (Short e) and spell it without looking!",
+    "back": "Soaked or covered with water, not dry. (Phonics: -et family)",
     "lang": "en-US",
     "speak": "wet",
-    "type": "word"
+    "type": "word",
+    "example": "My socks got wet when I stepped in a rain puddle."
   },
   {
     "id": "FC-E1PH-017",
@@ -9458,10 +9643,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "pet",
     "chunk": "G1 Phonics · Short e",
-    "back": "Sound it out by chunk (Short e) and spell it without looking!",
+    "back": "A tame animal you care for and love at home. (Phonics: -et family)",
     "lang": "en-US",
     "speak": "pet",
-    "type": "word"
+    "type": "word",
+    "example": "Sam feeds his pet rabbit crunchy carrots every morning."
   },
   {
     "id": "FC-E1PH-018",
@@ -9469,10 +9655,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "jet",
     "chunk": "G1 Phonics · Short e",
-    "back": "Sound it out by chunk (Short e) and spell it without looking!",
+    "back": "A very fast aircraft powered by strong engines. (Phonics: -et family)",
     "lang": "en-US",
     "speak": "jet",
-    "type": "word"
+    "type": "word",
+    "example": "A silver jet zoomed high across the clear blue sky."
   },
   {
     "id": "FC-E1PH-019",
@@ -9480,10 +9667,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "leg",
     "chunk": "G1 Phonics · Short e",
-    "back": "Sound it out by chunk (Short e) and spell it without looking!",
+    "back": "The long body part between your hip and your foot used for walking. (Phonics: -eg family)",
     "lang": "en-US",
     "speak": "leg",
-    "type": "word"
+    "type": "word",
+    "example": "A flamingo often stands on one leg in shallow water."
   },
   {
     "id": "FC-E1PH-020",
@@ -9491,10 +9679,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "web",
     "chunk": "G1 Phonics · Short e",
-    "back": "Sound it out by chunk (Short e) and spell it without looking!",
+    "back": "A sticky net of silk threads spun by a spider. (Phonics: -eb family)",
     "lang": "en-US",
     "speak": "web",
-    "type": "word"
+    "type": "word",
+    "example": "Morning raindrops sparkled on the spider web in the garden."
   },
   {
     "id": "FC-E1PH-021",
@@ -9502,10 +9691,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "pig",
     "chunk": "G1 Phonics · Short i",
-    "back": "Sound it out by chunk (Short i) and spell it without looking!",
+    "back": "A pink farm animal with a flat snout and a curly tail. (Phonics: -ig family)",
     "lang": "en-US",
     "speak": "pig",
-    "type": "word"
+    "type": "word",
+    "example": "The muddy little pig rolled happily in the barnyard."
   },
   {
     "id": "FC-E1PH-022",
@@ -9513,10 +9703,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "big",
     "chunk": "G1 Phonics · Short i",
-    "back": "Sound it out by chunk (Short i) and spell it without looking!",
+    "back": "Large in size, height, or amount, not small. (Phonics: -ig family)",
     "lang": "en-US",
     "speak": "big",
-    "type": "word"
+    "type": "word",
+    "example": "An elephant has two big floppy ears and a long trunk."
   },
   {
     "id": "FC-E1PH-023",
@@ -9524,10 +9715,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "sit",
     "chunk": "G1 Phonics · Short i",
-    "back": "Sound it out by chunk (Short i) and spell it without looking!",
+    "back": "To rest your body down on a chair, bench, or floor. (Phonics: -it family)",
     "lang": "en-US",
     "speak": "sit",
-    "type": "word"
+    "type": "word",
+    "example": "Please sit criss-cross on the carpet for story time."
   },
   {
     "id": "FC-E1PH-024",
@@ -9535,10 +9727,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "hit",
     "chunk": "G1 Phonics · Short i",
-    "back": "Sound it out by chunk (Short i) and spell it without looking!",
+    "back": "To strike something firmly, such as swinging a bat at a ball. (Phonics: -it family)",
     "lang": "en-US",
     "speak": "hit",
-    "type": "word"
+    "type": "word",
+    "example": "Mia swung the bat and hit the baseball over the fence."
   },
   {
     "id": "FC-E1PH-025",
@@ -9546,10 +9739,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "pin",
     "chunk": "G1 Phonics · Short i",
-    "back": "Sound it out by chunk (Short i) and spell it without looking!",
+    "back": "A tiny thin metal point used to fasten cloth or paper together. (Phonics: -in family)",
     "lang": "en-US",
     "speak": "pin",
-    "type": "word"
+    "type": "word",
+    "example": "Grandma used a safety pin to fix the ribbon on my coat."
   },
   {
     "id": "FC-E1PH-026",
@@ -9557,10 +9751,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "win",
     "chunk": "G1 Phonics · Short i",
-    "back": "Sound it out by chunk (Short i) and spell it without looking!",
+    "back": "To finish in first place or score the most points in a contest. (Phonics: -in family)",
     "lang": "en-US",
     "speak": "win",
-    "type": "word"
+    "type": "word",
+    "example": "Our soccer team worked together to win the final match."
   },
   {
     "id": "FC-E1PH-027",
@@ -9568,10 +9763,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "lip",
     "chunk": "G1 Phonics · Short i",
-    "back": "Sound it out by chunk (Short i) and spell it without looking!",
+    "back": "One of the two soft edges forming the outside of your mouth. (Phonics: -ip family)",
     "lang": "en-US",
     "speak": "lip",
-    "type": "word"
+    "type": "word",
+    "example": "I put balm on my bottom lip during cold winter days."
   },
   {
     "id": "FC-E1PH-028",
@@ -9579,10 +9775,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "zip",
     "chunk": "G1 Phonics · Short i",
-    "back": "Sound it out by chunk (Short i) and spell it without looking!",
+    "back": "To pull a sliding metal fastener shut on a jacket or backpack. (Phonics: -ip family)",
     "lang": "en-US",
     "speak": "zip",
-    "type": "word"
+    "type": "word",
+    "example": "Remember to zip your winter coat all the way up before going outside."
   },
   {
     "id": "FC-E1PH-029",
@@ -9590,10 +9787,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "kid",
     "chunk": "G1 Phonics · Short i",
-    "back": "Sound it out by chunk (Short i) and spell it without looking!",
+    "back": "A young child, or a baby goat. (Phonics: -id family)",
     "lang": "en-US",
     "speak": "kid",
-    "type": "word"
+    "type": "word",
+    "example": "Every kid in our class drew a picture for the art wall."
   },
   {
     "id": "FC-E1PH-031",
@@ -9601,10 +9799,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "dog",
     "chunk": "G1 Phonics · Short o",
-    "back": "Sound it out by chunk (Short o) and spell it without looking!",
+    "back": "A loyal four-legged animal that barks and wags its tail. (Phonics: -og family)",
     "lang": "en-US",
     "speak": "dog",
-    "type": "word"
+    "type": "word",
+    "example": "Our friendly dog fetched the tennis ball across the yard."
   },
   {
     "id": "FC-E1PH-032",
@@ -9612,10 +9811,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "log",
     "chunk": "G1 Phonics · Short o",
-    "back": "Sound it out by chunk (Short o) and spell it without looking!",
+    "back": "A thick round piece cut from a fallen tree trunk. (Phonics: -og family)",
     "lang": "en-US",
     "speak": "log",
-    "type": "word"
+    "type": "word",
+    "example": "Three green turtles sat in a row on a mossy log."
   },
   {
     "id": "FC-E1PH-033",
@@ -9623,10 +9823,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "hot",
     "chunk": "G1 Phonics · Short o",
-    "back": "Sound it out by chunk (Short o) and spell it without looking!",
+    "back": "Having a very high temperature, the opposite of cold. (Phonics: -ot family)",
     "lang": "en-US",
     "speak": "hot",
-    "type": "word"
+    "type": "word",
+    "example": "Blow gently on your hot soup before taking a spoonful."
   },
   {
     "id": "FC-E1PH-034",
@@ -9634,10 +9835,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "pot",
     "chunk": "G1 Phonics · Short o",
-    "back": "Sound it out by chunk (Short o) and spell it without looking!",
+    "back": "A deep round pan for cooking soup, or a container for growing flowers. (Phonics: -ot family)",
     "lang": "en-US",
     "speak": "pot",
-    "type": "word"
+    "type": "word",
+    "example": "Dad stirred a bubbling pot of tomato soup on the stove."
   },
   {
     "id": "FC-E1PH-035",
@@ -9645,10 +9847,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "top",
     "chunk": "G1 Phonics · Short o",
-    "back": "Sound it out by chunk (Short o) and spell it without looking!",
+    "back": "The highest point or upper surface of something, or a spinning toy. (Phonics: -op family)",
     "lang": "en-US",
     "speak": "top",
-    "type": "word"
+    "type": "word",
+    "example": "We climbed all the way to the top of the grassy hill."
   },
   {
     "id": "FC-E1PH-036",
@@ -9656,10 +9859,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "mop",
     "chunk": "G1 Phonics · Short o",
-    "back": "Sound it out by chunk (Short o) and spell it without looking!",
+    "back": "A cleaning tool with wet strings or a sponge on a long handle for floors. (Phonics: -op family)",
     "lang": "en-US",
     "speak": "mop",
-    "type": "word"
+    "type": "word",
+    "example": "Mom used a soapy mop to clean the spilled juice off the kitchen floor."
   },
   {
     "id": "FC-E1PH-037",
@@ -9667,10 +9871,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "hop",
     "chunk": "G1 Phonics · Short o",
-    "back": "Sound it out by chunk (Short o) and spell it without looking!",
+    "back": "To make a small quick jump on one foot or with both feet together. (Phonics: -op family)",
     "lang": "en-US",
     "speak": "hop",
-    "type": "word"
+    "type": "word",
+    "example": "We watched a fluffy white bunny hop across the clover."
   },
   {
     "id": "FC-E1PH-038",
@@ -9678,10 +9883,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "box",
     "chunk": "G1 Phonics · Short o",
-    "back": "Sound it out by chunk (Short o) and spell it without looking!",
+    "back": "A container with flat sides and corners made of cardboard or wood. (Phonics: -ox family)",
     "lang": "en-US",
     "speak": "box",
-    "type": "word"
+    "type": "word",
+    "example": "I keep my favorite building blocks inside a sturdy cardboard box."
   },
   {
     "id": "FC-E1PH-039",
@@ -9689,10 +9895,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "fox",
     "chunk": "G1 Phonics · Short o",
-    "back": "Sound it out by chunk (Short o) and spell it without looking!",
+    "back": "A clever wild animal with reddish fur, pointed ears, and a bushy tail. (Phonics: -ox family)",
     "lang": "en-US",
     "speak": "fox",
-    "type": "word"
+    "type": "word",
+    "example": "A quiet red fox trotted past the edge of the forest."
   },
   {
     "id": "FC-E1PH-040",
@@ -9700,10 +9907,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "mom",
     "chunk": "G1 Phonics · Short o",
-    "back": "Sound it out by chunk (Short o) and spell it without looking!",
+    "back": "Another warm everyday word for your mother. (Phonics: -om family)",
     "lang": "en-US",
     "speak": "mom",
-    "type": "word"
+    "type": "word",
+    "example": "My mom reads a bedtime chapter with me every evening."
   },
   {
     "id": "FC-E1PH-041",
@@ -9711,10 +9919,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "bug",
     "chunk": "G1 Phonics · Short u",
-    "back": "Sound it out by chunk (Short u) and spell it without looking!",
+    "back": "A small crawling or flying insect, such as a beetle or an ant. (Phonics: -ug family)",
     "lang": "en-US",
     "speak": "bug",
-    "type": "word"
+    "type": "word",
+    "example": "A tiny spotted bug crawled onto the green leaf."
   },
   {
     "id": "FC-E1PH-042",
@@ -9722,10 +9931,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "hug",
     "chunk": "G1 Phonics · Short u",
-    "back": "Sound it out by chunk (Short u) and spell it without looking!",
+    "back": "To wrap your arms warmly around someone to show love. (Phonics: -ug family)",
     "lang": "en-US",
     "speak": "hug",
-    "type": "word"
+    "type": "word",
+    "example": "I gave Grandpa a big warm hug when he came to visit."
   },
   {
     "id": "FC-E1PH-043",
@@ -9733,10 +9943,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "rug",
     "chunk": "G1 Phonics · Short u",
-    "back": "Sound it out by chunk (Short u) and spell it without looking!",
+    "back": "A thick woven mat that covers part of a floor. (Phonics: -ug family)",
     "lang": "en-US",
     "speak": "rug",
-    "type": "word"
+    "type": "word",
+    "example": "Our class sat in a circle on the colorful reading rug."
   },
   {
     "id": "FC-E1PH-044",
@@ -9744,10 +9955,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "cup",
     "chunk": "G1 Phonics · Short u",
-    "back": "Sound it out by chunk (Short u) and spell it without looking!",
+    "back": "A small round container, often with a handle, used for drinking. (Phonics: -up family)",
     "lang": "en-US",
     "speak": "cup",
-    "type": "word"
+    "type": "word",
+    "example": "I poured cold milk into my favorite yellow cup."
   },
   {
     "id": "FC-E1PH-045",
@@ -9755,10 +9967,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "pup",
     "chunk": "G1 Phonics · Short u",
-    "back": "Sound it out by chunk (Short u) and spell it without looking!",
+    "back": "A very young dog, seal, or wolf. (Phonics: -up family)",
     "lang": "en-US",
     "speak": "pup",
-    "type": "word"
+    "type": "word",
+    "example": "The playful little pup wagged its tail and chased a leaf."
   },
   {
     "id": "FC-E1PH-046",
@@ -9766,10 +9979,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "sun",
     "chunk": "G1 Phonics · Short u",
-    "back": "Sound it out by chunk (Short u) and spell it without looking!",
+    "back": "The bright star in the daytime sky that gives Earth light and warmth. (Phonics: -un family)",
     "lang": "en-US",
     "speak": "sun",
-    "type": "word"
+    "type": "word",
+    "example": "The morning sun shone brightly through my bedroom window."
   },
   {
     "id": "FC-E1PH-048",
@@ -9777,10 +9991,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "fun",
     "chunk": "G1 Phonics · Short u",
-    "back": "Sound it out by chunk (Short u) and spell it without looking!",
+    "back": "Enjoyment and good times that make you laugh and play happily. (Phonics: -un family)",
     "lang": "en-US",
     "speak": "fun",
-    "type": "word"
+    "type": "word",
+    "example": "Building sandcastles by the ocean waves is so much fun."
   },
   {
     "id": "FC-E1PH-049",
@@ -9788,10 +10003,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "cut",
     "chunk": "G1 Phonics · Short u",
-    "back": "Sound it out by chunk (Short u) and spell it without looking!",
+    "back": "To divide paper, cloth, or food into pieces using scissors or a knife. (Phonics: -ut family)",
     "lang": "en-US",
     "speak": "cut",
-    "type": "word"
+    "type": "word",
+    "example": "Use safety scissors to cut along the dotted black line."
   },
   {
     "id": "FC-E1PH-050",
@@ -9799,10 +10015,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "nut",
     "chunk": "G1 Phonics · Short u",
-    "back": "Sound it out by chunk (Short u) and spell it without looking!",
+    "back": "A crunchy seed inside a hard woody shell that squirrels love to eat. (Phonics: -ut family)",
     "lang": "en-US",
     "speak": "nut",
-    "type": "word"
+    "type": "word",
+    "example": "A busy gray squirrel buried a crunchy nut under the oak tree."
   },
   {
     "id": "FC-E1PH-051",
@@ -9810,10 +10027,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "cake",
     "chunk": "G1 Phonics · a_e (/eɪ/)",
-    "back": "Sound it out by chunk (a_e (/eɪ/)) and spell it without looking!",
+    "back": "A sweet baked dessert, often topped with frosting and birthday candles. (Phonics: -ake family, long a_e)",
     "lang": "en-US",
     "speak": "cake",
-    "type": "word"
+    "type": "word",
+    "example": "We sang happy birthday around a chocolate cake with eight candles."
   },
   {
     "id": "FC-E1PH-053",
@@ -9821,10 +10039,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "bake",
     "chunk": "G1 Phonics · a_e (/eɪ/)",
-    "back": "Sound it out by chunk (a_e (/eɪ/)) and spell it without looking!",
+    "back": "To cook bread, muffins, or cookies inside a warm oven. (Phonics: -ake family, long a_e)",
     "lang": "en-US",
     "speak": "bake",
-    "type": "word"
+    "type": "word",
+    "example": "On Sunday afternoon we like to bake banana muffins together."
   },
   {
     "id": "FC-E1PH-054",
@@ -9832,10 +10051,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "lake",
     "chunk": "G1 Phonics · a_e (/eɪ/)",
-    "back": "Sound it out by chunk (a_e (/eɪ/)) and spell it without looking!",
+    "back": "A large body of fresh water surrounded by land on all sides. (Phonics: -ake family, long a_e)",
     "lang": "en-US",
     "speak": "lake",
-    "type": "word"
+    "type": "word",
+    "example": "Ducks paddled smoothly across the calm blue lake."
   },
   {
     "id": "FC-E1PH-055",
@@ -9843,10 +10063,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "game",
     "chunk": "G1 Phonics · a_e (/eɪ/)",
-    "back": "Sound it out by chunk (a_e (/eɪ/)) and spell it without looking!",
+    "back": "A playful activity or sport with rules, players, and a goal. (Phonics: -ame family, long a_e)",
     "lang": "en-US",
     "speak": "game",
-    "type": "word"
+    "type": "word",
+    "example": "After dinner our family played a board game at the table."
   },
   {
     "id": "FC-E1PH-057",
@@ -9854,10 +10075,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "same",
     "chunk": "G1 Phonics · a_e (/eɪ/)",
-    "back": "Sound it out by chunk (a_e (/eɪ/)) and spell it without looking!",
+    "back": "Alike in every way, not different at all. (Phonics: -ame family, long a_e)",
     "lang": "en-US",
     "speak": "same",
-    "type": "word"
+    "type": "word",
+    "example": "The twins wore the exact same striped sweater to school."
   },
   {
     "id": "FC-E1PH-058",
@@ -9865,10 +10087,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "late",
     "chunk": "G1 Phonics · a_e (/eɪ/)",
-    "back": "Sound it out by chunk (a_e (/eɪ/)) and spell it without looking!",
+    "back": "Arriving after the expected hour, or near the end of the day. (Phonics: -ate family, long a_e)",
     "lang": "en-US",
     "speak": "late",
-    "type": "word"
+    "type": "word",
+    "example": "We hurried down the hall so we would not be late for music class."
   },
   {
     "id": "FC-E1PH-059",
@@ -9876,10 +10099,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "gate",
     "chunk": "G1 Phonics · a_e (/eɪ/)",
-    "back": "Sound it out by chunk (a_e (/eɪ/)) and spell it without looking!",
+    "back": "A swinging outdoor door built into a fence or garden wall. (Phonics: -ate family, long a_e)",
     "lang": "en-US",
     "speak": "gate",
-    "type": "word"
+    "type": "word",
+    "example": "Please latch the garden gate so the puppy stays in the yard."
   },
   {
     "id": "FC-E1PH-060",
@@ -9887,10 +10111,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "plane",
     "chunk": "G1 Phonics · a_e (/eɪ/)",
-    "back": "Sound it out by chunk (a_e (/eɪ/)) and spell it without looking!",
+    "back": "A flying machine with wings that carries passengers through the sky. (Phonics: -ane family, long a_e)",
     "lang": "en-US",
     "speak": "plane",
-    "type": "word"
+    "type": "word",
+    "example": "We waved from the airport window as the plane lifted off the runway."
   },
   {
     "id": "FC-E1PH-062",
@@ -9898,10 +10123,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "cape",
     "chunk": "G1 Phonics · a_e (/eɪ/)",
-    "back": "Sound it out by chunk (a_e (/eɪ/)) and spell it without looking!",
+    "back": "A sleeveless cloak worn around the shoulders like a superhero outfit. (Phonics: -ape family, long a_e)",
     "lang": "en-US",
     "speak": "cape",
-    "type": "word"
+    "type": "word",
+    "example": "The superhero tied a bright red cape around his shoulders."
   },
   {
     "id": "FC-E1PH-063",
@@ -9909,10 +10135,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "tap",
     "chunk": "G1 Phonics · a_e (/eɪ/)",
-    "back": "Sound it out by chunk (a_e (/eɪ/)) and spell it without looking!",
+    "back": "To touch or knock on something lightly, or a faucet for water. (Phonics: -ap family, short a)",
     "lang": "en-US",
     "speak": "tap",
-    "type": "word"
+    "type": "word",
+    "example": "Turn off the sink tap while you scrub your hands with soap."
   },
   {
     "id": "FC-E1PH-064",
@@ -9920,10 +10147,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "tape",
     "chunk": "G1 Phonics · a_e (/eɪ/)",
-    "back": "Sound it out by chunk (a_e (/eɪ/)) and spell it without looking!",
+    "back": "A long narrow strip that is sticky on one side for holding things together. (Phonics: -ape family, long a_e)",
     "lang": "en-US",
     "speak": "tape",
-    "type": "word"
+    "type": "word",
+    "example": "I used clear sticky tape to hang my poster on the door."
   },
   {
     "id": "FC-E1PH-065",
@@ -9931,10 +10159,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "bike",
     "chunk": "G1 Phonics · i_e (/aɪ/)",
-    "back": "Sound it out by chunk (i_e (/aɪ/)) and spell it without looking!",
+    "back": "A two-wheeled vehicle that you steer with handlebars and push with pedals. (Phonics: -ike family, long i_e)",
     "lang": "en-US",
     "speak": "bike",
-    "type": "word"
+    "type": "word",
+    "example": "Always buckle your helmet before riding your bike down the path."
   },
   {
     "id": "FC-E1PH-067",
@@ -9942,10 +10171,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "hike",
     "chunk": "G1 Phonics · i_e (/aɪ/)",
-    "back": "Sound it out by chunk (i_e (/aɪ/)) and spell it without looking!",
+    "back": "A long outdoor walk along a nature trail or up a mountain. (Phonics: -ike family, long i_e)",
     "lang": "en-US",
     "speak": "hike",
-    "type": "word"
+    "type": "word",
+    "example": "Our family went on a forest hike and spotted two deer."
   },
   {
     "id": "FC-E1PH-068",
@@ -9953,10 +10183,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "time",
     "chunk": "G1 Phonics · i_e (/aɪ/)",
-    "back": "Sound it out by chunk (i_e (/aɪ/)) and spell it without looking!",
+    "back": "Minutes, hours, and days measured by a watch or calendar. (Phonics: -ime family, long i_e)",
     "lang": "en-US",
     "speak": "time",
-    "type": "word"
+    "type": "word",
+    "example": "What time does the school bell ring in the morning?"
   },
   {
     "id": "FC-E1PH-071",
@@ -9964,10 +10195,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "kite",
     "chunk": "G1 Phonics · i_e (/aɪ/)",
-    "back": "Sound it out by chunk (i_e (/aɪ/)) and spell it without looking!",
+    "back": "A light frame covered with cloth or paper that flies on a long string in the wind. (Phonics: -ite family, long i_e)",
     "lang": "en-US",
     "speak": "kite",
-    "type": "word"
+    "type": "word",
+    "example": "A strong breeze lifted my rainbow kite high above the park."
   },
   {
     "id": "FC-E1PH-072",
@@ -9975,10 +10207,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "ride",
     "chunk": "G1 Phonics · i_e (/aɪ/)",
-    "back": "Sound it out by chunk (i_e (/aɪ/)) and spell it without looking!",
+    "back": "To travel on a horse, scooter, bus, or train. (Phonics: -ide family, long i_e)",
     "lang": "en-US",
     "speak": "ride",
-    "type": "word"
+    "type": "word",
+    "example": "Every weekday morning I ride the yellow school bus with my friends."
   },
   {
     "id": "FC-E1PH-073",
@@ -9986,10 +10219,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "hide",
     "chunk": "G1 Phonics · i_e (/aɪ/)",
-    "back": "Sound it out by chunk (i_e (/aɪ/)) and spell it without looking!",
+    "back": "To go behind or inside a secret spot where others cannot see you. (Phonics: -ide family, long i_e)",
     "lang": "en-US",
     "speak": "hide",
-    "type": "word"
+    "type": "word",
+    "example": "My little brother tried to hide behind the living room curtain."
   },
   {
     "id": "FC-E1PH-075",
@@ -9997,10 +10231,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "kit",
     "chunk": "G1 Phonics · i_e (/aɪ/)",
-    "back": "Sound it out by chunk (i_e (/aɪ/)) and spell it without looking!",
+    "back": "A matching set of tools or supplies packed together in one case. (Phonics: -it family, short i)",
     "lang": "en-US",
     "speak": "kit",
-    "type": "word"
+    "type": "word",
+    "example": "Coach keeps bandages in a first-aid kit beside the field."
   },
   {
     "id": "FC-E1PH-077",
@@ -10008,10 +10243,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "hid",
     "chunk": "G1 Phonics · i_e (/aɪ/)",
-    "back": "Sound it out by chunk (i_e (/aɪ/)) and spell it without looking!",
+    "back": "Went out of sight in a secret spot so nobody could find you. (Phonics: -id family, short i)",
     "lang": "en-US",
     "speak": "hid",
-    "type": "word"
+    "type": "word",
+    "example": "The shy kitten hid under the sofa when the doorbell rang."
   },
   {
     "id": "FC-E1PH-079",
@@ -10019,10 +10255,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "home",
     "chunk": "G1 Phonics · o_e (/oʊ/)",
-    "back": "Sound it out by chunk (o_e (/oʊ/)) and spell it without looking!",
+    "back": "The house or apartment where you and your family live together. (Phonics: -ome family, long o_e)",
     "lang": "en-US",
     "speak": "home",
-    "type": "word"
+    "type": "word",
+    "example": "After soccer practice we walked home for a warm dinner."
   },
   {
     "id": "FC-E1PH-080",
@@ -10030,10 +10267,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "bone",
     "chunk": "G1 Phonics · o_e (/oʊ/)",
-    "back": "Sound it out by chunk (o_e (/oʊ/)) and spell it without looking!",
+    "back": "One of the hard white parts inside a body that make up the skeleton. (Phonics: -one family, long o_e)",
     "lang": "en-US",
     "speak": "bone",
-    "type": "word"
+    "type": "word",
+    "example": "The museum had a giant dinosaur bone longer than our table."
   },
   {
     "id": "FC-E1PH-082",
@@ -10041,10 +10279,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "hope",
     "chunk": "G1 Phonics · o_e (/oʊ/)",
-    "back": "Sound it out by chunk (o_e (/oʊ/)) and spell it without looking!",
+    "back": "To wish strongly for something good to happen. (Phonics: -ope family, long o_e)",
     "lang": "en-US",
     "speak": "hope",
-    "type": "word"
+    "type": "word",
+    "example": "I hope the sky stays clear for our class picnic tomorrow."
   },
   {
     "id": "FC-E1PH-083",
@@ -10052,10 +10291,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "rope",
     "chunk": "G1 Phonics · o_e (/oʊ/)",
-    "back": "Sound it out by chunk (o_e (/oʊ/)) and spell it without looking!",
+    "back": "A thick strong cord made by twisting fibers together. (Phonics: -ope family, long o_e)",
     "lang": "en-US",
     "speak": "rope",
-    "type": "word"
+    "type": "word",
+    "example": "At recess we took turns jumping over a long jump rope."
   },
   {
     "id": "FC-E1PH-084",
@@ -10063,10 +10303,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "nose",
     "chunk": "G1 Phonics · o_e (/oʊ/)",
-    "back": "Sound it out by chunk (o_e (/oʊ/)) and spell it without looking!",
+    "back": "The part in the middle of your face used for breathing and smelling. (Phonics: -ose family, long o_e)",
     "lang": "en-US",
     "speak": "nose",
-    "type": "word"
+    "type": "word",
+    "example": "My cold nose tickled when a snowflake landed right on it."
   },
   {
     "id": "FC-E1PH-085",
@@ -10074,10 +10315,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "rose",
     "chunk": "G1 Phonics · o_e (/oʊ/)",
-    "back": "Sound it out by chunk (o_e (/oʊ/)) and spell it without looking!",
+    "back": "A sweet-smelling garden flower with soft petals and thorny stems. (Phonics: -ose family, long o_e)",
     "lang": "en-US",
     "speak": "rose",
-    "type": "word"
+    "type": "word",
+    "example": "A bright pink rose bloomed beside our front porch."
   },
   {
     "id": "FC-E1PH-086",
@@ -10085,10 +10327,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "woke",
     "chunk": "G1 Phonics · o_e (/oʊ/)",
-    "back": "Sound it out by chunk (o_e (/oʊ/)) and spell it without looking!",
+    "back": "Stopped sleeping and opened your eyes in the morning. (Phonics: -oke family, long o_e)",
     "lang": "en-US",
     "speak": "woke",
-    "type": "word"
+    "type": "word",
+    "example": "Chirping birds outside my window woke me up early today."
   },
   {
     "id": "FC-E1PH-087",
@@ -10096,10 +10339,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "stone",
     "chunk": "G1 Phonics · o_e (/oʊ/)",
-    "back": "Sound it out by chunk (o_e (/oʊ/)) and spell it without looking!",
+    "back": "A small hard piece of rock found on the ground or by a stream. (Phonics: -one family, long o_e)",
     "lang": "en-US",
     "speak": "stone",
-    "type": "word"
+    "type": "word",
+    "example": "I found a smooth flat stone beside the river."
   },
   {
     "id": "FC-E1PH-092",
@@ -10107,10 +10351,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "note",
     "chunk": "G1 Phonics · o_e (/oʊ/)",
-    "back": "Sound it out by chunk (o_e (/oʊ/)) and spell it without looking!",
+    "back": "A short written message on paper, or a single musical sound. (Phonics: -ote family, long o_e)",
     "lang": "en-US",
     "speak": "note",
-    "type": "word"
+    "type": "word",
+    "example": "Mom tucked a sweet note inside my lunchbox this morning."
   },
   {
     "id": "FC-E1PH-093",
@@ -10118,10 +10363,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "cube",
     "chunk": "G1 Phonics · u_e (/juː/ or /uː/)",
-    "back": "Sound it out by chunk (u_e (/juː/ or /uː/)) and spell it without looking!",
+    "back": "A solid block shape with six flat square sides, such as a die. (Phonics: -ube family, long u_e)",
     "lang": "en-US",
     "speak": "cube",
-    "type": "word"
+    "type": "word",
+    "example": "I dropped a cold ice cube into my glass of lemonade."
   },
   {
     "id": "FC-E1PH-094",
@@ -10129,10 +10375,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "tube",
     "chunk": "G1 Phonics · u_e (/juː/ or /uː/)",
-    "back": "Sound it out by chunk (u_e (/juː/ or /uː/)) and spell it without looking!",
+    "back": "A hollow round pipe, or a squeezable container for toothpaste. (Phonics: -ube family, long u_e)",
     "lang": "en-US",
     "speak": "tube",
-    "type": "word"
+    "type": "word",
+    "example": "Squeeze a pea-sized bit from the toothpaste tube onto your brush."
   },
   {
     "id": "FC-E1PH-095",
@@ -10140,10 +10387,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "cute",
     "chunk": "G1 Phonics · u_e (/juː/ or /uː/)",
-    "back": "Sound it out by chunk (u_e (/juː/ or /uː/)) and spell it without looking!",
+    "back": "Sweet, adorable, and charming to look at. (Phonics: -ute family, long u_e)",
     "lang": "en-US",
     "speak": "cute",
-    "type": "word"
+    "type": "word",
+    "example": "Everyone smiled at the cute baby ducklings following their mother."
   },
   {
     "id": "FC-E1PH-096",
@@ -10151,10 +10399,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "mule",
     "chunk": "G1 Phonics · u_e (/juː/ or /uː/)",
-    "back": "Sound it out by chunk (u_e (/juː/ or /uː/)) and spell it without looking!",
+    "back": "A strong pack animal with long ears, related to a horse and a donkey. (Phonics: -ule family, long u_e)",
     "lang": "en-US",
     "speak": "mule",
-    "type": "word"
+    "type": "word",
+    "example": "A steady brown mule carried supplies along the mountain trail."
   },
   {
     "id": "FC-E1PH-097",
@@ -10162,10 +10411,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "rule",
     "chunk": "G1 Phonics · u_e (/juː/ or /uː/)",
-    "back": "Sound it out by chunk (u_e (/juː/ or /uː/)) and spell it without looking!",
+    "back": "An instruction telling everyone what is allowed or fair to do. (Phonics: -ule family, long u_e)",
     "lang": "en-US",
     "speak": "rule",
-    "type": "word"
+    "type": "word",
+    "example": "Walking quietly in the hallway is an important school rule."
   },
   {
     "id": "FC-E1PH-098",
@@ -10173,10 +10423,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "June",
     "chunk": "G1 Phonics · u_e (/juː/ or /uː/)",
-    "back": "Sound it out by chunk (u_e (/juː/ or /uː/)) and spell it without looking!",
+    "back": "The sixth month of the year, right between May and July. (Phonics: -une family, long u_e)",
     "lang": "en-US",
     "speak": "June",
-    "type": "word"
+    "type": "word",
+    "example": "Summer vacation begins in June when the weather turns warm."
   },
   {
     "id": "FC-E1PH-099",
@@ -10184,10 +10435,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "flute",
     "chunk": "G1 Phonics · u_e (/juː/ or /uː/)",
-    "back": "Sound it out by chunk (u_e (/juː/ or /uː/)) and spell it without looking!",
+    "back": "A long thin musical instrument played by blowing across a hole and pressing keys. (Phonics: -ute family, long u_e)",
     "lang": "en-US",
     "speak": "flute",
-    "type": "word"
+    "type": "word",
+    "example": "Clara played a gentle melody on her silver flute during the concert."
   },
   {
     "id": "FC-E1PH-101",
@@ -10195,10 +10447,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "cub",
     "chunk": "G1 Phonics · u_e (/juː/ or /uː/)",
-    "back": "Sound it out by chunk (u_e (/juː/ or /uː/)) and spell it without looking!",
+    "back": "A young baby bear, lion, tiger, or wolf. (Phonics: -ub family, short u)",
     "lang": "en-US",
     "speak": "cub",
-    "type": "word"
+    "type": "word",
+    "example": "The fuzzy bear cub stayed close beside its mother near the stream."
   },
   {
     "id": "FC-E1PH-106",
@@ -10206,10 +10459,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "clap",
     "chunk": "G1 Phonics · L-Blends",
-    "back": "Sound it out by chunk (L-Blends) and spell it without looking!",
+    "back": "To bring your palms together quickly to make a cheerful sound. (Phonics: cl- blend, -ap family)",
     "lang": "en-US",
     "speak": "clap",
-    "type": "word"
+    "type": "word",
+    "example": "The audience began to clap loudly when the puppet show ended."
   },
   {
     "id": "FC-E1PH-107",
@@ -10217,10 +10471,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "clock",
     "chunk": "G1 Phonics · L-Blends",
-    "back": "Sound it out by chunk (L-Blends) and spell it without looking!",
+    "back": "A device with numbers or hands that shows the hour and minute. (Phonics: cl- blend, -ock family)",
     "lang": "en-US",
     "speak": "clock",
-    "type": "word"
+    "type": "word",
+    "example": "The wall clock above the whiteboard showed twelve o'clock for lunch."
   },
   {
     "id": "FC-E1PH-108",
@@ -10228,10 +10483,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "flag",
     "chunk": "G1 Phonics · L-Blends",
-    "back": "Sound it out by chunk (L-Blends) and spell it without looking!",
+    "back": "A piece of cloth with special colors and symbols raised on a pole. (Phonics: fl- blend, -ag family)",
     "lang": "en-US",
     "speak": "flag",
-    "type": "word"
+    "type": "word",
+    "example": "A colorful flag waved back and forth in the morning breeze."
   },
   {
     "id": "FC-E1PH-109",
@@ -10239,10 +10495,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "flip",
     "chunk": "G1 Phonics · L-Blends",
-    "back": "Sound it out by chunk (L-Blends) and spell it without looking!",
+    "back": "To turn something over quickly from one side to the other. (Phonics: fl- blend, -ip family)",
     "lang": "en-US",
     "speak": "flip",
-    "type": "word"
+    "type": "word",
+    "example": "Dad used a spatula to flip the golden pancake in the skillet."
   },
   {
     "id": "FC-E1PH-110",
@@ -10250,10 +10507,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "glad",
     "chunk": "G1 Phonics · L-Blends",
-    "back": "Sound it out by chunk (L-Blends) and spell it without looking!",
+    "back": "Pleased, joyful, and thankful about something good. (Phonics: gl- blend, -ad family)",
     "lang": "en-US",
     "speak": "glad",
-    "type": "word"
+    "type": "word",
+    "example": "I am so glad you came over to build puzzles with me."
   },
   {
     "id": "FC-E1PH-111",
@@ -10261,10 +10519,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "glass",
     "chunk": "G1 Phonics · L-Blends",
-    "back": "Sound it out by chunk (L-Blends) and spell it without looking!",
+    "back": "A clear hard material in windows, or a see-through tumbler for cold drinks. (Phonics: gl- blend, short a)",
     "lang": "en-US",
     "speak": "glass",
-    "type": "word"
+    "type": "word",
+    "example": "She poured fresh orange juice into a tall clear glass."
   },
   {
     "id": "FC-E1PH-112",
@@ -10272,10 +10531,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "plan",
     "chunk": "G1 Phonics · L-Blends",
-    "back": "Sound it out by chunk (L-Blends) and spell it without looking!",
+    "back": "A careful idea worked out ahead of time for how to do something. (Phonics: pl- blend, -an family)",
     "lang": "en-US",
     "speak": "plan",
-    "type": "word"
+    "type": "word",
+    "example": "Our group made a smart plan before building our science bridge."
   },
   {
     "id": "FC-E1PH-113",
@@ -10283,10 +10543,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "plant",
     "chunk": "G1 Phonics · L-Blends",
-    "back": "Sound it out by chunk (L-Blends) and spell it without looking!",
+    "back": "A living green thing with roots, stems, and leaves growing in soil. (Phonics: pl- blend, -ant family)",
     "lang": "en-US",
     "speak": "plant",
-    "type": "word"
+    "type": "word",
+    "example": "We water the bean plant on our classroom windowsill twice a week."
   },
   {
     "id": "FC-E1PH-114",
@@ -10294,10 +10555,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "sled",
     "chunk": "G1 Phonics · L-Blends",
-    "back": "Sound it out by chunk (L-Blends) and spell it without looking!",
+    "back": "A low frame on smooth runners used for sliding down snowy hills. (Phonics: sl- blend, -ed family)",
     "lang": "en-US",
     "speak": "sled",
-    "type": "word"
+    "type": "word",
+    "example": "We zoomed down the snowy hill together on a wooden sled."
   },
   {
     "id": "FC-E1PH-115",
@@ -10305,10 +10567,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "slip",
     "chunk": "G1 Phonics · L-Blends",
-    "back": "Sound it out by chunk (L-Blends) and spell it without looking!",
+    "back": "To lose your footing and slide by accident on a slick surface. (Phonics: sl- blend, -ip family)",
     "lang": "en-US",
     "speak": "slip",
-    "type": "word"
+    "type": "word",
+    "example": "Walk slowly near the pool so you do not slip on the wet tiles."
   },
   {
     "id": "FC-E1PH-116",
@@ -10316,10 +10579,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "brick",
     "chunk": "G1 Phonics · R-Blends",
-    "back": "Sound it out by chunk (R-Blends) and spell it without looking!",
+    "back": "A hard rectangular block of baked clay used to build walls and houses. (Phonics: br- blend, -ick family)",
     "lang": "en-US",
     "speak": "brick",
-    "type": "word"
+    "type": "word",
+    "example": "The third little pig built a strong house out of red brick."
   },
   {
     "id": "FC-E1PH-117",
@@ -10327,10 +10591,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "crab",
     "chunk": "G1 Phonics · R-Blends",
-    "back": "Sound it out by chunk (R-Blends) and spell it without looking!",
+    "back": "A sea creature with a hard shell, eight legs, and two pinching claws. (Phonics: cr- blend, -ab family)",
     "lang": "en-US",
     "speak": "crab",
-    "type": "word"
+    "type": "word",
+    "example": "A little sand crab scurried sideways into a tide pool."
   },
   {
     "id": "FC-E1PH-118",
@@ -10338,10 +10603,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "drop",
     "chunk": "G1 Phonics · R-Blends",
-    "back": "Sound it out by chunk (R-Blends) and spell it without looking!",
+    "back": "A tiny round bead of liquid, or to let something fall from your hand. (Phonics: dr- blend, -op family)",
     "lang": "en-US",
     "speak": "drop",
-    "type": "word"
+    "type": "word",
+    "example": "Hold your plate with two hands so you do not drop your lunch."
   },
   {
     "id": "FC-E1PH-119",
@@ -10349,10 +10615,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "drum",
     "chunk": "G1 Phonics · R-Blends",
-    "back": "Sound it out by chunk (R-Blends) and spell it without looking!",
+    "back": "A round musical instrument that makes a beat when tapped with sticks or hands. (Phonics: dr- blend, -um family)",
     "lang": "en-US",
     "speak": "drum",
-    "type": "word"
+    "type": "word",
+    "example": "Noah tapped a steady marching beat on his snare drum."
   },
   {
     "id": "FC-E1PH-120",
@@ -10360,10 +10627,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "frog",
     "chunk": "G1 Phonics · R-Blends",
-    "back": "Sound it out by chunk (R-Blends) and spell it without looking!",
+    "back": "A smooth green amphibian with strong back legs for leaping near ponds. (Phonics: fr- blend, -og family)",
     "lang": "en-US",
     "speak": "frog",
-    "type": "word"
+    "type": "word",
+    "example": "A green frog leaped off the lily pad with a splash."
   },
   {
     "id": "FC-E1PH-121",
@@ -10371,10 +10639,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "grass",
     "chunk": "G1 Phonics · R-Blends",
-    "back": "Sound it out by chunk (R-Blends) and spell it without looking!",
+    "back": "Short green blades that grow closely together across lawns and fields. (Phonics: gr- blend, short a)",
     "lang": "en-US",
     "speak": "grass",
-    "type": "word"
+    "type": "word",
+    "example": "We spread a picnic blanket on the soft green grass."
   },
   {
     "id": "FC-E1PH-123",
@@ -10382,10 +10651,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "trip",
     "chunk": "G1 Phonics · R-Blends",
-    "back": "Sound it out by chunk (R-Blends) and spell it without looking!",
+    "back": "A journey or visit to another place, or to catch your foot and stumble. (Phonics: tr- blend, -ip family)",
     "lang": "en-US",
     "speak": "trip",
-    "type": "word"
+    "type": "word",
+    "example": "Our class took a field trip to the natural history museum."
   },
   {
     "id": "FC-E1PH-124",
@@ -10393,10 +10663,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "truck",
     "chunk": "G1 Phonics · R-Blends",
-    "back": "Sound it out by chunk (R-Blends) and spell it without looking!",
+    "back": "A large strong road vehicle built for hauling heavy loads. (Phonics: tr- blend, -uck family)",
     "lang": "en-US",
     "speak": "truck",
-    "type": "word"
+    "type": "word",
+    "example": "A bright red fire truck rolled past with flashing lights."
   },
   {
     "id": "FC-E1PH-125",
@@ -10404,10 +10675,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "stop",
     "chunk": "G1 Phonics · S-Blends",
-    "back": "Sound it out by chunk (S-Blends) and spell it without looking!",
+    "back": "To quit moving or come to a complete halt. (Phonics: st- blend, -op family)",
     "lang": "en-US",
     "speak": "stop",
-    "type": "word"
+    "type": "word",
+    "example": "Cars must come to a full stop when the traffic light turns red."
   },
   {
     "id": "FC-E1PH-126",
@@ -10415,10 +10687,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "star",
     "chunk": "G1 Phonics · S-Blends",
-    "back": "Sound it out by chunk (S-Blends) and spell it without looking!",
+    "back": "A distant glowing ball of gas that twinkles in the night sky, or a five-pointed shape. (Phonics: st- blend, -ar family)",
     "lang": "en-US",
     "speak": "star",
-    "type": "word"
+    "type": "word",
+    "example": "Look up tonight to spot the brightest star above the trees."
   },
   {
     "id": "FC-E1PH-127",
@@ -10426,10 +10699,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "step",
     "chunk": "G1 Phonics · S-Blends",
-    "back": "Sound it out by chunk (S-Blends) and spell it without looking!",
+    "back": "One movement of lifting your foot and putting it down, or one stair. (Phonics: st- blend, -ep family)",
     "lang": "en-US",
     "speak": "step",
-    "type": "word"
+    "type": "word",
+    "example": "Watch each step carefully as you carry books up the stairs."
   },
   {
     "id": "FC-E1PH-128",
@@ -10437,10 +10711,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "spin",
     "chunk": "G1 Phonics · S-Blends",
-    "back": "Sound it out by chunk (S-Blends) and spell it without looking!",
+    "back": "To twirl around and around rapidly in a circle. (Phonics: sp- blend, -in family)",
     "lang": "en-US",
     "speak": "spin",
-    "type": "word"
+    "type": "word",
+    "example": "The ice skater began to spin smoothly in the center of the rink."
   },
   {
     "id": "FC-E1PH-129",
@@ -10448,10 +10723,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "smile",
     "chunk": "G1 Phonics · S-Blends",
-    "back": "Sound it out by chunk (S-Blends) and spell it without looking!",
+    "back": "A happy expression when the corners of your mouth curve upward. (Phonics: sm- blend, -ile family)",
     "lang": "en-US",
     "speak": "smile",
-    "type": "word"
+    "type": "word",
+    "example": "Giving a friendly smile is an easy way to welcome a new classmate."
   },
   {
     "id": "FC-E1PH-130",
@@ -10459,10 +10735,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "snack",
     "chunk": "G1 Phonics · S-Blends",
-    "back": "Sound it out by chunk (S-Blends) and spell it without looking!",
+    "back": "A small light portion of food eaten between regular meals. (Phonics: sn- blend, -ack family)",
     "lang": "en-US",
     "speak": "snack",
-    "type": "word"
+    "type": "word",
+    "example": "Apple slices and cheese cubes make a healthy afternoon snack."
   },
   {
     "id": "FC-E1PH-131",
@@ -10470,10 +10747,11 @@
     "deck": "G1 Phonics Word Families",
     "front": "swim",
     "chunk": "G1 Phonics · S-Blends",
-    "back": "Sound it out by chunk (S-Blends) and spell it without looking!",
+    "back": "To move your body through water by kicking your legs and paddling your arms. (Phonics: sw- blend, -im family)",
     "lang": "en-US",
     "speak": "swim",
-    "type": "word"
+    "type": "word",
+    "example": "Colorful tropical fish swim around the coral reef."
   },
   {
     "id": "KP-EN-001",

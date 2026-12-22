@@ -1,4 +1,4 @@
-const CACHE_NAME = 'austin-fc-pwa-v10';
+const CACHE_NAME = 'austin-fc-pwa-v11';
 const ASSETS = [
   './',
   './index.html',
@@ -41,6 +41,9 @@ self.addEventListener('fetch', event => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() =>
+        caches.match(event.request, { ignoreSearch: true })
+          .then(hit => hit || (event.request.mode === 'navigate' ? caches.match('./index.html') : undefined))
+      )
   );
 });

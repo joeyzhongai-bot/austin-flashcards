@@ -646,6 +646,8 @@
     const hasFilter = state.type !== 'ALL' || state.deck !== 'ALL' || state.status !== 'all' || Boolean(state.query.trim()) || state.shuffled;
     $('toggleFilterBtn').classList.toggle('has-filter', hasFilter);
     $('flashActions').style.display = state.mode === 'flashcard' ? 'grid' : 'none';
+    $('prevBtn').style.visibility = quest.active ? 'hidden' : 'visible';
+    $('nextBtn').style.visibility = quest.active ? 'hidden' : 'visible';
     updateSpeedBtn();
   }
 
@@ -704,10 +706,17 @@
     }
   }
 
+  const BARE_PHONICS_GRAPHEMES = new Set([
+    'ar', 'or', 'er', 'ir', 'ur', 'igh', 'ai', 'ay', 'ee', 'ea', 'oa', 'ow',
+    'oo', 'ou', 'oi', 'oy', 'ew', 'au', 'aw', 'augh', 'ch', 'sh', 'th', 'wh', 'ph',
+    'ck', 'ng', 'nk', 'tch', 'dge', 'kn', 'wr', 'gn', 'mb', 'ey', 'ie', 'ue', 'ui', 'qu'
+  ]);
+
   function isSpellable(c) {
     if (!c || c.subject === 'Chinese' || c.type !== 'word') return false;
     const f = (c.front || '').trim();
     if (!f || f.length > 22) return false;
+    if (c.deck && c.deck.startsWith('G2 Phonics ·') && BARE_PHONICS_GRAPHEMES.has(f.toLowerCase())) return false;
     if (!/^[A-Za-z][A-Za-z'\- ]*[A-Za-z]$/.test(f) && !/^[A-Za-z]$/.test(f)) return false;
     if (f.split(/\s+/).length > 2) return false;
     if (/\bvs\b/i.test(f)) return false;
@@ -1217,17 +1226,27 @@
   }
 
   // --- QUIZ MODE ---
+  function formatQuizOptionText(c) {
+    const raw = c.back || '';
+    if (c.subject === 'Chinese' && /^[\u4e00-\u9fff]{1,4}$/.test((c.front || '').trim())) {
+      return maskChineseTarget(raw, c.front.trim());
+    }
+    return raw;
+  }
+
   function buildDistractors(card) {
     const subjList = deckCache[card.subject] || currentCards;
-    const sameType = subjList.filter(c => c.id !== card.id && c.type === card.type && c.back && c.back !== card.back);
-    const sameSubj = subjList.filter(c => c.id !== card.id && c.back && c.back !== card.back);
+    const targetOpt = formatQuizOptionText(card);
+    const sameType = subjList.filter(c => c.id !== card.id && c.type === card.type && c.back);
+    const sameSubj = subjList.filter(c => c.id !== card.id && c.back);
     const src = sameType.length >= 3 ? sameType : sameSubj;
-    const seen = new Set([card.back]);
+    const seen = new Set([targetOpt]);
     const out = [];
     for (const c of shuffleArray(src)) {
-      if (!seen.has(c.back)) {
-        seen.add(c.back);
-        out.push(c.back);
+      const txt = formatQuizOptionText(c);
+      if (txt && !seen.has(txt)) {
+        seen.add(txt);
+        out.push(txt);
         if (out.length === 3) break;
       }
     }
@@ -1254,7 +1273,7 @@
     $('quizChunk').style.display = (card.chunk || card.deck) ? 'inline-block' : 'none';
 
     const options = shuffleArray([
-      { text: card.back, correct: true },
+      { text: formatQuizOptionText(card), correct: true },
       ...buildDistractors(card).map(t => ({ text: t, correct: false }))
     ]);
 
@@ -1313,8 +1332,30 @@
   // --- SPELLING MODE ---
   function maskWordInText(text, word) {
     if (!text || !word) return text || '';
-    const esc = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return text.replace(new RegExp(`\\b${esc}\\b`, 'gi'), '____');
+    const w = word.trim();
+    const esc = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    let out = text;
+    if (w.length >= 4 && !/\s/.test(w)) {
+      // Mask compounds, plurals & inflections containing the word (e.g. polygons, volcanoes, kingdom, alive)
+      out = out.replace(new RegExp(`\\b[A-Za-z']*${esc}[A-Za-z']*\\b`, 'gi'), '____');
+      // Drop-e stem (e.g. bake -> baking, parachute -> parachuting, classify -> classified)
+      if (/e$/i.test(w) && w.length >= 4) {
+        const stem = w.slice(0, -1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        out = out.replace(new RegExp(`\\b${stem}(?:ing|ed|er|ers|est|able)\\b`, 'gi'), '____');
+      }
+      if (/y$/i.test(w) && w.length >= 4) {
+        const ystem = w.slice(0, -1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        out = out.replace(new RegExp(`\\b${ystem}(?:ies|ied|ier|iest|ily)\\b`, 'gi'), '____');
+      }
+    } else if (/\s/.test(w)) {
+      // Multi-word phrase (e.g. "primary source" -> also mask "primary sources")
+      out = out.replace(new RegExp(`\\b${esc}(?:s|es)?\\b`, 'gi'), '____');
+    } else if (w.length === 3) {
+      out = out.replace(new RegExp(`\\b${esc}(?:s|es|ed|ing|er|est)?\\b`, 'gi'), '____');
+    } else {
+      out = out.replace(new RegExp(`\\b${esc}\\b`, 'gi'), '____');
+    }
+    return out;
   }
 
   function renderSpellSlots(word, peek) {
@@ -1466,7 +1507,7 @@
     return { pinyin: pinyin || '听音默写', clue: clues.join('  ｜  ') };
   }
 
-  function setupTzgCanvas(charCount) {
+  function setupTzgCanvas(charCount, preserveStrokes) {
     tzgCells = Math.max(1, Math.min(4, charCount));
     const maxW = Math.min(window.innerWidth - 76, 520);
     tzgCellPx = Math.min(tzgCells === 1 ? 156 : tzgCells === 2 ? 132 : 108, Math.floor(maxW / tzgCells));
@@ -1478,8 +1519,10 @@
     canvas.style.height = cssH + 'px';
     canvas.width = Math.round(cssW * dpr);
     canvas.height = Math.round(cssH * dpr);
-    tzgStrokes = [];
-    tzgCurrent = null;
+    if (!preserveStrokes) {
+      tzgStrokes = [];
+      tzgCurrent = null;
+    }
     redrawTzgCanvas();
   }
 
@@ -1517,7 +1560,7 @@
       ctx.stroke();
     }
 
-    // Draw handwriting strokes
+    // Draw handwriting strokes (normalized [0..1] coordinates so iPad rotation preserves ink!)
     ctx.setLineDash([]);
     ctx.strokeStyle = '#1e293b';
     ctx.lineWidth = 4.6;
@@ -1527,9 +1570,9 @@
     for (const stroke of all) {
       if (!stroke.length) continue;
       ctx.beginPath();
-      ctx.moveTo(stroke[0].x, stroke[0].y);
-      for (let i = 1; i < stroke.length; i++) ctx.lineTo(stroke[i].x, stroke[i].y);
-      if (stroke.length === 1) ctx.lineTo(stroke[0].x + 0.1, stroke[0].y + 0.1);
+      ctx.moveTo(stroke[0].nx * w, stroke[0].ny * h);
+      for (let i = 1; i < stroke.length; i++) ctx.lineTo(stroke[i].nx * w, stroke[i].ny * h);
+      if (stroke.length === 1) ctx.lineTo(stroke[0].nx * w + 0.1, stroke[0].ny * h + 0.1);
       ctx.stroke();
     }
     ctx.restore();
@@ -1539,7 +1582,9 @@
     const canvas = $('tzgCanvas');
     const getPt = e => {
       const r = canvas.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top };
+      const w = Math.max(1, r.width);
+      const h = Math.max(1, r.height);
+      return { nx: (e.clientX - r.left) / w, ny: (e.clientY - r.top) / h };
     };
     canvas.addEventListener('pointerdown', e => {
       e.preventDefault();
@@ -1563,6 +1608,12 @@
     };
     canvas.addEventListener('pointerup', finishStroke);
     canvas.addEventListener('pointercancel', finishStroke);
+
+    window.addEventListener('resize', () => {
+      if (state.view === 'study' && state.mode === 'zhdict' && filtered[state.index]) {
+        setupTzgCanvas((filtered[state.index].front || '').trim().length, true);
+      }
+    });
   }
 
   function renderZhDictCard(card) {
