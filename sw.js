@@ -1,4 +1,4 @@
-const CACHE_NAME = 'austin-fc-pwa-v13';
+const CACHE_NAME = 'austin-fc-pwa-v14';
 const ASSETS = [
   './',
   './index.html',
@@ -18,7 +18,9 @@ const ASSETS = [
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS.map(path =>
+      new Request(new URL(path, self.registration.scope), { cache: 'reload' })
+    ))).then(() => self.skipWaiting())
   );
 });
 
@@ -31,19 +33,17 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith(
-    fetch(event.request)
-      .then(res => {
-        if (res && res.ok && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-        }
-        return res;
-      })
-      .catch(() =>
-        caches.match(event.request, { ignoreSearch: true })
-          .then(hit => hit || (event.request.mode === 'navigate' ? caches.match('./index.html') : undefined))
-      )
-  );
+  const req = event.request;
+  if (req.method !== 'GET' || !req.url.startsWith(self.registration.scope)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(req, { ignoreSearch: true });
+    if (cached) return cached;
+    try {
+      return await fetch(req);
+    } catch (e) {
+      if (req.mode === 'navigate') return (await cache.match('./index.html')) || Response.error();
+      return Response.error();
+    }
+  })());
 });

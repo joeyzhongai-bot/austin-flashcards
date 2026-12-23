@@ -173,13 +173,13 @@
     "deck": "Science Units 1–6 Glossary",
     "front": "Food Chain Arrow Rule (A → B)",
     "chunk": "Unit 5: Ecosystems & Energy",
-    "back": "Sun → Producer (plant) → Herbivore/Prey → Carnivore/Predator. Arrows ALWAYS point where energy goes (into the mouth of the eater!).",
+    "back": "A → B means that energy moves from A to B.",
     "lang": "en-US",
     "speak": "food chain energy arrow",
     "type": "word",
-    "explain": "A food chain is an energy map showing how sunlight energy passes from one living thing to the next. Every food chain begins with the Sun giving energy to a green plant (producer), and every arrow points in the exact direction the energy moves—into the mouth of whatever eats it!",
-    "example": "In Sun → Grass → Rabbit → Fox, sunlight feeds the grass, the grass goes into the rabbit's tummy, and the rabbit's energy goes into the fox.",
-    "tip": "Arrow trick: Think of the arrow `→` as 'goes INTO the mouth of'! Never point an arrow backwards from fox to rabbit!"
+    "explain": "A plant uses sunlight to make food. When a rabbit eats a plant, some of the energy stored in the plant passes to the rabbit.",
+    "example": "Sun → Grass → Rabbit → Fox. The rabbit eats the grass, so the arrow points from the grass to the rabbit.",
+    "tip": "Read each arrow as “gives energy to.”"
   },
   {
     "id": "FC-S-14",
@@ -1047,7 +1047,7 @@
     "type": "word",
     "explain": "A food chain traces the exact pathway of energy moving from the Sun into plants and then from animal to animal as each living thing eats. Green plants are producers (making food from sunlight), and animals are consumers (eating plants or other animals).",
     "example": "Sun → Pond Algae → Small Minnow → Big Bass → Heron shows energy traveling step by step through a lake food chain.",
-    "tip": "If one link in a food chain disappears (like grass dying in a drought), the animals above it lose food too! Always check arrows point INTO the eater."
+    "tip": "If grass dries up in a drought, what happens to the rabbits that eat it?"
   },
   {
     "id": "FC-SV-060",
@@ -1809,7 +1809,7 @@
     "speak": "Food Chain Flow & Arrow Rule",
     "explain": "A food chain is a map showing how energy flows from one living thing to the next inside an ecosystem. Almost every food chain begins with the Sun, whose light energy powers a producer—a green plant that makes its own food—followed by consumers that get energy by eating plants or other animals. Here is the #1 Grade-2 exam rule to watch: every arrow MUST point FROM the organism being eaten INTO the eater, because the arrow shows the direction energy travels (\"gives energy to\"), NOT \"who eats whom\" backwards!",
     "example": "In Sun → Acorn (Oak Tree) → Squirrel → Hawk, the oak tree is the producer, and both the squirrel and hawk are consumers.",
-    "tip": "Check 2 rules on every food chain drawing: 1) Does it start with SUN → PLANT? 2) Do all arrows point INTO the eater's mouth?",
+    "tip": "Follow the energy. In Grass → Rabbit, which living thing gets energy from the other?",
     "practice": "Q1: A student draws this food chain: \"Snake → Mouse → Grass → Sun\". Find TWO mistakes and rewrite the food chain correctly!\nAnswer: Mistake 1: It starts with the snake instead of the Sun and plant. Mistake 2: All the arrows point backward! Correct food chain: Sun → Grass → Mouse → Snake. Arrows always show the direction energy flows—from what gets eaten to what eats it.\nQ2: In the ocean food chain \"Sun → Kelp → Sea Urchin → Sea Otter\", name the producer and 2 consumers. If all sea otters disappeared, what would happen to the sea urchins at first?\nAnswer: Producer: Kelp. Consumers: Sea Urchin and Sea Otter. If all sea otters disappeared, sea urchins would lose their predator, so the sea urchin population would quickly grow at first (and could soon eat too much of the kelp!)."
   },
   {
@@ -1982,11 +1982,11 @@
     "subject": "Science",
     "type": "trap",
     "deck": "Science · Exam Traps & Real Errors",
-    "front": "True/False Fix: \"The food protects the outside of a seed.\" (Wrote seedling)",
+    "front": "True/False Fix: \"The food protects the outside of a seed.\"",
     "chunk": "S-01 · Past Exam (seed coat vs. seedling)",
     "back": "seed coat — Outer seed coat protects the seed; stored food feeds the embryo; seedling is the young plant growing leaves above soil!",
     "lang": "en-US",
-    "speak": "True/False Fix: \"The food protects the outside of a seed.\" (Wrote seedling)",
+    "speak": "True/False Fix: \"The food protects the outside of a seed.\"",
     "explain": "Every seed has 3 distinct parts, and exam True/False questions love swapping their jobs! The outer seed coat acts like armor protecting the outside, stored food inside feeds the baby embryo, and a seedling is NOT a seed part at all—it's the young plant that grows up above the soil later.",
     "example": "Peel a soaked bean: the outer skin you peel off is the seed coat (protection), the chunky white halves are stored food (lunchbox), and a week later the green leafy sprout above dirt is the seedling.",
     "tip": "Trap buster: Outside protection = wear a COAT → SEED COAT! Only pick 'seedling' when the sentence talks about a young plant growing leaves above soil."
@@ -2108,14 +2108,14 @@
     "subject": "Science",
     "type": "trap",
     "deck": "Science · Exam Traps & Real Errors",
-    "front": "In Sun → Grass → Rabbit → Fox, what do the arrows show, and what starts EVERY food chain?",
+    "front": "Sun → Grass → Rabbit → Fox. What do the arrows show? Where does the energy in this chain come from?",
     "chunk": "S-10 · Exam Trap (Unit 5 Food Chain Arrow Direction)",
-    "back": "Direction energy flows (into the eater's mouth!); the Sun — Never draw arrows pointing from fox to rabbit!",
+    "back": "The arrows show where energy goes. The Sun supplies the energy in this chain.",
     "lang": "en-US",
-    "speak": "In Sun → Grass → Rabbit → Fox, what do the arrows show, and what starts EVERY food chain?",
-    "explain": "Students often draw food-chain arrows backwards because they think 'fox eats rabbit' means pointing from fox to rabbit—NO! Food-chain arrows show ENERGY FLOW, always starting from the Sun and pointing FROM the food INTO the mouth of the eater.",
-    "example": "In Sun → Grass → Rabbit → Fox, sunlight energy flows into grass, grass energy flows into the rabbit's belly, and rabbit energy flows into the fox!",
-    "tip": "Read every `→` arrow out loud as 'gives energy to' or 'goes into the mouth of'! Ask Austin: In 'Grass ___ Rabbit', which way does the arrow point?"
+    "speak": "Sun → Grass → Rabbit → Fox. What do the arrows show? Where does the energy in this chain come from?",
+    "explain": "Grass uses sunlight to make food. A rabbit gets energy by eating the grass. A fox gets energy by eating the rabbit.",
+    "example": "Grass → Rabbit means that energy moves from the grass to the rabbit.",
+    "tip": "Read each arrow as “gives energy to.” Which way would you draw the arrow between a mouse and an owl that eats it?"
   },
   {
     "id": "TR-S-11",

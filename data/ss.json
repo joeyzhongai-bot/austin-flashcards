@@ -19,13 +19,13 @@
     "deck": "Social Studies Full Semester",
     "front": "artifact & oral history",
     "chunk": "Studying the Past",
-    "back": "Artifact = an object made or used by people in the PAST (1950 letter, old watch — NOT brand-new iPad!). Oral history = elders' memories told out loud.",
+    "back": "An artifact is an object people made or used. Oral history is a spoken account of what someone remembers.",
     "lang": "en-US",
     "speak": "artifact, oral history",
     "type": "word",
-    "explain": "We learn about life long ago in two special ways: by holding real old things and by listening to older people's stories. An artifact is a physical object made or used by people in the past, while oral history is memories shared out loud by elders.",
+    "explain": "A lunchbox can tell us what a child carried to school. An interview can tell us how that child felt on the first day.",
     "example": "Grandma's tin lunchbox from 1965 is an artifact you can touch. When Grandma sits on the sofa and tells Austin what games she played at recess, that spoken story is oral history.",
-    "tip": "Watch the 'brand-new' trap! A phone or sneakers bought yesterday are NOT artifacts because they are not from the past. Remember: 'Oral' means spoken with your mouth."
+    "tip": "Ask a family member about an object they used at school. What does their story add?"
   },
   {
     "id": "FC-SS-03",
@@ -411,13 +411,13 @@
     "deck": "SS History & Communities",
     "front": "artifact",
     "chunk": "Savvas myWorld G2 Term",
-    "back": "A physical object made or used by people in the past (old 1950 letter, antique pocket watch, childhood teddy bear — NOT brand-new sunglasses!).",
+    "back": "An object people made or used that gives us clues about their lives.",
     "lang": "en-US",
-    "speak": "artifact. A physical object made or used by people in the past (old 1950 letter, antique pocket watch, childhood teddy bear — NOT brand-new sunglasses!).",
+    "speak": "artifact. An object people made or used that gives us clues about their lives.",
     "type": "word",
     "explain": "An artifact is a real physical object made or used by people in the past that gives us clues about how they lived. Even small everyday items—like an old clay bowl, a vintage coin, or Grandpa's pocket watch—can be artifacts.",
     "example": "A 1920 silver pocket watch, an ancient clay pot from a museum, and Grandpa's worn wooden toy train from 1960 are all artifacts.",
-    "tip": "Two-part test for an artifact: (1) Can you touch it? (2) Was it made/used in the PAST? A brand-new toy bought today fails test #2! Ask Austin: Is a dinosaur fossil an artifact? (No—people didn't make or use it!)"
+    "tip": "Look at an old lunchbox. What can you learn about the person who used it?"
   },
   {
     "id": "FC-SSV-15",
@@ -1268,14 +1268,14 @@
     "subject": "SS",
     "type": "trap",
     "deck": "SS · Exam Traps & Real Errors",
-    "front": "Which is NOT an artifact: a 1920 pocket watch, a 1950 letter, or Mom's brand-new iPad bought yesterday?",
-    "chunk": "SS-04 · Exam Trap (artifact Past-Object Rule)",
-    "back": "Mom's brand-new iPad — An artifact MUST be an object made or used by people in the past!",
+    "front": "Which object could NOT be an artifact from 1900–1950? A pocket watch made in 1920, a letter written in 1950, or a tablet made this year?",
+    "chunk": "SS-04 · Dating artifacts",
+    "back": "The tablet. It was made after 1950.",
     "lang": "en-US",
-    "speak": "Which is NOT an artifact: a 1920 pocket watch, a 1950 letter, or Mom's brand-new iPad bought yesterday?",
-    "explain": "Students sometimes think ANY physical object is an artifact, but that misses half the rule! An artifact must be made or used by people IN THE PAST—so a brand-new iPad bought yesterday fails the 'past' test.",
-    "example": "1920 pocket watch = YES (old object). 1950 letter = YES (old object). Mom's brand-new iPad bought yesterday = NO (too new—not from the past!).",
-    "tip": "Watch for 'NOT' in exam questions—circle the word 'NOT' so you pick the odd one out! Ask Austin: Could today's iPad become an artifact 100 years from now? (Yes, once it's from the past!)"
+    "speak": "Which object could NOT be an artifact from 1900–1950? A pocket watch made in 1920, a letter written in 1950, or a tablet made this year?",
+    "explain": "An object can give us clues about the time when people made or used it. Compare the date of each object with the years in the question.",
+    "example": "A letter written in 1950 can show how people shared news then. A new tablet can show how people share news today.",
+    "tip": "Check both ends of the date range. Would a watch made in 1960 fit?"
   },
   {
     "id": "TR-SS-05",

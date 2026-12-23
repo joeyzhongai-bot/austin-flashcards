@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Flashcards">
-<meta name="theme-color" content="#f5f7fb">
+<meta name="theme-color" content="#f6f8fc">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="stylesheet" href="./styles.css">
@@ -14,6 +14,7 @@
 </head>
 <body>
 <div class="shell">
+  <div id="saveWarning" role="alert" hidden>Progress may not be saved. Export a backup from Home before closing.</div>
   <!-- HOME VIEW (PURE ENGLISH, CLEAN & CALM) -->
   <div id="homeView">
     <div class="topbar">
@@ -50,7 +51,7 @@
           <div class="plan-desc">Listen &amp; spell vocab</div>
         </button>
         <button class="plan-step" id="planStep2" type="button">
-          <div class="plan-step-top"><span class="plan-num">2 · ~10m</span><span class="plan-chk" id="planChk2">15 chars</span></div>
+          <div class="plan-step-top"><span class="plan-num">2 · ~10m</span><span class="plan-chk" id="planChk2">15 items</span></div>
           <div class="plan-name">✍️ 语文字词</div>
           <div class="plan-desc">Pinyin → 田字格默写</div>
         </button>
@@ -62,13 +63,13 @@
         <button class="plan-step" id="planStep4" type="button">
           <div class="plan-step-top"><span class="plan-num">4 · ~8m</span><span class="plan-chk" id="planChk4">20 cards</span></div>
           <div class="plan-name">⚠️ Traps &amp; Due</div>
-          <div class="plan-desc">Exam traps &amp; missed</div>
+          <div class="plan-desc">Words, traps &amp; reviews</div>
         </button>
       </div>
 
       <div class="quest-actions">
-        <select class="quest-subj-select" id="questSubjectSelect" aria-label="Quest subject">
-          <option value="ALL">All 5 Subjects</option>
+        <select class="quest-subj-select" id="questSubjectSelect" aria-label="Subject for blocks 3 and 4">
+          <option value="ALL">Blocks 3–4 · All subjects</option>
           <option value="English">English</option>
           <option value="Chinese">Chinese · 语文</option>
           <option value="Math">Math</option>
@@ -83,7 +84,7 @@
 
     <div class="section-head">
       <span class="section-label">Subjects</span>
-      <span class="overall-inline" id="overallInline">0 / 2,391 mastered · 0 solid (Box 3+)</span>
+      <span class="overall-inline" id="overallInline">0 / 2,640 mastered · 0 solid (Box 3+)</span>
     </div>
 
     <div class="grid" id="subjectGrid"></div>
