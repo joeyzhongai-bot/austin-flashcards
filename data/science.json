@@ -2296,8 +2296,8 @@
     "back": "Match the useful material to a plant part. Paper can come from wood, cotton cloth from fibers around seeds, and orange juice from fruit.",
     "lang": "en-US",
     "speak": "Sort products by their plant source",
-    "practice": "Q1: Which two can come from trees, a wooden spoon, a metal can or paper?\nAnswer: The wooden spoon and paper can both come from wood.\nQ2: Sort cotton cloth, apple juice and a glass jar by whether they come from plants.\nAnswer: Cotton cloth and apple juice come from plants. A glass jar is made mainly from sand.",
-    "tip": "Try it without looking. Explain how you know, then check the answer."
+    "practice": "Q1: Which two can come from trees, a wooden spoon, a metal can or paper?\nAnswer: The wooden spoon and paper can both come from wood.\nQ2: Sort cotton cloth, apple juice and a glass jar by whether they come from plants.\nAnswer: Cotton cloth and apple juice come from plants. A glass jar is made mainly from sand.\nQ3: A friend says a chocolate bar comes from a factory. What plant supplies the cocoa?\nAnswer: The cacao tree. Its seeds are called cacao beans. The factory processes the beans to make cocoa.",
+    "tip": "Go one step beyond naming a product. Chocolate comes from cacao beans, the seeds of the cacao tree. Cotton for a shirt comes from fibers around cotton seeds."
   },
   {
     "id": "KP-LAB-004",

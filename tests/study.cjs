@@ -13,7 +13,7 @@ const cards = new Map(decks.flat().map(c => [c.id, c]));
 function checkContent() {
   const groups = new Map();
   for (const c of cards.values()) {
-    assert.ok(c.back.trim() && !/[（(]$/.test(c.back.trim()), 'Incomplete answer ' + c.id);
+    assert.ok(c.back.trim() && !/[（(\\]$/.test(c.back.trim()), 'Incomplete answer ' + c.id);
     if (c.subject !== 'Chinese') assert.doesNotMatch(JSON.stringify(c), /[\u4e00-\u9fff]/);
     if (c.type === 'concept') {
       const count = (c.practice.match(/^(?:Q|例题)\d+/gm) || []).length;
@@ -42,6 +42,7 @@ function checkContent() {
   assert.match(cards.get('FC-EHFW-136').back, /strength/i);
   assert.match(cards.get('KP-EWR-001').back, /eight detailed sentences.*three reasons/i);
   assert.match(cards.get('KP-SC-005').back, /Ask.*Imagine.*Plan.*Create.*Improve/);
+  assert.match(cards.get('FC-MV-018').back, /yard.*3 feet.*36 inches/);
   console.log('PASS card content, practice answer counts and ordered study sets');
 }
 
@@ -134,6 +135,7 @@ async function checkSchoolSets(page) {
       await select('二年级上 · 识字表', size, '蝌');
       for (let i = 0; i < 6; i++) await page.click('#nextBtn');
       assert.equal(await page.textContent('#frontText'), '活');
+      assert.equal(await page.textContent('#frontDeck'), '二年级上 · 识字表');
       await page.click('#goodBtn');
       await page.click('#undoBtn');
       assert.equal(await page.inputValue('#deckSelect'), '二年级上 · 识字表');

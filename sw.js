@@ -1,4 +1,4 @@
-const CACHE_NAME = 'austin-fc-pwa-v15';
+const CACHE_NAME = 'austin-fc-pwa-v15.1';
 const ASSETS = [
   './',
   './index.html',

@@ -962,6 +962,10 @@
     return card.deck === state.deck || card.sets?.[state.deck] > 0;
   }
 
+  function deckLabel(card) {
+    return card.sets?.[state.deck] ? state.deck : card.deck;
+  }
+
   function renderDecks() {
     const zh = isChineseUI();
     const sel = $('deckSelect');
@@ -1521,7 +1525,7 @@
     $('backSubject').className = 'badge ' + card.subject; $('backSubject').textContent = subjName;
     $('frontType').className = 'badge type-' + card.type; $('frontType').textContent = tLabel;
     $('backType').className = 'badge type-' + card.type; $('backType').textContent = tLabel;
-    $('frontDeck').textContent = card.deck || ''; $('backDeck').textContent = card.deck || '';
+    $('frontDeck').textContent = $('backDeck').textContent = deckLabel(card) || '';
 
     $('frontSrs').style.display = srsText ? 'inline-block' : 'none';
     $('frontSrs').textContent = srsText;
@@ -1753,7 +1757,7 @@
     const subjName = card.subject === 'SS' ? 'Social Studies' : card.subject;
     const srsText = getBoxLabel(card.id, false);
     $('spellSubject').className = 'badge ' + card.subject; $('spellSubject').textContent = subjName;
-    $('spellDeckBadge').textContent = maskWordInText(card.deck || 'Dictation', card.front);
+    $('spellDeckBadge').textContent = maskWordInText(deckLabel(card) || 'Dictation', card.front);
     $('spellSrs').style.display = srsText ? 'inline-block' : 'none';
     $('spellSrs').textContent = srsText;
     const letters = card.front.replace(/[^a-z]/gi, '').length;
@@ -1966,7 +1970,7 @@
     zhDictScored = false;
     $('zhDictWrap').style.display = 'flex';
     const srsText = getBoxLabel(card.id, true);
-    $('zhDictDeck').textContent = maskChineseTarget(card.deck || '写字表', card.front);
+    $('zhDictDeck').textContent = maskChineseTarget(deckLabel(card) || '写字表', card.front);
     $('zhDictChunk').textContent = maskChineseTarget(card.chunk, card.front);
     $('zhDictSrs').style.display = srsText ? 'inline-block' : 'none';
     $('zhDictSrs').textContent = srsText;

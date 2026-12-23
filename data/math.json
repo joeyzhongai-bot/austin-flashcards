@@ -530,9 +530,9 @@
     "deck": "Math Unit 3 Vocab",
     "front": "inch (in.) / foot (ft) / yard (yd)",
     "chunk": "Savvas enVision G2 Term",
-    "back": "Customary units: 1 ft = 12 in. \\",
+    "back": "1 foot = 12 inches. 1 yard = 3 feet = 36 inches. Write the units as in., ft and yd.",
     "lang": "en-US",
-    "speak": "inch (in.) / foot (ft) / yard (yd). Customary units: 1 ft = 12 in. \\",
+    "speak": "One foot is twelve inches. One yard is three feet, or thirty-six inches.",
     "type": "word",
     "explain": "Inch, foot, and yard are US customary length units ordered from smallest to largest: 12 inches make 1 foot, and 3 feet (36 inches) make 1 yard. Use inches for small objects, feet for medium heights, and yards for big distances like a soccer field.",
     "example": "Convert 2 feet and 7 inches to inches:\nStep 1: 2 ft = 12 + 12 = 24 in.\nStep 2: Add extra inches → 24 + 7 = 31 in.\nBenchmark check: 1 yd = 3 ft = 12 + 12 + 12 = 36 in.",
@@ -660,13 +660,13 @@
     "deck": "Math Unit 4 Vocab",
     "front": "angle / right angle",
     "chunk": "Savvas enVision G2 Term",
-    "back": "Corner inside a 2D shape; right angle = square corner (like the corner of paper).",
+    "back": "An angle is the opening between two sides that meet at a vertex. A right angle matches the square corner of a sheet of paper.",
     "lang": "en-US",
-    "speak": "angle / right angle. Corner inside a 2D shape; right angle = square corner (like the corner of paper).",
+    "speak": "Angle. Right angle.",
     "type": "word",
     "explain": "An angle is the opening formed where two sides meet inside a 2D shape. A right angle is a perfect square corner—like the corner of an index card or sheet of paper—often marked with a tiny square symbol.",
     "example": "• Square and Rectangle: 4 right angles each.\n• Rhombus (slanted diamond): 4 angles, usually 0 right angles.\n• Right triangle: 1 right angle + 2 smaller angles.",
-    "tip": "Paper-corner test: tuck the corner of a piece of paper into the shape's angle—if both edges match perfectly, it's a right angle! Ask Austin: How many right angles does a rectangle have?",
+    "tip": "Line up the corner of a piece of paper with each corner of a shape. Count all the angles, then count just the right angles.",
     "sets": {
       "G2 · Key vocabulary": 20
     }
@@ -1877,7 +1877,7 @@
     "back": "You may change the order or grouping of addends. To add 28 and 35, combine the tens and ones separately. 20 + 30 = 50 and 8 + 5 = 13. The sum is 63.",
     "lang": "en-US",
     "speak": "What can you move in an addition problem?",
-    "practice": "Q1: Regroup 18 + 7 + 2 to make a ten.\nAnswer: 18 + 2 + 7 = 20 + 7 = 27.\nQ2: Can you swap 28 and 35 in 35 − 28 and get the same result?\nAnswer: No. You can switch addends in addition. Subtraction depends on order.",
+    "practice": "Q1: Regroup 18 + 7 + 2 to make a ten.\nAnswer: 18 + 2 + 7 = 20 + 7 = 27.\nQ2: Can you swap 28 and 35 in 35 − 28 and get the same result?\nAnswer: No. You can switch addends in addition. Subtraction depends on order.\nQ3: Use 1, 2, 5 and 7 once each to make the smallest sum of two two-digit numbers. Why does it work?\nAnswer: 15 + 27 = 42. Put the two smallest digits in the tens places. Swapping the ones gives the same total, 17 + 25 = 42.",
     "tip": "Try it without looking. Explain how you know, then check the answer."
   },
   {
@@ -1890,7 +1890,7 @@
     "back": "Show 52 with five tens and two ones. Trade one ten for ten ones. Now you have four tens and twelve ones. Remove two tens and seven ones to get 25.",
     "lang": "en-US",
     "speak": "Show subtraction with blocks",
-    "practice": "Q1: Why does trading keep the total the same?\nAnswer: One ten is worth ten ones. Both models show 52.\nQ2: Use blocks to solve 61 − 34 and check.\nAnswer: Trade to get 5 tens and 11 ones. Remove 3 tens and 4 ones. 27 remain. Check with 27 + 34 = 61.",
+    "practice": "Q1: Why does trading keep the total the same?\nAnswer: One ten is worth ten ones. Both models show 52.\nQ2: Use blocks to solve 61 − 34 and check.\nAnswer: Trade to get 5 tens and 11 ones. Remove 3 tens and 4 ones. 27 remain. Check with 27 + 34 = 61.\nQ3: Use 1, 2, 5 and 7 once each to make the greatest difference between two two-digit numbers.\nAnswer: 75 − 12 = 63. Use the two largest digits for the largest possible first number and the other two for the smallest number.",
     "tip": "Try it without looking. Explain how you know, then check the answer."
   },
   {
@@ -1916,7 +1916,7 @@
     "back": "Choose a unit that fits the object. Measure from zero and use the closest mark for the requested unit. A length just short of 8 inches rounds to 8 inches.",
     "lang": "en-US",
     "speak": "Estimate and round to the nearest unit",
-    "practice": "Q1: A ribbon ends a little past 12 cm, closer to 12 than 13. What is its length to the nearest centimeter?\nAnswer: 12 cm.\nQ2: A table is 2 feet 10 inches long. Round to the nearest foot. Would you use yards or inches for a long playground?\nAnswer: 3 feet. It is only 2 inches from 3 feet. Yards work well for the playground.",
+    "practice": "Q1: A ribbon ends a little past 12 cm, closer to 12 than 13. What is its length to the nearest centimeter?\nAnswer: 12 cm.\nQ2: A table is 2 feet 10 inches long. Round to the nearest foot. Would you use yards or inches for a long playground?\nAnswer: 3 feet. It is only 2 inches from 3 feet. Yards work well for the playground.\nQ3: A red pen is longer than a blue pen. A green pen is longer than the red one. Put them in order from shortest to longest.\nAnswer: Blue, red, green. The red pen fits between the other two.",
     "tip": "Try it without looking. Explain how you know, then check the answer."
   },
   {
@@ -1929,7 +1929,7 @@
     "back": "For a pentagon, join five straight sides into one closed shape. For a cube, draw two matching squares, one slightly above and to the right of the other. Connect the matching corners.",
     "lang": "en-US",
     "speak": "Draw a polygon and a cube",
-    "practice": "Q1: Draw a six-sided polygon. What is its name and how many corners does it have?\nAnswer: A hexagon has six vertices. Check that the sides meet without crossing.\nQ2: How many edges did you draw for the cube?\nAnswer: Twelve. Each square has four, and you added four connecting edges.",
+    "practice": "Q1: Draw a six-sided polygon. What is its name and how many corners does it have?\nAnswer: A hexagon has six vertices. Check that the sides meet without crossing.\nQ2: How many edges did you draw for the cube?\nAnswer: Twelve. Each square has four, and you added four connecting edges.\nQ3: Draw a square. Mark every angle. Then check each angle against a paper corner. How many match?\nAnswer: All four. A square has four angles and they are all right angles.",
     "tip": "Try it without looking. Explain how you know, then check the answer."
   },
   {
