@@ -151,7 +151,10 @@
     "type": "word",
     "explain": "Curved 3D solids have curved surfaces that let them roll, so they have 0 straight edges. A cylinder has 2 flat circular bases, a cone has 1 flat circular base and 1 pointed vertex, and a sphere is curved all around.",
     "example": "Real-life matches:\n• Cylinder (soup can): 2 flat circles, 0 straight edges, 0 vertices.\n• Cone (party hat): 1 flat circle, 0 straight edges, 1 vertex.\n• Sphere (soccer ball): 0 flat surfaces, 0 straight edges, 0 vertices.",
-    "tip": "Watch the cone trap: kids often forget the cone has 1 vertex (the pointy tip) and 1 flat circle at the bottom! Ask Austin: Can a sphere stack without rolling away?"
+    "tip": "Watch the cone trap: kids often forget the cone has 1 vertex (the pointy tip) and 1 flat circle at the bottom! Ask Austin: Can a sphere stack without rolling away?",
+    "sets": {
+      "G2 · Key vocabulary": 28
+    }
   },
   {
     "id": "FC-M-12",
@@ -263,7 +266,10 @@
     "type": "word",
     "explain": "An equation is a complete math sentence with an equal sign (=) showing that both sides have the same value. When a test says 'Write an equation,' writing only the final answer number is incomplete and loses points.",
     "example": "Problem: Austin has 38 cards and gets 25 more.\n• Incomplete: 63 (just a number!)\n• Full equation: 38 + 25 = 63 (has numbers, +, and =).",
-    "tip": "Check for the 3 parts of an equation: left side, equal sign (=), and right side! Ask Austin: Is '14 + 6' an equation, or is something missing?"
+    "tip": "Check for the 3 parts of an equation: left side, equal sign (=), and right side! Ask Austin: Is '14 + 6' an equation, or is something missing?",
+    "sets": {
+      "G2 · Key vocabulary": 1
+    }
   },
   {
     "id": "FC-MV-002",
@@ -277,7 +283,10 @@
     "type": "word",
     "explain": "In an addition equation, the numbers you add together are called addends, and the total answer is called the sum. You can swap the order of the addends (like 6 + 9 or 9 + 6) and the sum always stays the same.",
     "example": "In 14 + 23 = 37:\n• Addends: 14 and 23\n• Sum: 37\nEven with 3 addends: 5 + 7 + 5 = 17 (addends are 5, 7, 5; sum is 17).",
-    "tip": "Memory trick: ADDends are the numbers you ADD; SUM sounds like 'some together' = total! Ask Austin: In 28 + 15 = 43, which number is the sum?"
+    "tip": "Memory trick: ADDends are the numbers you ADD; SUM sounds like 'some together' = total! Ask Austin: In 28 + 15 = 43, which number is the sum?",
+    "sets": {
+      "G2 · Key vocabulary": 2
+    }
   },
   {
     "id": "FC-MV-003",
@@ -291,7 +300,10 @@
     "type": "word",
     "explain": "The difference is the answer to a subtraction problem—it tells you how far apart two numbers are or how many are left. When comparing two amounts, subtract the smaller number from the bigger number to find the difference.",
     "example": "Find the difference between 72 and 19:\n72 - 19 → regroup 72 as 6 tens + 12 ones:\nOnes: 12 - 9 = 3 | Tens: 60 - 10 = 50\nDifference = 53 (check: 53 + 19 = 72).",
-    "tip": "Don't mix up SUM (addition) and DIFFERENCE (subtraction)! 'Find the difference' ALWAYS means subtract. Ask Austin: What is the difference between 50 and 18?"
+    "tip": "Don't mix up SUM (addition) and DIFFERENCE (subtraction)! 'Find the difference' ALWAYS means subtract. Ask Austin: What is the difference between 50 and 18?",
+    "sets": {
+      "G2 · Key vocabulary": 4
+    }
   },
   {
     "id": "FC-MV-004",
@@ -305,7 +317,10 @@
     "type": "word",
     "explain": "A doubles fact adds the exact same number to itself (like 7 + 7 = 14). A near doubles fact adds two neighbor numbers (1 apart), so you can start with the doubles fact you already know and add 1 or subtract 1.",
     "example": "Solve 7 + 8:\n• Way 1 (doubles + 1): 7 + 7 = 14, then 14 + 1 = 15.\n• Way 2 (doubles - 1): 8 + 8 = 16, then 16 - 1 = 15.",
-    "tip": "Drill doubles 1+1 through 10+10 until they are instant—they unlock near doubles in 1 second! Ask Austin: Use doubles to solve 8 + 9 fast!"
+    "tip": "Drill doubles 1+1 through 10+10 until they are instant—they unlock near doubles in 1 second! Ask Austin: Use doubles to solve 8 + 9 fast!",
+    "sets": {
+      "G2 · Key vocabulary": 3
+    }
   },
   {
     "id": "FC-MV-005",
@@ -319,7 +334,10 @@
     "type": "word",
     "explain": "Digits are the ten symbols 0 through 9 used to build every number. In a 2-digit number, the left digit tells how many tens (groups of 10) and the right digit tells how many ones (single cubes).",
     "example": "Look at 64:\n• Digits used: 6 and 4.\n• 6 is in the tens place → 6 tens = 60.\n• 4 is in the ones place → 4 ones = 4.\nTotal: 60 + 4 = 64.",
-    "tip": "Watch out for reversed wording like '4 ones and 6 tens'—always put TENS on the left and ONES on the right → 64! Ask Austin: What number has 7 ones and 5 tens?"
+    "tip": "Watch out for reversed wording like '4 ones and 6 tens'—always put TENS on the left and ONES on the right → 64! Ask Austin: What number has 7 ones and 5 tens?",
+    "sets": {
+      "G2 · Key vocabulary": 6
+    }
   },
   {
     "id": "FC-MV-006",
@@ -347,7 +365,10 @@
     "type": "word",
     "explain": "Break apart (partial sums) splits each number into tens and ones so you can add the tens together, add the ones together, and then combine those two partial sums. It works because place values add cleanly without losing track of carries.",
     "example": "Solve 47 + 36 with partial sums:\nStep 1: Add tens → 40 + 30 = 70.\nStep 2: Add ones → 7 + 6 = 13.\nStep 3: Combine → 70 + 13 = 83.",
-    "tip": "Watch step 3 carefully: if the ones sum is 10 or more (like 13), remember to add the extra ten to the tens! Ask Austin: Use break apart to solve 58 + 24."
+    "tip": "Watch step 3 carefully: if the ones sum is 10 or more (like 13), remember to add the extra ten to the tens! Ask Austin: Use break apart to solve 58 + 24.",
+    "sets": {
+      "G2 · Key vocabulary": 8
+    }
   },
   {
     "id": "FC-MV-008",
@@ -361,21 +382,26 @@
     "type": "word",
     "explain": "Compensation in addition borrows a small piece from one addend to turn the other addend into a friendly ten (ending in 0). Because you add and subtract the exact same amount, the total sum stays unchanged.",
     "example": "Solve 38 + 25:\nStep 1: 38 needs 2 to reach 40, so +2 to 38 and -2 from 25.\nStep 2: (38 + 2) + (25 - 2) = 40 + 23 = 63.",
-    "tip": "Look for numbers ending in 8 or 9 (like 38 or 49)—they only need +2 or +1 to become an easy ten! Ask Austin: How would you shift 49 + 26 using compensation?"
+    "tip": "Look for numbers ending in 8 or 9 (like 38 or 49)—they only need +2 or +1 to become an easy ten! Ask Austin: How would you shift 49 + 26 using compensation?",
+    "sets": {
+      "G2 · Key vocabulary": 9
+    }
   },
   {
     "id": "FC-MV-009",
     "subject": "Math",
+    "type": "word",
     "deck": "Math Units 1 & 2 Vocab",
     "front": "compatible numbers",
     "chunk": "Savvas enVision G2 Term",
-    "back": "Numbers that are easy to add or subtract mentally (ending in 0 or 5).",
+    "back": "Numbers that are easy to use together in your head, such as 27 and 13.",
     "lang": "en-US",
-    "speak": "compatible numbers. Numbers that are easy to add or subtract mentally (ending in 0 or 5).",
-    "type": "word",
-    "explain": "Compatible numbers are friendly pairs of numbers that fit together smoothly in your head, usually because they end in 0 or 5 or add up to a ten. When adding 3 or more numbers, pairing compatible numbers first prevents silly errors.",
-    "example": "Solve 27 + 34 + 13:\nStep 1: Spot compatible ones → 7 + 3 = 10, so pair 27 + 13 = 40!\nStep 2: Add the remaining number → 40 + 34 = 74.",
-    "tip": "Scan the ones digits first for 'make-10 buddies' (1&9, 2&8, 3&7, 4&6, 5&5) before adding left to right! Ask Austin: Which two numbers should you add first in 16 + 25 + 14?"
+    "speak": "compatible numbers",
+    "tip": "Look for pairs that make a ten.",
+    "example": "27 + 34 + 13 = 40 + 34 = 74.",
+    "sets": {
+      "G2 · Key vocabulary": 10
+    }
   },
   {
     "id": "FC-MV-010",
@@ -389,7 +415,10 @@
     "type": "word",
     "explain": "An open number line is a blank line with no pre-printed ticks, so you write your starting number and draw your own jumps of tens and ones. Jump RIGHT to add (+) and jump LEFT to subtract (-), labeling every jump on top and every landing spot underneath.",
     "example": "Solve 47 + 25 on an open number line:\nStart at 47 → jump +10 to 57 → jump +10 to 67 → jump +3 to 70 → jump +2 to 72.\nCheck jumps: 10 + 10 + 3 + 2 = 25. Answer: 72!",
-    "tip": "Always add up your jump labels on top at the end to make sure you jumped the exact right amount! Ask Austin: On an open number line, what jumps would you draw for 64 - 23?"
+    "tip": "Always add up your jump labels on top at the end to make sure you jumped the exact right amount! Ask Austin: On an open number line, what jumps would you draw for 64 - 23?",
+    "sets": {
+      "G2 · Key vocabulary": 7
+    }
   },
   {
     "id": "FC-MV-011",
@@ -417,7 +446,10 @@
     "type": "word",
     "explain": "A bar diagram (part-part-whole model) turns a word problem into a clear picture: the long bar on top shows the WHOLE (total), and the smaller boxes underneath show the PARTS. If you know the parts, ADD to find the whole; if you know the whole and one part, SUBTRACT to find the missing part.",
     "example": "Problem: Austin has 42 stickers. 18 are soccer stickers and the rest are Pokémon stickers.\n• Whole (top bar) = 42 | Part 1 = 18 | Part 2 = ?\n• Equation: 42 - 18 = 24 Pokémon stickers.",
-    "tip": "Draw the bar diagram BEFORE picking + or - so you never guess from a single keyword! Ask Austin: If the top bar is '?' and the two bottom parts are 29 and 15, should you add or subtract?"
+    "tip": "Draw the bar diagram BEFORE picking + or - so you never guess from a single keyword! Ask Austin: If the top bar is '?' and the two bottom parts are 29 and 15, should you add or subtract?",
+    "sets": {
+      "G2 · Key vocabulary": 5
+    }
   },
   {
     "id": "FC-MV-013",
@@ -487,7 +519,10 @@
     "type": "word",
     "explain": "An estimate is a smart, close guess you make BEFORE measuring or calculating, using real-world benchmarks you already know. When a question says 'about how long,' it is asking for a reasonable estimate rather than an exact ruler measurement.",
     "example": "Estimate the length of a crayon:\n• 1 inch ≈ a paperclip; a crayon fits about 3 to 4 paperclips.\n• Best estimate: about 3 in. (or about 8 cm)—NOT 3 ft (way too long!).",
-    "tip": "Always check the UNIT when choosing an estimate—a strawberry is about 4 cm, NEVER 4 meters! Ask Austin: Is a classroom door about 2 cm, 2 in., or 2 m tall?"
+    "tip": "Always check the UNIT when choosing an estimate—a strawberry is about 4 cm, NEVER 4 meters! Ask Austin: Is a classroom door about 2 cm, 2 in., or 2 m tall?",
+    "sets": {
+      "G2 · Key vocabulary": 11
+    }
   },
   {
     "id": "FC-MV-018",
@@ -501,7 +536,10 @@
     "type": "word",
     "explain": "Inch, foot, and yard are US customary length units ordered from smallest to largest: 12 inches make 1 foot, and 3 feet (36 inches) make 1 yard. Use inches for small objects, feet for medium heights, and yards for big distances like a soccer field.",
     "example": "Convert 2 feet and 7 inches to inches:\nStep 1: 2 ft = 12 + 12 = 24 in.\nStep 2: Add extra inches → 24 + 7 = 31 in.\nBenchmark check: 1 yd = 3 ft = 12 + 12 + 12 = 36 in.",
-    "tip": "Write out each 12 on paper (12 + 12 + ...) and count how many feet you wrote so you never add an extra 12 by mistake! Ask Austin: How many inches equal 1 foot and 6 inches?"
+    "tip": "Write out each 12 on paper (12 + 12 + ...) and count how many feet you wrote so you never add an extra 12 by mistake! Ask Austin: How many inches equal 1 foot and 6 inches?",
+    "sets": {
+      "G2 · Key vocabulary": 12
+    }
   },
   {
     "id": "FC-MV-019",
@@ -515,7 +553,10 @@
     "type": "word",
     "explain": "Centimeter (cm) and meter (m) are metric length units based on 100: there are exactly 100 centimeters in 1 meter. Because a centimeter is tiny (about your pinky finger width), use cm for pencils and books, and meters for doors, cars, and rooms.",
     "example": "• A paperclip is about 3 cm long.\n• A baseball bat or doorway height to the doorknob is about 1 m (100 cm).\n• Conversion: 2 m = 100 + 100 = 200 cm.",
-    "tip": "Remember 'centi-' means 100 (just like 100 cents in $1!), so 1 meter = 100 centimeters! Ask Austin: Would you measure a school bus in centimeters or meters?"
+    "tip": "Remember 'centi-' means 100 (just like 100 cents in $1!), so 1 meter = 100 centimeters! Ask Austin: Would you measure a school bus in centimeters or meters?",
+    "sets": {
+      "G2 · Key vocabulary": 15
+    }
   },
   {
     "id": "FC-MV-020",
@@ -529,7 +570,10 @@
     "type": "word",
     "explain": "To measure to the nearest inch or centimeter, line up the left edge of the object right on the 0 mark—NOT the plastic edge of the ruler and NOT on 1. Then look at the right edge and pick the whole-number mark it is closest to.",
     "example": "A toy car starts at 0 cm and its right bumper reaches just past 6 cm (before the halfway mark to 7).\n• Nearest centimeter: 6 cm.\nIf it starts at 2 cm and ends at 8 cm → 8 - 2 = 6 cm.",
-    "tip": "Double-check which side of the ruler you are using (cm vs. in.) before writing your answer and unit! Ask Austin: Why do you get the wrong length if you line up your pencil at 1 instead of 0?"
+    "tip": "Double-check which side of the ruler you are using (cm vs. in.) before writing your answer and unit! Ask Austin: Why do you get the wrong length if you line up your pencil at 1 instead of 0?",
+    "sets": {
+      "G2 · Key vocabulary": 14
+    }
   },
   {
     "id": "FC-MV-021",
@@ -543,7 +587,10 @@
     "type": "word",
     "explain": "Length tells how long something is from end to end, width tells how wide it is from side to side, and height tells how tall it is from bottom to top. All three are measured with the same length units (cm, m, in., ft, yd).",
     "example": "Look at a cereal box:\n• Height (bottom to top) = 30 cm\n• Length (left to right across the front) = 20 cm\n• Width (front to back thickness) = 6 cm",
-    "tip": "Think: HEIGHT goes UP high (to the sky); WIDTH goes WIDE (open your arms)! Ask Austin: When you stand against a wall to see how tall you grew, are you measuring length, width, or height?"
+    "tip": "Think: HEIGHT goes UP high (to the sky); WIDTH goes WIDE (open your arms)! Ask Austin: When you stand against a wall to see how tall you grew, are you measuring length, width, or height?",
+    "sets": {
+      "G2 · Key vocabulary": 13
+    }
   },
   {
     "id": "FC-MV-022",
@@ -585,7 +632,10 @@
     "type": "word",
     "explain": "A polygon must pass three rules: it is flat (2D), completely closed with no openings, and made of straight line segments only. Any shape with curves, open gaps, or 3D thickness is NOT a polygon.",
     "example": "• YES polygons: triangle (3 straight sides), rectangle (4), pentagon (5), octagon (8).\n• NO not polygons: circle (curved), oval (curved), crescent moon (curved), letter C (open).",
-    "tip": "Test every shape with 'Flat, Closed, Straight!'—if even one fails, cross it out! Ask Austin: Why is a stop sign a polygon, while a pizza pie is not?"
+    "tip": "Test every shape with 'Flat, Closed, Straight!'—if even one fails, cross it out! Ask Austin: Why is a stop sign a polygon, while a pizza pie is not?",
+    "sets": {
+      "G2 · Key vocabulary": 19
+    }
   },
   {
     "id": "FC-MV-025",
@@ -599,7 +649,10 @@
     "type": "word",
     "explain": "A vertex is a corner point where two straight sides meet on a 2D shape, or where three or more edges meet on a 3D solid. One corner is called a 'vertex,' and two or more corners are called 'vertices.'",
     "example": "• 2D Triangle: 3 sides → 3 vertices.\n• 2D Pentagon: 5 sides → 5 vertices.\n• 3D Cube: 8 vertices (4 sharp corners on top + 4 on bottom).\n• 3D Cone: 1 vertex (the single point at the top).",
-    "tip": "Put a tiny dot on each corner as you count vertices so you don't count the same corner twice! Ask Austin: How many vertices does a square pyramid have?"
+    "tip": "Put a tiny dot on each corner as you count vertices so you don't count the same corner twice! Ask Austin: How many vertices does a square pyramid have?",
+    "sets": {
+      "G2 · Key vocabulary": 16
+    }
   },
   {
     "id": "FC-MV-026",
@@ -613,7 +666,10 @@
     "type": "word",
     "explain": "An angle is the opening formed where two sides meet inside a 2D shape. A right angle is a perfect square corner—like the corner of an index card or sheet of paper—often marked with a tiny square symbol.",
     "example": "• Square and Rectangle: 4 right angles each.\n• Rhombus (slanted diamond): 4 angles, usually 0 right angles.\n• Right triangle: 1 right angle + 2 smaller angles.",
-    "tip": "Paper-corner test: tuck the corner of a piece of paper into the shape's angle—if both edges match perfectly, it's a right angle! Ask Austin: How many right angles does a rectangle have?"
+    "tip": "Paper-corner test: tuck the corner of a piece of paper into the shape's angle—if both edges match perfectly, it's a right angle! Ask Austin: How many right angles does a rectangle have?",
+    "sets": {
+      "G2 · Key vocabulary": 20
+    }
   },
   {
     "id": "FC-MV-027",
@@ -627,7 +683,10 @@
     "type": "word",
     "explain": "A triangle is any closed polygon with 3 straight sides and 3 vertices. A quadrilateral is ANY closed polygon with 4 straight sides and 4 vertices—it is a big family that includes squares, rectangles, rhombuses, and trapezoids.",
     "example": "Count the sides to classify:\n• 3 sides → Triangle (pizza slice shape with straight edges).\n• 4 sides → Quadrilateral: square (4), rectangle (4), trapezoid (4), rhombus (4).",
-    "tip": "Memory trick: TRIcycle has 3 wheels → TRIangle has 3 sides; QUAD bike has 4 wheels → QUADrilateral has 4 sides! Ask Austin: Is every square a quadrilateral? (Yes!)"
+    "tip": "Memory trick: TRIcycle has 3 wheels → TRIangle has 3 sides; QUAD bike has 4 wheels → QUADrilateral has 4 sides! Ask Austin: Is every square a quadrilateral? (Yes!)",
+    "sets": {
+      "G2 · Key vocabulary": 17
+    }
   },
   {
     "id": "FC-MV-028",
@@ -655,7 +714,10 @@
     "type": "word",
     "explain": "Polygons with more than 4 sides get Greek number prefixes: pentagon has 5 sides, hexagon has 6 sides, and octagon has 8 sides. Remember that sides can be different lengths and still form a pentagon, hexagon, or octagon as long as it is closed with straight sides.",
     "example": "Tick each side while counting:\n• 5 ticks → Pentagon (5 sides, 5 angles, 5 vertices).\n• 6 ticks → Hexagon (6 sides, 6 angles, 6 vertices).\n• 8 ticks → Octagon (8 sides, 8 angles, 8 vertices).",
-    "tip": "Always put a small tick mark on each side as you count—irregular 5- and 6-sided shapes are easy to miscount by eye! Ask Austin: What polygon has 8 sides like a STOP sign?"
+    "tip": "Always put a small tick mark on each side as you count—irregular 5- and 6-sided shapes are easy to miscount by eye! Ask Austin: What polygon has 8 sides like a STOP sign?",
+    "sets": {
+      "G2 · Key vocabulary": 18
+    }
   },
   {
     "id": "FC-MV-030",
@@ -669,7 +731,10 @@
     "type": "word",
     "explain": "Both a cube and a rectangular prism are box-shaped 3D solids with 6 flat faces, 12 straight edges, and 8 vertices. The difference is that a cube's 6 faces are ALL identical squares, while a rectangular prism has rectangle (and possibly square) faces.",
     "example": "Count on a dice (cube) or tissue box (rectangular prism):\n• Faces: 1 top + 1 bottom + 4 around = 6 faces.\n• Edges: 4 top + 4 bottom + 4 upright = 12 edges.\n• Vertices: 4 top corners + 4 bottom corners = 8 vertices.",
-    "tip": "Trap alert: a cube is 3D, so it is NEVER a 2D quadrilateral—even though each flat face is a square! Ask Austin: How many edges does a tissue box have?"
+    "tip": "Trap alert: a cube is 3D, so it is NEVER a 2D quadrilateral—even though each flat face is a square! Ask Austin: How many edges does a tissue box have?",
+    "sets": {
+      "G2 · Key vocabulary": 21
+    }
   },
   {
     "id": "FC-MV-031",
@@ -683,7 +748,10 @@
     "type": "word",
     "explain": "A square pyramid has 1 flat square base on the bottom and 4 triangular faces that slant up to meet at a single top vertex. Counting the base and slanted parts separately makes finding its faces, edges, and vertices super easy.",
     "example": "Break down a square pyramid:\n• Faces: 1 square base + 4 triangles = 5 faces.\n• Edges: 4 bottom edges + 4 slanted edges = 8 edges.\n• Vertices: 4 bottom corners + 1 top point = 5 vertices.",
-    "tip": "Notice the easy pattern for a square pyramid: 5 faces, 8 edges, 5 vertices (5-8-5, like a sandwich!). Ask Austin: What shape are the 4 side faces of a square pyramid?"
+    "tip": "Notice the easy pattern for a square pyramid: 5 faces, 8 edges, 5 vertices (5-8-5, like a sandwich!). Ask Austin: What shape are the 4 side faces of a square pyramid?",
+    "sets": {
+      "G2 · Key vocabulary": 25
+    }
   },
   {
     "id": "FC-MV-033",
@@ -711,7 +779,10 @@
     "type": "word",
     "explain": "To partition means to split one whole shape into parts. For parts to be EQUAL SHARES, every single share must have the exact same size (area)—even if the pieces are shaped differently!",
     "example": "Split a 4-square × 2-square rectangle (8 squares total) into 2 equal shares:\n• Cut vertically → two 2×2 squares (4 squares each).\n• Cut horizontally → two 4×1 strips (4 squares each).\nBoth show equal halves because each share covers 4 squares!",
-    "tip": "Check fairness: if you and a friend shared that cake, would anyone complain their piece is smaller? If yes, they are NOT equal shares! Ask Austin: Can a triangle cut down the middle off-center make equal halves?"
+    "tip": "Check fairness: if you and a friend shared that cake, would anyone complain their piece is smaller? If yes, they are NOT equal shares! Ask Austin: Can a triangle cut down the middle off-center make equal halves?",
+    "sets": {
+      "G2 · Key vocabulary": 26
+    }
   },
   {
     "id": "FC-MV-035",
@@ -725,7 +796,10 @@
     "type": "word",
     "explain": "Equal shares are named by how many equal parts make the whole: 2 = halves, 3 = thirds, 4 = fourths (quarters), 6 = sixths, 8 = eighths. Use singular ('a fourth of') for 1 piece and plural ('fourths') when naming all the shares together.",
     "example": "A sandwich is cut into 4 equal pieces:\n• All 4 pieces together are called fourths (plural, with -s).\n• One piece is a fourth of the sandwich (singular, NO -s).\n• 4 fourths = 1 whole sandwich.",
-    "tip": "Spelling watch: 'half' changes f → ves to become 'halves,' and 'fourths' keeps the 'u' (unlike 'forty'!). Ask Austin: Fill in the blank: 'One of three equal pieces is a ___ of the pie.'"
+    "tip": "Spelling watch: 'half' changes f → ves to become 'halves,' and 'fourths' keeps the 'u' (unlike 'forty'!). Ask Austin: Fill in the blank: 'One of three equal pieces is a ___ of the pie.'",
+    "sets": {
+      "G2 · Key vocabulary": 27
+    }
   },
   {
     "id": "FC-MV-036",
@@ -739,7 +813,10 @@
     "type": "word",
     "explain": "US coins are named and valued by size and metal: penny = 1¢ (copper), nickel = 5¢, dime = 10¢ (smallest silver!), quarter = 25¢, and half-dollar = 50¢. Notice that coin value does NOT match physical size—a tiny dime (10¢) is worth MORE than a bigger nickel (5¢)!",
     "example": "Value of 1 half-dollar + 1 quarter + 1 dime + 1 nickel + 1 penny:\n50¢ + 25¢ = 75¢ → + 10¢ = 85¢ → + 5¢ = 90¢ → + 1¢ = 91¢.",
-    "tip": "Spelling check: 'nickEL' ends in -EL (not -le), and plural of 'penny' changes y → ies ('pennies'). Ask Austin: Which is worth more—3 dimes or 5 nickels?"
+    "tip": "Spelling check: 'nickEL' ends in -EL (not -le), and plural of 'penny' changes y → ies ('pennies'). Ask Austin: Which is worth more—3 dimes or 5 nickels?",
+    "sets": {
+      "G2 · Key vocabulary": 29
+    }
   },
   {
     "id": "FC-MV-037",
@@ -753,21 +830,23 @@
     "type": "word",
     "explain": "Cents (¢) and dollars ($) measure money, and 100 cents always equal 1 dollar ($1 = 100¢). When writing money, put the dollar sign $ BEFORE the number ($12) and the cent sign ¢ AFTER the number (25¢)—never use both signs at once!",
     "example": "• Correct: 45¢, $18, $1.25 (or 125¢).\n• Wrong: ¢45, 18$, $25¢.\n• Conversion: 4 quarters = 25 + 25 + 25 + 25 = 100¢ = $1.",
-    "tip": "Think: '$ goes FIRST like a captain leading the line; ¢ goes LAST like a caboose at the end!' Ask Austin: Fix these two mistakes: '9$' and '¢35'."
+    "tip": "Think: '$ goes FIRST like a captain leading the line; ¢ goes LAST like a caboose at the end!' Ask Austin: Fix these two mistakes: '9$' and '¢35'.",
+    "sets": {
+      "G2 · Key vocabulary": 30
+    }
   },
   {
     "id": "FC-MV-038",
     "subject": "Math",
+    "type": "word",
     "deck": "Math Unit 5 Vocab",
     "front": "count on / fewest coins",
     "chunk": "Savvas enVision G2 Term",
-    "back": "Always sort and count starting from the greatest value coin or bill first!",
+    "back": "To count coins, start with the greatest value and count on. For a fewest-coins problem, check which coins you are allowed to use.",
     "lang": "en-US",
-    "speak": "count on / fewest coins. Always sort and count starting from the greatest value coin or bill first!",
-    "type": "word",
-    "explain": "To count a pile of coins accurately, sort from GREATEST value to LEAST value first, then count on by 25s, 10s, 5s, and 1s. To make an amount using the FEWEST coins, grab as many of the biggest coins as fit without going over, then step down to smaller coins.",
-    "example": "Make 67¢ with the FEWEST coins:\n• 2 quarters = 50¢ (3 quarters = 75¢, too big!)\n• 1 dime → 50 + 10 = 60¢\n• 1 nickel → 60 + 5 = 65¢\n• 2 pennies → 65 + 2 = 67¢ (6 coins total).",
-    "tip": "Write the running total under each coin as you count on (25, 50, 60, 65, 66, 67¢) so you never lose your place! Ask Austin: What are the fewest coins to make 40¢?"
+    "speak": "count on / fewest coins",
+    "tip": "Can you replace several small coins with one allowed larger coin?",
+    "example": "45¢ with dimes and nickels takes at least five coins. Use four dimes and one nickel."
   },
   {
     "id": "FC-MV-039",
@@ -786,16 +865,18 @@
   {
     "id": "FC-MV-040",
     "subject": "Math",
+    "type": "word",
     "deck": "Math Unit 5 Vocab",
     "front": "tally marks",
     "chunk": "Savvas enVision G2 Term",
-    "back": "Groups of 5 (",
+    "back": "Draw four short upright lines. Draw the fifth line across those four to make a group of five.",
     "lang": "en-US",
-    "speak": "tally marks. Groups of 5 (",
-    "type": "word",
-    "explain": "Tally marks are a quick way to record survey counts in bundles of 5: draw 4 straight vertical lines and then 1 diagonal slash across them for the 5th mark. Grouping by 5s lets you skip-count 5, 10, 15 and then add the extra single marks in seconds!",
-    "example": "How to show 13 votes with tally marks:\n• Bundle 1 (4 vertical + 1 slash) = 5\n• Bundle 2 (4 vertical + 1 slash) = 10\n• 3 single vertical lines = +3\nCount: 5, 10, 11, 12, 13!",
-    "tip": "Don't draw 5 vertical lines plus a slash (that would be 6!)—the diagonal slash IS number 5! Ask Austin: How many full groups of 5 and extra single lines make 18?"
+    "speak": "tally marks",
+    "tip": "Each crossed group already includes the fifth mark.",
+    "example": "Two groups of five and three extra marks show 13. If each mark stands for a nickel, the total is 65¢.",
+    "sets": {
+      "G2 · Key vocabulary": 32
+    }
   },
   {
     "id": "FC-MV-041",
@@ -823,7 +904,10 @@
     "type": "word",
     "explain": "'O'clock' (:00) means the minute hand points straight up at 12 and the hour hand points directly at the hour number. 'Half past' (:30) means 30 minutes (half an hour) have passed, so the minute hand points straight down at 6 and the hour hand sits halfway between two numbers.",
     "example": "• 8 o'clock = 8:00 (short hand on 8, long hand on 12).\n• Half past 8 = 8:30 (short hand halfway between 8 and 9, long hand on 6).",
-    "tip": "When drawing half past 8 on a clock, don't point the short hand straight at 8—place it right in the middle between 8 and 9! Ask Austin: If the short hand is halfway between 11 and 12 and the long hand is on 6, what time is it?"
+    "tip": "When drawing half past 8 on a clock, don't point the short hand straight at 8—place it right in the middle between 8 and 9! Ask Austin: If the short hand is halfway between 11 and 12 and the long hand is on 6, what time is it?",
+    "sets": {
+      "G2 · Key vocabulary": 34
+    }
   },
   {
     "id": "FC-MV-043",
@@ -837,7 +921,10 @@
     "type": "word",
     "explain": "A clock face split into 4 equal quarters has 15 minutes in each quarter (15 + 15 + 15 + 15 = 60). 'Quarter past' means 15 minutes AFTER the hour (:15), while 'quarter to' means 15 minutes BEFORE the next hour (:45 of the previous hour).",
     "example": "• Quarter past 4 = 4:15 (minute hand on 3).\n• Quarter to 4 = 3:45 (minute hand on 9; 15 minutes left until 4:00!).\nCheck: 3:45 + 15 minutes = 4:00.",
-    "tip": "Quarter TO trap: 'quarter to 7' is NEVER 7:45—step back 1 hour to 6:45! Ask Austin: What is 'quarter to 12' in digital time?"
+    "tip": "Quarter TO trap: 'quarter to 7' is NEVER 7:45—step back 1 hour to 6:45! Ask Austin: What is 'quarter to 12' in digital time?",
+    "sets": {
+      "G2 · Key vocabulary": 33
+    }
   },
   {
     "id": "FC-MV-044",
@@ -865,7 +952,10 @@
     "type": "word",
     "explain": "A 24-hour day splits into two 12-hour halves: a.m. runs from 12:00 a.m. (midnight) through the morning, and p.m. runs from 12:00 p.m. (noon) through the afternoon and night. 12:00 always switches the label BEFORE 1:00 arrives!",
     "example": "A normal school day in order:\n• 12:00 a.m. = midnight (fast asleep)\n• 7:30 a.m. = breakfast before school\n• 12:00 p.m. = noon (lunchtime)\n• 3:30 p.m. = soccer after school",
-    "tip": "Super tricky order: 12:00 p.m. (noon) comes BEFORE 1:00 p.m., and 12:00 a.m. (midnight) comes BEFORE 1:00 a.m.! Ask Austin: Is eating dinner at 6:30 a.m. or 6:30 p.m.?"
+    "tip": "Super tricky order: 12:00 p.m. (noon) comes BEFORE 1:00 p.m., and 12:00 a.m. (midnight) comes BEFORE 1:00 a.m.! Ask Austin: Is eating dinner at 6:30 a.m. or 6:30 p.m.?",
+    "sets": {
+      "G2 · Key vocabulary": 35
+    }
   },
   {
     "id": "FC-MV-046",
@@ -907,7 +997,10 @@
     "type": "word",
     "explain": "Standard form is the normal digit way we write a number using place value (hundreds, tens, ones). Whenever a place has none (like 0 tens or 0 ones), you MUST write a 0 placeholder so the other digits stay in their proper places.",
     "example": "• Six hundred forty-nine → 649\n• Five hundred eight (0 tens!) → 508 (NOT 58!)\n• Three hundred ninety (0 ones!) → 390 (NOT 39!)",
-    "tip": "Draw three blank slots (___ ___ ___) for H-T-O whenever writing a 3-digit number—any empty slot gets a 0! Ask Austin: Write 'seven hundred four' in standard form."
+    "tip": "Draw three blank slots (___ ___ ___) for H-T-O whenever writing a 3-digit number—any empty slot gets a 0! Ask Austin: Write 'seven hundred four' in standard form.",
+    "sets": {
+      "G2 · Key vocabulary": 36
+    }
   },
   {
     "id": "FC-MV-050",
@@ -921,7 +1014,10 @@
     "type": "word",
     "explain": "Expanded form stretches a number out into an addition equation showing the VALUE of every non-zero digit. Writing a number in expanded form helps you see clearly what each digit is worth and prevents place-value mistakes.",
     "example": "• 649 = 600 + 40 + 9\n• 508 = 500 + 8 (0 tens can be left out, or written 500 + 0 + 8)\n• 716 = 700 + 10 + 6",
-    "tip": "Never write 6 + 4 + 9 for 649 (that equals 19!)—every digit MUST show its zeros! Ask Austin: What is 830 in expanded form?"
+    "tip": "Never write 6 + 4 + 9 for 649 (that equals 19!)—every digit MUST show its zeros! Ask Austin: What is 830 in expanded form?",
+    "sets": {
+      "G2 · Key vocabulary": 38
+    }
   },
   {
     "id": "FC-MV-051",
@@ -935,7 +1031,10 @@
     "type": "word",
     "explain": "Word form writes a number completely in English words just as you say it out loud. In Grade 2 enVision Math, never write the word 'and' in whole numbers, always hyphenate two-word tens-and-ones (21–99), and spell 'forty' without a 'u.'",
     "example": "• 649 → six hundred forty-nine\n• 307 → three hundred seven (NO 'and'!)\n• 914 → nine hundred fourteen (fourteen HAS a 'u', forty does NOT!)",
-    "tip": "Watch the 'four vs. forty' pair: 4 = four, 14 = fourteen, 40 = FORTY (drop the u!). Ask Austin: Spell 540 in word form out loud!"
+    "tip": "Watch the 'four vs. forty' pair: 4 = four, 14 = fourteen, 40 = FORTY (drop the u!). Ask Austin: Spell 540 in word form out loud!",
+    "sets": {
+      "G2 · Key vocabulary": 37
+    }
   },
   {
     "id": "FC-MV-052",
@@ -963,7 +1062,10 @@
     "type": "word",
     "explain": "To compare 3-digit numbers, ALWAYS start on the LEFT with the hundreds digit; only move to tens if hundreds tie, and only check ones if tens tie too. Use > (greater than), < (less than), or = (equal to), with the open alligator mouth facing the bigger number.",
     "example": "• 640 vs. 604: Hundreds tie (6 = 6), tens 4 > 0 → 640 > 604.\n• 589 vs. 598: Hundreds tie (5 = 5), tens 8 < 9 → 589 < 598.\n• 800 + 5 + 20 vs. 852: First rewrite 825 < 852!",
-    "tip": "If either side is in expanded or word form, convert BOTH sides to standard form first before picking >, <, or =! Ask Austin: Which sign goes between 479 and 497?"
+    "tip": "If either side is in expanded or word form, convert BOTH sides to standard form first before picking >, <, or =! Ask Austin: Which sign goes between 479 and 497?",
+    "sets": {
+      "G2 · Key vocabulary": 39
+    }
   },
   {
     "id": "FC-MV-054",
@@ -977,7 +1079,10 @@
     "type": "word",
     "explain": "Increase means to go up by adding a given amount, while decrease means to go down by subtracting. These two direction words appear often in Unit 6 skip-counting and score word problems.",
     "example": "Leo has 385 points.\n• Score increases by 100 → 385 + 100 = 485.\n• Then increases by 10 → 485 + 10 = 495.\n• If 495 decreases by 100 → 495 - 100 = 395.",
-    "tip": "Draw an UP arrow (↑ +) over 'increase' and a DOWN arrow (↓ -) over 'decrease' as soon as you spot them! Ask Austin: What number do you get when 710 decreases by 10?"
+    "tip": "Draw an UP arrow (↑ +) over 'increase' and a DOWN arrow (↓ -) over 'decrease' as soon as you spot them! Ask Austin: What number do you get when 710 decreases by 10?",
+    "sets": {
+      "G2 · Key vocabulary": 40
+    }
   },
   {
     "id": "FC-M1-01",
@@ -1218,6 +1323,66 @@
     "tip": "Whenever a question starts with 'How much,' immediately plan which unit ($, ¢, cm, in., minutes) belongs on your answer line! Ask Austin: A book costs $14 and a game costs $23. How much do both cost together?"
   },
   {
+    "id": "FC-MV-032",
+    "subject": "Math",
+    "type": "word",
+    "deck": "Math Unit 4 Vocab",
+    "front": "face",
+    "chunk": "Solid shapes",
+    "back": "A flat surface of a solid.",
+    "lang": "en-US",
+    "speak": "face",
+    "example": "A cube has six square faces.",
+    "sets": {
+      "G2 · Key vocabulary": 22
+    }
+  },
+  {
+    "id": "FC-MV-055",
+    "subject": "Math",
+    "type": "word",
+    "deck": "Math Unit 4 Vocab",
+    "front": "edge",
+    "chunk": "Solid shapes",
+    "back": "A line segment where two flat faces of a solid meet.",
+    "lang": "en-US",
+    "speak": "edge",
+    "example": "A cube has twelve edges.",
+    "sets": {
+      "G2 · Key vocabulary": 23
+    }
+  },
+  {
+    "id": "FC-MV-056",
+    "subject": "Math",
+    "type": "word",
+    "deck": "Math Unit 4 Vocab",
+    "front": "prism",
+    "chunk": "Solid shapes",
+    "back": "A solid with two matching, parallel polygon bases joined by flat sides.",
+    "lang": "en-US",
+    "speak": "prism",
+    "example": "A triangular prism has two triangular bases.",
+    "sets": {
+      "G2 · Key vocabulary": 24
+    }
+  },
+  {
+    "id": "FC-MV-057",
+    "subject": "Math",
+    "type": "word",
+    "deck": "Math Unit 4 Vocab",
+    "front": "dollar sign",
+    "chunk": "Money",
+    "back": "The symbol $ comes before a number of dollars.",
+    "lang": "en-US",
+    "speak": "dollar sign",
+    "example": "Write five dollars as $5 or $5.00.",
+    "sets": {
+      "G2 · Key vocabulary": 31
+    }
+  },
+  {
     "id": "KP-MA-001",
     "subject": "Math",
     "type": "concept",
@@ -1374,13 +1539,11 @@
     "deck": "Math · Unit 3: Measurement",
     "front": "Estimate Benchmarks",
     "chunk": "Real-world anchors",
-    "back": "1 inch ≈ paperclip width | 1 foot ≈ ruler/sheet of paper | 1 yard ≈ doorway width | 1 cm ≈ fingernail width | 1 meter ≈ baseball bat.",
+    "back": "A small paper clip is about an inch long. A fingernail is about a centimeter wide. A school ruler can be one foot long. A yard is three feet, a little shorter than a meter.",
     "lang": "en-US",
     "speak": "Estimate Benchmarks",
-    "explain": "Estimate benchmarks are everyday objects whose sizes you know by heart so you can pick smart length estimates without a ruler. Keep these 5 mental pictures ready: 1 inch ≈ a paperclip width, 1 foot ≈ a school ruler, 1 yard ≈ a doorway width, 1 centimeter ≈ a pinky fingernail width, and 1 meter ≈ a baseball bat. When choosing an estimate, imagine lining up that benchmark right next to the real object to rule out silly choices right away! Check your pick by testing the other choices out loud—if an answer makes a pencil taller than a door, cross it out immediately.",
-    "example": "Pick the best estimate using benchmarks:\n• Width of a fingernail / pinky → about 1 cm.\n• Dinner plate → about 9 in. (9 ft would be taller than a room!).\n• Height of a classroom door → about 2 m (about 2 baseball bats tall).",
-    "tip": "Eliminate crazy choices first by picturing the benchmark in your head—could a strawberry ever be 4 meters (4 baseball bats) long? No way! Ask Austin: Which unit is best to measure the length of a soccer field—cm or m?",
-    "practice": "Q1: Which is the best estimate for the length of a new pencil: 7 cm, 7 in., or 7 ft?\nAnswer: 7 in. (7 cm is only 7 fingernails wide—too short; 7 ft is taller than a classroom door—too long; 7 in. is about 7 paperclips long, just right!).\nQ2: Should Austin use centimeters or meters to measure the width of a classroom whiteboard? Pick the best estimate: 3 cm, 3 in., or 3 m.\nAnswer: Meters; about 3 m (A whiteboard is wide, so use meters—about 3 baseball bats wide; 3 cm or 3 in. is smaller than your hand!).\nQ3: Match each object to its best estimate (1 cm, 1 ft, 1 yd): (a) width of a ladybug, (b) length of a notebook, (c) width of a doorway.\nAnswer: (a) 1 cm, (b) 1 ft, (c) 1 yd (Ladybug ≈ 1 fingernail = 1 cm; notebook ≈ 1 ruler = 1 ft; doorway width ≈ 1 yd)."
+    "practice": "Q1: Which is a better estimate for the length of a pencil, 15 cm or 15 m?\nAnswer: 15 cm. A pencil is shorter than a meter stick.\nQ2: About how many inches are in a yard?\nAnswer: Exactly 36 inches. Each of the three feet is 12 inches.\nQ3: Which is closer to a yard, the width of a classroom door or the length of a pencil?\nAnswer: The door. A yard is three feet long.",
+    "tip": "Estimate first, measure second and compare."
   },
   {
     "id": "KP-MA-012",
@@ -1464,13 +1627,11 @@
     "deck": "Math · Unit 4: Geometry & Fractions",
     "front": "Equal Shares (Fractions)",
     "chunk": "Must be EQUAL size!",
-    "back": "Halves = 2 equal parts (1/2). Thirds = 3 equal parts (1/3). Fourths/Quarters = 4 equal parts (1/4). Unequal pieces are NOT fractions!",
+    "back": "A whole split into two equal shares has halves. Three equal shares make thirds and four make fourths. Check the area of each share, even if the shapes differ.",
     "lang": "en-US",
     "speak": "Equal Shares (Fractions)",
-    "explain": "Fractions only exist when one whole is partitioned into EQUAL-SIZED shares: 2 equal parts are halves (1/2), 3 equal parts are thirds (1/3), and 4 equal parts are fourths or quarters (1/4). If the pieces are different sizes, they are NOT fractions! Here is a cool Grade-2 secret: equal shares of identical wholes do NOT have to be the exact same shape—cutting one square vertically into 2 rectangles and another identical square diagonally into 2 triangles still makes equal halves! Check every fraction problem by confirming all shares are equal in size and all of them together make 1 whole (2 halves = 3 thirds = 4 fourths = 1 whole).",
-    "example": "• 1 whole pizza cut into 2 equal slices → 2 halves (1/2 each).\n• Cut into 3 equal slices → 3 thirds (1/3 each).\n• Cut into 4 equal slices → 4 fourths or 4 quarters (1/4 each).",
-    "tip": "Remember 'quarter' works for BOTH fractions (1/4 of a whole), money (25¢ = 1/4 of $1), and clocks (15 min = 1/4 of 60 min)! Ask Austin: How many thirds make 1 whole?",
-    "practice": "Q1: A chocolate bar is broken into 4 equal pieces, and Austin eats 1 piece. (a) What fraction did he eat? (b) How many fourths are left?\nAnswer: (a) One fourth / one quarter (1/4); (b) 3 fourths (3/4) (The whole bar is 4 fourths; after eating 1 fourth, 4 - 1 = 3 fourths are left).\nQ2: Two identical square sandwiches are cut into halves. Mia cuts hers straight down into 2 rectangles; Leo cuts his diagonally into 2 triangles. Who has the bigger half?\nAnswer: Neither—both halves are the exact same size! (Both sandwiches start identical, so each equal half is 1/2 of the same whole even though the shapes look different!).\nQ3: A circle is cut into 3 pieces: one big piece and two tiny pieces. Are those pieces thirds?\nAnswer: No (Thirds must be 3 equal-sized shares; pieces of different sizes are NOT thirds)."
+    "practice": "Q1: A cake is cut into three unequal pieces. Can you call each piece one third?\nAnswer: No. Each third must cover an equal part of the whole.\nQ2: A rectangle has 12 equal tiles. How many tiles make one fourth?\nAnswer: 3 tiles. Four groups of 3 cover all 12 tiles.\nQ3: Fold two identical paper squares in half, one across the middle and one along a diagonal. Are all four pieces equal in area?\nAnswer: Yes. Each covers half of the same-sized square, even though the shapes differ.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
   },
   {
     "id": "KP-MA-018",
@@ -1599,28 +1760,24 @@
     "deck": "Math · Unit 6: Numbers to 1,000",
     "front": "Skip Counting & ±10 / ±100",
     "chunk": "Mental math patterns",
-    "back": "+10 changes the TENS digit (395 + 10 = 405!). +100 changes the HUNDREDS digit (528 + 100 = 628).",
+    "back": "Counting by 10 keeps the ones digit the same. Crossing a hundred also changes the hundreds digit. Counting by 100 keeps the last two digits the same.",
     "lang": "en-US",
     "speak": "Skip Counting & ±10 / ±100",
-    "explain": "Mental +10 and -10 change ONLY the tens digit by 1, while +100 and -100 change ONLY the hundreds digit by 1—the ones digit never moves! When +10 hits a 9 in the tens place (like 894 + 10) or -10 hits a 0 in the tens place (like 305 - 10), use the 'tens chunk' superpower: read the first two digits as total tens! For example, 89 tens + 1 ten = 90 tens → 904, and 30 tens - 1 ten = 29 tens → 295. Check any ±10 or ±100 jump by doing the opposite jump to make sure you land right back where you started!",
-    "example": "• Normal +100: 528 + 100 = 628 (only hundreds changes: 5 → 6).\n• Rollover +10: 395 + 10 = 405 (39 tens + 1 ten = 40 tens = 400, plus 5 = 405!).\n• Rollover -10: 704 - 10 = 694 (70 tens - 1 ten = 69 tens = 690, plus 4 = 694!).",
-    "tip": "Secret superpower for rollover ±10: read the first two digits together as tens (39 tens + 1 ten = 40 tens → 405)! Ask Austin: What is 10 more than 698, and what is 10 less than 503?",
-    "practice": "Q1: Solve mentally: (a) 462 + 100, (b) 894 + 10, (c) 305 - 10.\nAnswer: (a) 562 (Hundreds digit 4 -> 5); (b) 904 (89 tens + 1 ten = 90 tens -> 904); (c) 295 (30 tens - 1 ten = 29 tens -> 295).\nQ2: Fill in the next 3 numbers in the skip-counting pattern: 285, 295, ___, ___, ___.\nAnswer: 305, 315, 325 (Rule is +10 each time: 29 tens + 1 ten = 30 tens -> 305, then 315, then 325).\nQ3: A library has 602 storybooks. They donate 100 books and then buy 10 new books. How many books does the library have now?\nAnswer: 512 books (Step 1: 602 - 100 = 502; Step 2: 502 + 10 = 512; check: 512 - 10 + 100 = 602)."
+    "practice": "Q1: Continue by fives. 985, 990, ___, ___.\nAnswer: 995, 1,000.\nQ2: 395 + 10 and 405 − 100 equal what?\nAnswer: 405 and 305. In the first jump both the tens and hundreds digits change.\nQ3: A library has 602 storybooks. They donate 100 books and then buy 10 new books. How many books does the library have now?\nAnswer: 512 books (Step 1: 602 - 100 = 502; Step 2: 502 + 10 = 512; check: 512 - 10 + 100 = 602).",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
   },
   {
     "id": "KP-MA-027",
     "subject": "Math",
     "type": "concept",
     "deck": "Math · Unit 6: Numbers to 1,000",
-    "front": "6 Golden Math Exam Habits",
-    "chunk": "Full-marks checklist",
-    "back": "1. Circle key words & units. 2. Line up place values. 3. Check regrouping. 4. Double-check zero placeholders (508 ≠ 58). 5. Write unit label in answer. 6. Re-read the question!",
+    "front": "Show your work on a word problem",
+    "chunk": "Equation, unit and sentence",
+    "back": "Circle numbers and underline key words. Read what the question asks. Draw a model, write an equation, then answer in a complete sentence with the unit. Check your work and make corrections in blue.",
     "lang": "en-US",
-    "speak": "6 Golden Math Exam Habits",
-    "explain": "Strong math students don't just know the math—they use a 6-step exam routine to catch sneaky mistakes before turning in their test! Follow all 6 habits on every problem: (1) circle key numbers, words, and units; (2) line up H-T-O cleanly; (3) show every carry or borrow; (4) check zero placeholders (604 ≠ 64!); (5) attach the unit label to your answer; and (6) re-read the FINAL question sentence. This routine protects against the #1 cause of lost Grade-2 points: doing great math on the wrong question or dropping a unit! Always save the last 2–3 minutes of any quiz for a quick 'Units, Zeros & Final-Sentence Sweep.'",
-    "example": "Walkthrough on 'A rectangle is 8 cm by 3 cm. Find its perimeter.':\n1) Circle 8 cm, 3 cm, perimeter. 2) Label all 4 sides: 8, 3, 8, 3.\n3) Add carefully: 8 + 3 + 8 + 3 = 22. 4) Add unit: 22 cm.\n5) Re-read: Asked for perimeter (not area)? Checked!",
-    "tip": "Save the last 3 minutes of every test for a 'Units & Second-Sentence Sweep' across every single page! Ask Austin: Which of the 6 habits catches '56' instead of '56 cm'?",
-    "practice": "Q1: Spot and fix ALL THREE exam mistakes: (a) 600 + 4 = 64, (b) 52 - 27 = 35, (c) 'A ribbon is 9 cm + 6 cm = 15.'\nAnswer: (a) 604 (Habit 4: missing 0 placeholder in the tens place!); (b) 25 (Habit 3: after regrouping 1 ten, 5 tens becomes 4 tens, so 4 - 2 = 2; check: 25 + 27 = 52); (c) 15 cm (Habit 5: attach the unit label cm!).\nQ2: Read carefully using Habit 1 & 6: Ben has 45 stickers. He gives 12 to Amy and 15 to Leo. How many stickers did Ben GIVE AWAY in all?\nAnswer: 27 stickers (Classic reading trap! The final question asks how many he GAVE AWAY, not how many are left! Just add 12 + 15 = 27 stickers—45 is extra information!)."
+    "speak": "Show your work on a word problem",
+    "practice": "Q1: Maya has 56 cm of ribbon and cuts off 8 cm. What remains?\nAnswer: 56 − 8 = 48. Maya has 48 cm of ribbon left.\nQ2: How can you check the subtraction?\nAnswer: Add the two lengths. 48 + 8 = 56. The parts must make the starting length.",
+    "tip": "Keep digits lined up and handwriting clear."
   },
   {
     "id": "KP-MTH-001",
@@ -1659,13 +1816,11 @@
     "deck": "Math · Units 1–6 Key Models & Traps",
     "front": "Open Number Line Jumps",
     "chunk": "Add & Subtract within 100",
-    "back": "Start at the bigger number, jump by TENS (+10 or −10), then jump by ONES (+1 or −1). Label every jump on top!",
+    "back": "For 72 − 38, jump back from 72, or count up from 38 to 72 and add the jumps. Both methods find the same difference.",
     "lang": "en-US",
     "speak": "Open Number Line Jumps",
-    "explain": "An open number line is a blank line where you draw your own clean hops by tens, friendly tens, and ones instead of counting by 1s. For addition, start at the bigger addend and jump RIGHT; for subtraction, either start at the bigger number and jump LEFT, OR start at the smaller number and count UP to the bigger number! Always write each jump size (+10, +4, -20) ABOVE the arc and each landing number BELOW the tick mark so your steps stay crystal clear. Check your work by adding all the jump sizes on top—they must equal the total amount you added or subtracted (or the difference when counting up)!",
-    "example": "Solve 72 - 38 by counting UP on an open number line:\nStart at 38 → jump +2 to 40 → jump +30 to 70 → jump +2 to 72.\nAdd your jumps: 2 + 30 + 2 = 34! So 72 - 38 = 34.",
-    "tip": "Notice how jumping to a friendly ten first (38 + 2 = 40) makes subtraction feel like easy addition! Ask Austin: What jumps get you from 46 to 81 on an open number line?",
-    "practice": "Q1: Solve 47 + 36 on an open number line.\nAnswer: 83 (Start at 47: hop +30 to 77 -> +3 to friendly 80 -> +3 to 83; check total hops: 30 + 3 + 3 = 36!).\nQ2: Solve 83 - 56 by counting UP on an open number line.\nAnswer: 27 (Start at 56 and hop to friendly tens: 56 -> +4 to 60 -> +20 to 80 -> +3 to 83; add the hops: 4 + 20 + 3 = 27; check: 56 + 27 = 83).\nQ3: A frog starts at 64 on a number line and hops LEFT 28 spaces. Where does the frog land?\nAnswer: 36 (Start at 64 and hop left: -20 to 44 -> -4 to friendly 40 -> -4 to 36; check total hops: 20 + 4 + 4 = 28; check: 36 + 28 = 64)."
+    "practice": "Q1: Start at 72. Jump back 30, then 8. Where do you land?\nAnswer: 72 → 42 → 34.\nQ2: Count up from 38 to 72 via 40 and 70. How far did you travel?\nAnswer: 2 + 30 + 2 = 34. The final point is 72 but the distance is 34.\nQ3: A frog starts at 64 on a number line and hops LEFT 28 spaces. Where does the frog land?\nAnswer: 36 (Start at 64 and hop left: -20 to 44 -> -4 to friendly 40 -> -4 to 36; check total hops: 20 + 4 + 4 = 28; check: 36 + 28 = 64).",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
   },
   {
     "id": "KP-MTH-004",
@@ -1711,6 +1866,162 @@
     "example": "What number is 3 hundreds + 14 tens + 5 ones?\nStep 1: 3 hundreds = 300.\nStep 2: 14 tens = 10 tens + 4 tens = 100 + 40 = 140.\nStep 3: 5 ones = 5.\nTotal: 300 + 140 + 5 = 445!",
     "tip": "Watch for equivalent tens too: 520 = 52 tens (because 500 is 50 tens + 2 tens)! Ask Austin: What number is 4 hundreds + 16 tens + 2 ones?",
     "practice": "Q1: What number is 2 hundreds + 15 tens + 8 ones?\nAnswer: 358 (Convert each place to its true value: 200 + 150 + 8 = 358, NOT 2158!).\nQ2: What number is 5 hundreds + 12 tens + 14 ones?\nAnswer: 634 (Add true values: 500 + 120 + 14 = 634; or regroup step by step: 14 ones = 1 ten 4 ones, 12 + 1 = 13 tens = 1 hundred 3 tens, 5 + 1 = 6 hundreds -> 634).\nQ3: A craft store sells beads in bags of 10. Austin needs 730 beads for an art project. How many bags of 10 beads should he buy?\nAnswer: 73 bags of 10 (700 = 70 tens and 30 = 3 tens, so 70 + 3 = 73 tens; check: 73 × 10 = 730)."
+  },
+  {
+    "id": "KP-MAT-001",
+    "subject": "Math",
+    "type": "concept",
+    "deck": "Math practice",
+    "front": "What can you move in an addition problem?",
+    "chunk": "Unit 1 · properties and partial sums",
+    "back": "You may change the order or grouping of addends. To add 28 and 35, combine the tens and ones separately. 20 + 30 = 50 and 8 + 5 = 13. The sum is 63.",
+    "lang": "en-US",
+    "speak": "What can you move in an addition problem?",
+    "practice": "Q1: Regroup 18 + 7 + 2 to make a ten.\nAnswer: 18 + 2 + 7 = 20 + 7 = 27.\nQ2: Can you swap 28 and 35 in 35 − 28 and get the same result?\nAnswer: No. You can switch addends in addition. Subtraction depends on order.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-MAT-002",
+    "subject": "Math",
+    "type": "concept",
+    "deck": "Math practice",
+    "front": "Show subtraction with blocks",
+    "chunk": "Unit 2 · break apart and regroup",
+    "back": "Show 52 with five tens and two ones. Trade one ten for ten ones. Now you have four tens and twelve ones. Remove two tens and seven ones to get 25.",
+    "lang": "en-US",
+    "speak": "Show subtraction with blocks",
+    "practice": "Q1: Why does trading keep the total the same?\nAnswer: One ten is worth ten ones. Both models show 52.\nQ2: Use blocks to solve 61 − 34 and check.\nAnswer: Trade to get 5 tens and 11 ones. Remove 3 tens and 4 ones. 27 remain. Check with 27 + 34 = 61.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-MAT-003",
+    "subject": "Math",
+    "type": "concept",
+    "deck": "Math practice",
+    "front": "Find a missing length",
+    "chunk": "Unit 3 · measurement on a number line",
+    "back": "Draw a line from 0 to 36 cm. The first strip ends at 19 cm. The next strip fills the gap. Write 19 + □ = 36. Jump 1 to 20, then 16 to 36. The gap is 17 cm.",
+    "lang": "en-US",
+    "speak": "Find a missing length",
+    "practice": "Q1: A strip starts at 7 cm and ends at 25 cm. How long is it?\nAnswer: 25 − 7 = 18. The strip is 18 cm long.\nQ2: Add a 9 cm strip to the 18 cm strip, end to end. Where is the end if you start at zero?\nAnswer: 18 + 9 = 27. The end is at 27 cm.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-MAT-004",
+    "subject": "Math",
+    "type": "concept",
+    "deck": "Math practice",
+    "front": "Estimate and round to the nearest unit",
+    "chunk": "Unit 3 · rulers and measuring tapes",
+    "back": "Choose a unit that fits the object. Measure from zero and use the closest mark for the requested unit. A length just short of 8 inches rounds to 8 inches.",
+    "lang": "en-US",
+    "speak": "Estimate and round to the nearest unit",
+    "practice": "Q1: A ribbon ends a little past 12 cm, closer to 12 than 13. What is its length to the nearest centimeter?\nAnswer: 12 cm.\nQ2: A table is 2 feet 10 inches long. Round to the nearest foot. Would you use yards or inches for a long playground?\nAnswer: 3 feet. It is only 2 inches from 3 feet. Yards work well for the playground.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-MAT-005",
+    "subject": "Math",
+    "type": "concept",
+    "deck": "Math practice",
+    "front": "Draw a polygon and a cube",
+    "chunk": "Unit 4 · drawing shapes",
+    "back": "For a pentagon, join five straight sides into one closed shape. For a cube, draw two matching squares, one slightly above and to the right of the other. Connect the matching corners.",
+    "lang": "en-US",
+    "speak": "Draw a polygon and a cube",
+    "practice": "Q1: Draw a six-sided polygon. What is its name and how many corners does it have?\nAnswer: A hexagon has six vertices. Check that the sides meet without crossing.\nQ2: How many edges did you draw for the cube?\nAnswer: Twelve. Each square has four, and you added four connecting edges.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-MAT-006",
+    "subject": "Math",
+    "type": "concept",
+    "deck": "Math practice",
+    "front": "Tile a rectangle",
+    "chunk": "Unit 4 · partition and count",
+    "back": "On grid paper draw a rectangle 4 squares wide and 3 squares tall. Trace the equal squares so there are no gaps or overlaps. Count 4 + 4 + 4 = 12 squares.",
+    "lang": "en-US",
+    "speak": "Tile a rectangle",
+    "practice": "Q1: Split it into four equal columns. How many squares are in each column?\nAnswer: Three squares. Each column is one fourth of the rectangle.\nQ2: Split it into three equal rows instead. What changes?\nAnswer: Each row has four squares. The whole still has 12 squares.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-MAT-007",
+    "subject": "Math",
+    "type": "concept",
+    "deck": "Math practice",
+    "front": "Draw and read a clock",
+    "chunk": "Unit 5 · five-minute intervals",
+    "back": "For 3:40, put the minute hand on 8. The hour hand goes between 3 and 4, closer to 4. Say forty minutes past three or twenty minutes to four.",
+    "lang": "en-US",
+    "speak": "Draw and read a clock",
+    "practice": "Q1: Where are the hands at 7:55 in the morning?\nAnswer: The minute hand is on 11 and the hour hand is just before 8. It is 7:55 a.m.\nQ2: What do 12 noon and midnight look like on a clock?\nAnswer: Both hands point to 12. Noon is 12 p.m. and midnight is 12 a.m.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-MAT-008",
+    "subject": "Math",
+    "type": "concept",
+    "deck": "Math practice",
+    "front": "How long did it take?",
+    "chunk": "Unit 5 · schedules",
+    "back": "From 10:45 to 11:20, count 15 minutes to 11:00 and 20 more to 11:20. The elapsed time is 35 minutes.",
+    "lang": "en-US",
+    "speak": "How long did it take?",
+    "practice": "Q1: Lunch starts at 11:50 a.m. and ends at 12:15 p.m. How long is it?\nAnswer: 10 + 15 = 25 minutes.\nQ2: Practice begins at 3:35 p.m. and lasts 40 minutes. When does it end?\nAnswer: 25 minutes to 4:00 and 15 more to 4:15 p.m.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-MAT-009",
+    "subject": "Math",
+    "type": "concept",
+    "deck": "Math practice",
+    "front": "Count bills and coins, then make change",
+    "chunk": "Unit 5 · spending and saving",
+    "back": "Read the numbers on the bills. A $5 bill, two $1 bills, a quarter and a dime make $7.35. Subtract the cost from the amount paid to find change.",
+    "lang": "en-US",
+    "speak": "Count bills and coins, then make change",
+    "practice": "Q1: A notebook costs $3.65. You pay with $5. How much change do you get?\nAnswer: 35¢ to reach $4, plus $1 to reach $5. You get $1.35 back.\nQ2: You have $7.35 and spend $3.65. How much can you save?\nAnswer: $3.70. Include the money you kept as well as the change.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-MAT-010",
+    "subject": "Math",
+    "type": "concept",
+    "deck": "Math practice",
+    "front": "Compare numbers on a number line",
+    "chunk": "Unit 6 · numbers to 1,000",
+    "back": "Numbers increase to the right. Mark 390, 400, 410 and 420 at equal distances. Put 405 halfway between 400 and 410. It is greater than 400 and less than 410.",
+    "lang": "en-US",
+    "speak": "Compare numbers on a number line",
+    "practice": "Q1: What number is halfway between 390 and 400? Which is greater, 395 or 405?\nAnswer: 395. The mark for 405 is farther right, so 405 is greater.\nQ2: Start at 800. Make two jumps of 100 to the right. Give the result in words and digits.\nAnswer: One thousand, 1,000. Ten hundreds make one thousand.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-MAT-011",
+    "subject": "Math",
+    "type": "concept",
+    "deck": "Math practice",
+    "front": "Early, late or on time?",
+    "chunk": "Unit 5 · compare two times",
+    "back": "Compare the arrival time with the scheduled start. Count the minutes between the two times, even if the hour changes.",
+    "lang": "en-US",
+    "speak": "Early, late or on time?",
+    "practice": "Q1: The bus leaves at 9:05. You arrive at 8:50. Are you early or late, and by how much?\nAnswer: You are 15 minutes early. It is 10 minutes to 9:00, then 5 more minutes.\nQ2: A show starts at 2:45. You arrive at 3:05. How much did you miss?\nAnswer: You missed 20 minutes. You were late.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-MAT-012",
+    "subject": "Math",
+    "type": "concept",
+    "deck": "Math practice",
+    "front": "Pay the same amount two ways",
+    "chunk": "Unit 5 · coins and tallies",
+    "back": "To make 30 cents, use a quarter and a nickel, or three dimes. Record one tally per coin. Multiply each coin value by its count or use repeated addition.",
+    "lang": "en-US",
+    "speak": "Pay the same amount two ways",
+    "practice": "Q1: You have 75 cents and each game costs 30 cents. How many games can you play?\nAnswer: Two games cost 60 cents. You have 15 cents left.\nQ2: How can you pay 40 cents with the fewest dimes and nickels?\nAnswer: Four dimes. Three coins could give at most 30 cents using those choices.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
   },
   {
     "id": "TR-M-01",

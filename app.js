@@ -640,7 +640,7 @@
 
     currentCards = deckCache[subj];
     // Guard in case a previously saved deck name no longer exists
-    if (state.deck !== 'ALL' && !currentCards.some(c => c.deck === state.deck)) {
+    if (state.deck !== 'ALL' && !currentCards.some(inSelectedDeck)) {
       state.deck = 'ALL';
     }
     rebuildCardMap(currentCards);
@@ -957,15 +957,22 @@
     }
   }
 
+  // A card can be in more than one ordered set, but keeps one ID and review history.
+  function inSelectedDeck(card) {
+    return card.deck === state.deck || card.sets?.[state.deck] > 0;
+  }
+
   function renderDecks() {
     const zh = isChineseUI();
     const sel = $('deckSelect');
     const set = new Set();
+    const ordered = new Set();
     for (const c of currentCards) {
       if (state.type !== 'ALL' && c.type !== state.type) continue;
       if (c.deck) set.add(c.deck);
+      if (c.sets) for (const name of Object.keys(c.sets)) ordered.add(name);
     }
-    const decks = Array.from(set);
+    const decks = [...new Set([...ordered, ...set])];
     sel.innerHTML = `<option value="ALL">${zh ? `全部单元 (${decks.length})` : `All units (${decks.length})`}</option>`;
     for (const d of decks) {
       const opt = document.createElement('option');
@@ -1031,15 +1038,20 @@
   function basePool() {
     if (quest.active) return quest.inRetryPhase ? quest.retryQueue.slice() : quest.cards.slice();
     const q = state.query.trim().toLowerCase();
-    return currentCards.filter(c => {
+    const pool = currentCards.filter(c => {
       if (state.type !== 'ALL' && c.type !== state.type) return false;
-      if (state.deck !== 'ALL' && c.deck !== state.deck) return false;
+      if (state.deck !== 'ALL' && !inSelectedDeck(c)) return false;
       if (q) {
         const hay = `${c.front} ${c.chunk || ''} ${c.back} ${c.explain || ''} ${c.example || ''} ${c.practice || ''} ${c.tip || ''} ${c.deck || ''} ${c.id}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
+    if (state.deck !== 'ALL' && pool.some(c => c.sets?.[state.deck])) {
+      const rank = c => c.sets?.[state.deck] ?? Infinity;
+      pool.sort((a, b) => rank(a) - rank(b));
+    }
+    return pool;
   }
 
   function updateUndoUI() {
@@ -2196,7 +2208,7 @@
     const card = cardMap[entry.id];
     if (card) {
       if (state.type !== 'ALL' && card.type !== state.type) state.type = 'ALL';
-      if (state.deck !== 'ALL' && card.deck !== state.deck) state.deck = 'ALL';
+      if (state.deck !== 'ALL' && !inSelectedDeck(card)) state.deck = 'ALL';
       if (!matchesStatus(card)) state.status = 'all';
       if (state.query.trim() && !basePool().some(c => c.id === card.id)) {
         state.query = '';

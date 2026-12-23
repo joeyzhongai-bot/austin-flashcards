@@ -1757,15 +1757,18 @@
   {
     "id": "FC-EHFW-136",
     "subject": "English",
+    "type": "word",
     "deck": "HMH G2 Sight Words (Module 5)",
     "front": "might",
-    "chunk": "Module 5 · Week 2",
-    "back": "Maybe; could possibly happen.",
+    "chunk": "Story word · noun and helping verb",
+    "back": "Strength or power. As a helping verb, it can also mean that something is possible.",
     "lang": "en-US",
     "speak": "might",
-    "type": "word",
-    "example": "It might snow later this afternoon.",
-    "tip": "Silent 'gh'! The 'igh' chunk says long /ī/, rhyming with 'night' and 'light'."
+    "tip": "Compare the noun after “all her” with the helping verb before “rain.”",
+    "example": "She pulled with all her might. It might rain today.",
+    "sets": {
+      "G2 · Key vocabulary": 8
+    }
   },
   {
     "id": "FC-EHFW-137",
@@ -2754,7 +2757,10 @@
     "back": "Share ideas and feelings by speaking, writing, or signing. Example: Helen used sign language to communicate.",
     "lang": "en-US",
     "speak": "communicate",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 27
+    }
   },
   {
     "id": "FC-E2-02",
@@ -2765,7 +2771,10 @@
     "back": "Hidden ability to grow and succeed in the future. Example: Every student has the potential to learn new skills.",
     "lang": "en-US",
     "speak": "potential",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 32
+    }
   },
   {
     "id": "FC-E2-03",
@@ -2776,7 +2785,10 @@
     "back": "Caring more about helping others than about yourself. Example: Roberto Clemente was a selfless hero.",
     "lang": "en-US",
     "speak": "selfless",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 31
+    }
   },
   {
     "id": "FC-E2-04",
@@ -2787,7 +2799,10 @@
     "back": "Moved closer to someone or something. Example: The puppy wagged its tail as I approached the gate.",
     "lang": "en-US",
     "speak": "approached",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 29
+    }
   },
   {
     "id": "FC-E2-05",
@@ -2798,18 +2813,24 @@
     "back": "Moved your hand or head to tell someone what to do. Example: The teacher motioned for us to sit quietly.",
     "lang": "en-US",
     "speak": "motioned",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 28
+    }
   },
   {
     "id": "FC-E2-06",
     "subject": "English",
     "deck": "G2 Story & Power Words",
-    "front": "figured (out)",
-    "chunk": "fig-ured (v.)",
-    "back": "Solved or understood something by thinking. Example: Helen figured out that water had a name!",
+    "front": "figured",
+    "chunk": "figure → figured",
+    "back": "Worked something out by thinking. Example: We figured out how to open the box.",
     "lang": "en-US",
-    "speak": "figured out",
-    "type": "word"
+    "speak": "figured",
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 26
+    }
   },
   {
     "id": "FC-E2-07",
@@ -2820,18 +2841,26 @@
     "back": "A number of similar things coming one after another. Example: Our team won a series of four soccer games.",
     "lang": "en-US",
     "speak": "series",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 30
+    }
   },
   {
     "id": "FC-E2-08",
     "subject": "English",
+    "type": "word",
     "deck": "G2 Story & Power Words",
     "front": "deal",
-    "chunk": "d-ea-l (n.)",
-    "back": "An agreement (a fair deal) or a large amount (a great deal).",
+    "chunk": "Story word · agreement",
+    "back": "An agreement. To make a deal is to agree on what each person will do.",
     "lang": "en-US",
     "speak": "deal",
-    "type": "word"
+    "tip": "Tell someone what each person agreed to do.",
+    "example": "We made a deal. I will feed the dog and you will walk it.",
+    "sets": {
+      "G2 · Key vocabulary": 25
+    }
   },
   {
     "id": "FC-E2-09",
@@ -2842,7 +2871,10 @@
     "back": "A stick under the arm that helps an injured person walk. Example: Tom used a crutch after hurting his ankle.",
     "lang": "en-US",
     "speak": "crutch",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 17
+    }
   },
   {
     "id": "FC-E2-10",
@@ -2858,13 +2890,18 @@
   {
     "id": "FC-E2-11",
     "subject": "English",
+    "type": "word",
     "deck": "G2 Story & Power Words",
     "front": "honor",
-    "chunk": "hon-or (silent h → an honor!)",
-    "back": "A special award or great respect. Example: It was an honor to win a medal for our school!",
+    "chunk": "Story word · verb and noun",
+    "back": "To praise someone for what they did or show respect for them. As a noun, it can mean a special privilege.",
     "lang": "en-US",
     "speak": "honor",
-    "type": "word"
+    "tip": "The h is silent. Say “an honor.”",
+    "example": "We honor the runners after the race. It was an honor to meet them.",
+    "sets": {
+      "G2 · Key vocabulary": 23
+    }
   },
   {
     "id": "FC-E2-12",
@@ -2875,7 +2912,10 @@
     "back": "Very unusual and hard to find. Example: That golden Pokemon card is very rare!",
     "lang": "en-US",
     "speak": "rare",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 24
+    }
   },
   {
     "id": "FC-E2-13",
@@ -2913,13 +2953,15 @@
   {
     "id": "FC-E2-16",
     "subject": "English",
+    "type": "word",
     "deck": "G2 Story & Power Words",
     "front": "bellowed & munch",
     "chunk": "bel-lowed / m-u-n-ch",
-    "back": "Bellowed = shouted in a loud, deep voice. Munch = chewed food loudly and happily.",
+    "back": "Bellowed means shouted loudly. To munch is to chew with steady bites.",
     "lang": "en-US",
-    "speak": "bellowed, munch",
-    "type": "word"
+    "speak": "bellowed & munch",
+    "tip": "Which action makes a louder sound?",
+    "example": "The giant bellowed. The rabbits kept munching."
   },
   {
     "id": "FC-E2-17",
@@ -3012,13 +3054,15 @@
   {
     "id": "FC-E2-25",
     "subject": "English",
+    "type": "word",
     "deck": "G2 Story & Power Words",
     "front": "OREO Persuasive Essay",
-    "chunk": "Final Exam Writing Structure",
-    "back": "O = Opinion, R1 = Reason 1 + E1 = Example 1, R2 = Reason 2 + E2 = Example 2, O = Opinion restated clearly at the end!",
+    "chunk": "Persuasive writing",
+    "back": "State your opinion. Give three reasons, each with an example. End with your opinion in different words.",
     "lang": "en-US",
-    "speak": "Opinion, Reason, Example, Opinion",
-    "type": "word"
+    "speak": "OREO Persuasive Essay",
+    "tip": "For these two assignments, plan at least eight detailed sentences.",
+    "example": "First, dogs keep us active. For example, we walk ours every morning."
   },
   {
     "id": "FC-EPW-01",
@@ -3233,18 +3277,24 @@
     "back": "chew food loudly and happily Example: Rabbits love to munch on crunchy carrots.",
     "lang": "en-US",
     "speak": "munch. Rabbits love to munch on crunchy carrots.",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 1
+    }
   },
   {
     "id": "FC-EST-02",
     "subject": "English",
     "deck": "HMH Story Vocab (First Half)",
-    "front": "bellow / bellowed",
-    "chunk": "(v.) Story Power Word",
-    "back": "shout in a very loud, deep voice Example: The giant bellowed across the tall mountain.",
+    "front": "bellowed",
+    "chunk": "bellow → bellowed",
+    "back": "Shouted in a loud, deep voice. Example: The coach bellowed across the noisy field.",
     "lang": "en-US",
-    "speak": "bellow / bellowed. The giant bellowed across the tall mountain.",
-    "type": "word"
+    "speak": "bellowed",
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 2
+    }
   },
   {
     "id": "FC-EST-03",
@@ -3255,7 +3305,10 @@
     "back": "not gentle; bumpy or too wild Example: Playing tag on the rough rocks is dangerous.",
     "lang": "en-US",
     "speak": "rough. Playing tag on the rough rocks is dangerous.",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 3
+    }
   },
   {
     "id": "FC-EST-04",
@@ -3266,7 +3319,10 @@
     "back": "deal with or control a problem Example: She took a deep breath to handle her anger.",
     "lang": "en-US",
     "speak": "handle. She took a deep breath to handle her anger.",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 4
+    }
   },
   {
     "id": "FC-EST-05",
@@ -3277,7 +3333,10 @@
     "back": "calm down; relaxed and not upset Example: Count to ten to cool down when you feel mad.",
     "lang": "en-US",
     "speak": "cool. Count to ten to cool down when you feel mad.",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 5
+    }
   },
   {
     "id": "FC-EST-06",
@@ -3288,18 +3347,24 @@
     "back": "move up and down after hitting something Example: Watch the basketball bounce high in the gym!",
     "lang": "en-US",
     "speak": "bounce. Watch the basketball bounce high in the gym!",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 6
+    }
   },
   {
     "id": "FC-EST-07",
     "subject": "English",
     "deck": "HMH Story Vocab (First Half)",
-    "front": "grin / grinned",
-    "chunk": "(v.) Story Power Word",
-    "back": "smile widely Example: Leo grinned when he saw his birthday cake.",
+    "front": "grinned",
+    "chunk": "grin → grinned",
+    "back": "Smiled widely. Example: I grinned when my puppy brought me a sock.",
     "lang": "en-US",
-    "speak": "grin / grinned. Leo grinned when he saw his birthday cake.",
-    "type": "word"
+    "speak": "grinned",
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 7
+    }
   },
   {
     "id": "FC-EST-09",
@@ -3310,7 +3375,10 @@
     "back": "decided and prepared ahead of time Example: We planned a surprise picnic for Mom.",
     "lang": "en-US",
     "speak": "planned. We planned a surprise picnic for Mom.",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 9
+    }
   },
   {
     "id": "FC-EST-10",
@@ -3321,7 +3389,10 @@
     "back": "as good as possible; no mistakes Example: Today's sunny weather is perfect for soccer.",
     "lang": "en-US",
     "speak": "perfect. Today's sunny weather is perfect for soccer.",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 10
+    }
   },
   {
     "id": "FC-EST-11",
@@ -3332,7 +3403,10 @@
     "back": "a basket with a lid for dirty laundry Example: Please put your muddy socks into the hamper.",
     "lang": "en-US",
     "speak": "hamper. Please put your muddy socks into the hamper.",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 11
+    }
   },
   {
     "id": "FC-EST-12",
@@ -3343,7 +3417,10 @@
     "back": "an event that goes terribly wrong Example: Dropping the whole cake on the floor was a disaster!",
     "lang": "en-US",
     "speak": "disaster. Dropping the whole cake on the floor was a disaster!",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 12
+    }
   },
   {
     "id": "FC-EST-13",
@@ -3354,7 +3431,10 @@
     "back": "an angry frown Example: The grumpy pirate had a dark scowl on his face.",
     "lang": "en-US",
     "speak": "scowl. The grumpy pirate had a dark scowl on his face.",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 13
+    }
   },
   {
     "id": "FC-EST-14",
@@ -3365,7 +3445,10 @@
     "back": "the way someone feels Example: Winning the game put everyone in a cheerful mood.",
     "lang": "en-US",
     "speak": "mood. Winning the game put everyone in a cheerful mood.",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 14
+    }
   },
   {
     "id": "FC-EST-15",
@@ -3376,7 +3459,10 @@
     "back": "feeling sick to your stomach Example: Spinning around fast made my stomach feel queasy.",
     "lang": "en-US",
     "speak": "queasy. Spinning around fast made my stomach feel queasy.",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 15
+    }
   },
   {
     "id": "FC-EST-16",
@@ -3387,7 +3473,10 @@
     "back": "moved or played with something nervously Example: Waiting for his turn, Jack fiddled with his pencil.",
     "lang": "en-US",
     "speak": "fiddled. Waiting for his turn, Jack fiddled with his pencil.",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 16
+    }
   },
   {
     "id": "FC-EST-18",
@@ -3398,7 +3487,10 @@
     "back": "a special path or oval course for running races Example: Wilma ran fast around the school track.",
     "lang": "en-US",
     "speak": "track. Wilma ran fast around the school track.",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 18
+    }
   },
   {
     "id": "FC-EST-19",
@@ -3409,7 +3501,10 @@
     "back": "feeling pleased about something good you or others did Example: My dad was very proud of my neat handwriting.",
     "lang": "en-US",
     "speak": "proud. My dad was very proud of my neat handwriting.",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 19
+    }
   },
   {
     "id": "FC-EST-20",
@@ -3420,7 +3515,10 @@
     "back": "do an activity often so you become better at it Example: If we practice passing every day, our team will improve.",
     "lang": "en-US",
     "speak": "practice. If we practice passing every day, our team will improve.",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 20
+    }
   },
   {
     "id": "FC-EST-21",
@@ -3431,7 +3529,10 @@
     "back": "a team race where each runner does part and passes a baton Example: Four runners on our team won the relay race!",
     "lang": "en-US",
     "speak": "relay. Four runners on our team won the relay race!",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 21
+    }
   },
   {
     "id": "FC-EST-22",
@@ -3442,7 +3543,10 @@
     "back": "reaching a goal after hard work Example: Thomas Edison worked hard until his lightbulb was a success.",
     "lang": "en-US",
     "speak": "success. Thomas Edison worked hard until his lightbulb was a success.",
-    "type": "word"
+    "type": "word",
+    "sets": {
+      "G2 · Key vocabulary": 22
+    }
   },
   {
     "id": "FC-EST-26",
@@ -10970,13 +11074,11 @@
     "deck": "English · Grammar & Writing Rules",
     "front": "Subject-Verb Agreement (SVA)",
     "chunk": "Singular vs. Plural verb",
-    "back": "1 subject (he/she/it/dog/class) → verb gets -s / is / has. 2+ subjects (they/we/dogs) → NO -s / are / have.",
+    "back": "With a regular present-tense verb, use the base form with I, you, we and they. Add s or es with he, she, it or a single name.",
     "lang": "en-US",
     "speak": "Subject-Verb Agreement (SVA)",
-    "explain": "In the simple present tense, your Subject and Verb must agree in number—use the easy 'One-S Rule' to get it right every time! Step 1: Count the Subject. If it is ONE singular person, animal, or thing (like 'he, she, it, the shark, Mr. Tansey'), the noun has no plural '-s,' so hand the '-s' (or '-es') to the verb ('swims, teaches, is, has'). Step 2: If the Subject is plural (2 or more, like 'they, we, the sharks, Leo and Mia'), the noun group is plural, so use the base verb with NO '-s' ('swim, teach, are, have'). Step 3: Remember the two friendly rule-breakers: 'I' and 'you' always take the base verb with NO '-s' ('I play, you read').",
-    "example": "Singular (1): The shark swims fast. / Mr. Tansey teaches English.\nPlural (2+): The sharks swim fast. / Mr. Tansey and Mr. Condie teach English.",
-    "tip": "Picture a seesaw with ONE '-s' token: if the noun doesn't hold the '-s,' hand it to the verb! Ask Austin: Pick the right verb: 'Austin and Mia (love / loves) reading biographies.'",
-    "practice": "Q1: Choose the correct verb: (a) Clark the Shark (love / loves) his ocean school. (b) Austin and his teammates (practice / practices) passing every Saturday.\nAnswer: (a) loves; (b) practice. In (a), Clark is singular (1 shark), so the verb takes -s ('loves'). In (b), 'Austin and his teammates' is plural (more than 1 person), so the verb stays plain ('practice').\nQ2: Find and fix the SVA mistake in this sentence: 'My teacher always explain the math steps clearly.'\nAnswer: My teacher always explains the math steps clearly. Because 'My teacher' is singular (1 person), the present-tense verb needs -s: 'explains.'"
+    "practice": "Q1: Choose play or plays. I ___ outside. My sister ___ inside.\nAnswer: I play outside. My sister plays inside.\nQ2: Choose watch or watches. You ___ birds. The class ___ birds.\nAnswer: You watch birds. The class watches birds.",
+    "tip": "Replace the subject with a pronoun first. For be, use am, is or are."
   },
   {
     "id": "KP-EN-024",
@@ -11179,44 +11281,38 @@
     "type": "concept",
     "deck": "English · Grammar & Writing Rules",
     "front": "OREO Persuasive Writing Formula",
-    "chunk": "Final Exam Essay (Best Pet / Mini Market)",
-    "back": "O = Opinion (\"In my opinion...\") · R1 = Reason 1 + E1 = Example 1 · R2 = Reason 2 + E2 = Example 2 · O = Opinion restated (\"For all these reasons...\").",
+    "chunk": "Best pet · persuasive writing",
+    "back": "For the pet and market assignments, write at least eight detailed sentences. Open with your opinion. Give three reasons, each with its own example. Close by restating your opinion.",
     "lang": "en-US",
     "speak": "OREO Persuasive Writing Formula",
-    "explain": "The OREO Persuasive Writing Formula works just like a real OREO cookie—two sturdy chocolate cookies hold the delicious cream filling in the middle! Step 1: Top O (Opinion) — state your clear opinion right away using a starter like 'In my opinion...' or 'I strongly believe...' Step 2: R1 + E1 (Reason 1 + Example 1) — give your first strong reason ('First...') and prove it with a concrete mini-story or detail ('For example...'). Step 3: R2 + E2 (Reason 2 + Example 2) — give a SECOND, DIFFERENT reason ('Second...') backed by its own specific example ('For instance...'). Step 4: Bottom O (Opinion Restated) — wrap up smoothly with 'For all these reasons...' so the reader feels convinced!",
-    "example": "O: In my opinion, a puppy is the best pet!\nR1+E1: First, puppies are playful. For example, we can catch frisbees in the sunny park.\nR2+E2: Second, they are loyal. For instance, a puppy cuddles you when you feel sad.\nO: For all these reasons, a puppy is truly the most wonderful pet!",
-    "tip": "Don't repeat the same reason twice, and NEVER forget the bottom cookie (closing restated Opinion)! Ask Austin: What do the four letters O-R-E-O stand for?",
-    "practice": "Q1: Label each sentence O, R1, E1, R2, E2, or Closing O: (1) In my opinion, reading is the best hobby. (2) First, books teach cool facts. (3) For example, I learned how Edison made light bulbs! (4) For all these reasons, everyone should read every day.\nAnswer: (1) O (Opinion)  (2) R1 (Reason 1)  (3) E1 (Example 1)  (4) Closing O (Opinion restated). Notice it still needs a second Reason + Example (R2 + E2) to make a complete, full-score OREO paragraph!\nQ2: Spot the weakness in this OREO middle: 'First, puppies are super cute. Second, puppies are adorable.' How should you fix Reason 2?\nAnswer: The two reasons repeat the exact same idea ('cute' and 'adorable'). Change R2 to a DIFFERENT reason and add an example—for instance: 'Second, puppies are playful and help you get exercise. For example, you can play fetch together at the park.'"
+    "practice": "Q1: If the reason is “Dogs help us exercise,” which example fits better, walking a dog or brushing it?\nAnswer: Walking the dog gets us moving. Brushing shows how we care for it.\nQ2: Plan three reasons for choosing a dog. Give each one an example.\nAnswer: Exercise: we take walks. Company: my dog sits with me when I read. Responsibility: I fill its water bowl each day.",
+    "tip": "Add a title and picture. Indent paragraphs, use transition words and descriptive adjectives, and check spelling and punctuation."
   },
   {
     "id": "KP-EWR-002",
     "subject": "English",
     "type": "concept",
     "deck": "English · Grammar & Writing Rules",
-    "front": "Mini Market Persuasive Poster (5 Parts)",
-    "chunk": "English + SS Crossover Rubric",
-    "back": "1. Attention-grabbing question/headline · 2. Simple bold logo · 3. Catchy rhyming/alliteration slogan · 4. 2–3 feature bullets with exciting adjectives · 5. Clear price + Call to Action!",
+    "front": "Mini Market poster checklist",
+    "chunk": "Poster planning",
+    "back": "Show the company name, product name, a product picture or photo, a logo, a slogan and the price. Add persuasive writing. Use bright colors and neat lettering.",
     "lang": "en-US",
-    "speak": "Mini Market Persuasive Poster (5 Parts)",
-    "explain": "The Mini Market Persuasive Poster combines English persuasive writing with Social Studies economics, and teachers score it using 5 exact must-have parts! Step 1: Open at the top with a bold, attention-grabbing Headline or Question ('Tired of Losing Your Page?'). Step 2: Design a simple, bold Logo (a clean picture symbol buyers recognize instantly) paired with a catchy Slogan (memorable words using rhyme or alliteration!). Step 3: List 2–3 short product benefits with exciting adjectives ('durable, sparkling, hand-crafted') so customers see why your item is worth buying. Step 4: Finish clearly with the Price and an urgent Call to Action ('Only $2 at Booth 3 — Grab Yours Today!').",
-    "example": "Headline: Tired of Losing Your Page?\nLogo: Golden soccer ball on a book  |  Slogan: 'Read Like a Pro — Mark Where You Go!'\nBullets: Durable laminated card • Sparkling hand-drawn art\nPrice & CTA: Only $2 at Booth 3 — Grab Yours Today!",
-    "tip": "Remember the difference: Logo = simple PICTURE symbol; Slogan = catchy WORDS/phrase! Ask Austin: What makes a slogan catchy? (Rhyme or repeating starting sounds/alliteration!)",
-    "practice": "Q1: What is the difference between a Logo and a Slogan on a Mini Market poster? Give one example of each for a handmade soccer bookmark.\nAnswer: A Logo is a simple picture symbol (like a golden soccer ball drawn on an open book), while a Slogan is a catchy phrase using rhyme or alliteration (like 'Read Like a Pro — Mark Where You Go!').\nQ2: A student's poster has a Headline, a Logo, a Slogan, and 3 feature bullets, but shoppers don't know how much it costs or where to buy it. Which part is missing?\nAnswer: Part 5: Clear Price + Call to Action (for example, 'Only $2 at Booth 5 — Come Get Yours Before They Sell Out!'). Without a price and location, shoppers won't know how to buy your product."
+    "speak": "Mini Market poster checklist",
+    "practice": "Q1: A poster has a company logo. Why include a product picture too?\nAnswer: The logo identifies the company. The picture shows buyers what they will get.\nQ2: Write a line that tells a buyer why a bookmark is useful.\nAnswer: For example, “Save your page in seconds with our bright, easy-to-spot bookmark!”",
+    "tip": "Have someone point to every item on the finished poster."
   },
   {
     "id": "KP-EWR-003",
     "subject": "English",
     "type": "concept",
     "deck": "English · Grammar & Writing Rules",
-    "front": "Personal Narrative 5-Point Checklist",
-    "chunk": "SHSID Teacher Red-Pen Rubric",
-    "back": "1. Keep ALL verbs in Past Tense · 2. Time-order words (First, Next, Suddenly, Finally) · 3. 4+ exciting adjectives · 4. 1 simile (\"as fast as lightning\") · 5. Closing feeling sentence.",
+    "front": "Personal narrative checklist",
+    "chunk": "Midterm practice and classroom writing",
+    "back": "For the midterm practice, write a true story with a title and at least six sentences. Use four or more descriptive touches such as adjectives, adverbs or comparisons. Put events in order and close with a feeling.",
     "lang": "en-US",
-    "speak": "Personal Narrative 5-Point Checklist",
-    "explain": "This 5-Point Personal Narrative Checklist is built directly from SHSID Grade 2 teachers' red-pen grading comments so Austin can catch every common mistake before turning in his essay! Step 1: Tense Check — scan EVERY verb to make sure the whole story stays in Past Tense ('walked, cheered, felt') without accidentally slipping back to present tense ('am, have, run'). Step 2: Transition Check — underline time-order words ('First, Next, Suddenly, Finally') so events flow clearly. Step 3: Word-Choice Check — count at least 4 upgraded adjectives plus 1 vivid simile ('as fast as lightning'). Step 4: Ending Check — verify the last sentence shares a genuine closing feeling or lesson!",
-    "example": "Checked draft: 'One sunny Saturday (time), I sprinted (past) as fast as lightning (simile) down the huge, emerald field (exciting adj.). Finally, our brilliant team won! I felt thrilled and proud (closing feeling)!'",
-    "tip": "Most common lost points: switching from past tense back to 'am/have' mid-story, or stopping suddenly without a closing feeling sentence! Ask Austin: What are the 5 things you check before turning in a Personal Narrative?",
-    "practice": "Q1: Apply Check #1 (Past Tense) to fix 2 verb mistakes in this narrative sentence: 'Suddenly, I kick the soccer ball and I am so excited when it flew into the net!'\nAnswer: Suddenly, I kicked the soccer ball and I was so excited when it flew into the net! Because the story happened in the past, change 'kick' to 'kicked' and 'am' to 'was' so every verb matches 'flew.'\nQ2: Upgrade this plain narrative ending by adding 1 simile and 1 closing feeling sentence: 'Then I ran home fast. The end.'\nAnswer: Sample fix: 'Finally, I sprinted home as fast as lightning! I felt thrilled and proud of my amazing day.' Drop the plain 'The end,' use 'Finally,' add a vivid simile ('as fast as lightning'), and close with how you felt!"
+    "speak": "Personal narrative checklist",
+    "practice": "Q1: Must every description be an adjective?\nAnswer: No. You can also use an adverb or a comparison. For example, “I tiptoed quietly across the cold floor.”\nQ2: What is a good ending for a story about learning to ride a bike?\nAnswer: For example, “As I rode home by myself, I felt proud and a little surprised.”",
+    "tip": "The longer classroom writing rubric gives top detail marks for eight detailed sentences. Read the current prompt before you start."
   },
   {
     "id": "KP-EWR-004",
@@ -11285,13 +11381,14 @@
     "deck": "English · 8 SHSID Testable Stories",
     "front": "Story 1: Clark the Shark",
     "chunk": "Fantasy · Purpose: Entertain",
-    "back": "Clark plays too loud and rough at school. Mrs. Inkydink says \"There is a time and a place for everything.\" Clark makes rhymes (\"Stay cool in school!\") to practice self-control.",
+    "back": "Clark is so excited that he plays too roughly and speaks too loudly. His teacher helps him think about when to be calm. He uses rhymes to remember what to do.",
     "lang": "en-US",
     "speak": "Story 1: Clark the Shark",
-    "explain": "In 'Clark the Shark,' the author uses a silly ocean fantasy world to teach a real-life lesson about self-control and balance. Step 1: At the beginning, Clark loves school so much that he plays way too rough and loud—munching friends' lunches and crashing into everyone—until his classmates start avoiding him. Step 2: His teacher, Mrs. Inkydink, gives him golden advice: 'There is a time and a place for everything.' Step 3: At first Clark tries so hard to stay quiet that he feels miserable, but then he invents catchy rhymes like 'Stay cool in school!' to balance calm classroom behavior with wild playground fun. Step 4: Notice his true growth at the end—when a new giant squid acts rough at recess, Clark kindly teaches the new student how to play nicely too!",
-    "example": "Text evidence of growth:\nBefore: Clark munched others' lunches and bellowed in class.\nAfter: Clark repeated 'Stay cool in school!' and saved his big energy for playground tag!",
-    "tip": "Exam favorite! Remember Mrs. Inkydink's golden quote: 'There's a time and a place for everything.' Ask Austin: How did Clark solve his problem with the giant new squid at recess?",
-    "practice": "Q1: Cause & Effect — Why did Clark's friends stop playing with him at the beginning of 'Clark the Shark'?\nAnswer: Because Clark played too loud and rough (crashing around and munching their lunches), which scared and bothered his classmates.\nQ2: What lesson did Mrs. Inkydink teach Clark, and how did Clark remember to follow it?\nAnswer: Mrs. Inkydink taught him, 'There is a time and a place for everything.' Clark invented catchy rhymes like 'Stay cool in school!' to remind himself when to stay calm in class and when to play wild at recess."
+    "practice": "Q1: How do the rhymes help Clark?\nAnswer: They help him remember how to act at school.\nQ2: What makes the story fantasy?\nAnswer: The sea animals talk and go to school like children.",
+    "tip": "Give one example of a time for loud play and a time to be quiet.",
+    "sets": {
+      "G2 · Reading selections": 1
+    }
   },
   {
     "id": "KP-EST-002",
@@ -11300,13 +11397,14 @@
     "deck": "English · 8 SHSID Testable Stories",
     "front": "Story 2: Working with Others",
     "chunk": "Informational · Purpose: Inform",
-    "back": "Uses headings & real photographs to teach conflict steps: 1. Calm down instead of arguing; 2. Listen to the other person; 3. Share ideas, apologize, and compromise.",
+    "back": "When people disagree, calm down, listen to each other and take turns talking. Apologize if you hurt someone. Agree on what you can do differently next time.",
     "lang": "en-US",
     "speak": "Story 2: Working with Others",
-    "explain": "'Working with Others' is an Informational Text written to INFORM kids how to solve everyday disagreements peacefully and fairly. Step 1: Notice how the author uses bold Headings and real-life Photographs to organize each conflict-solving step so readers can find key ideas quickly. Step 2: Memorize the core conflict-resolution toolkit: first calm down instead of yelling or fighting, next listen carefully without interrupting, and then share ideas, apologize when wrong, and compromise. Step 3: Remember the key vocabulary word 'compromise'—it means both people give up a tiny bit of what they want so everyone gets a fair middle solution!",
-    "example": "Main Idea: People can solve disagreements peacefully by using respectful teamwork steps.\nSupporting Details: 1. Take a breath to cool down. 2. Listen without interrupting. 3. Compromise fairly.",
-    "tip": "Know the word 'compromise' = each person gives a little to find a fair middle solution! Ask Austin: According to 'Working with Others,' what should you do FIRST when you start feeling angry during a disagreement?",
-    "practice": "Q1: According to 'Working with Others,' what is a 'compromise'? Give one realistic Grade 2 example.\nAnswer: A compromise is when both people give a little to reach a fair agreement. Example: Two friends want different games at recess, so they agree to play soccer for 10 minutes and tag for 10 minutes.\nQ2: How do the Headings and Photographs in 'Working with Others' help the reader?\nAnswer: Headings tell you what each section is mostly about, and real Photographs show examples of kids listening, sharing, and solving conflicts politely."
+    "practice": "Q1: Why might you take a few slow breaths before you talk?\nAnswer: It can help you feel calm enough to listen.\nQ2: Two people want to use one ball. Suggest a fair plan.\nAnswer: For example, take turns or choose a game both people can play.",
+    "tip": "Find a heading and explain how it helps a reader find advice.",
+    "sets": {
+      "G2 · Reading selections": 2
+    }
   },
   {
     "id": "KP-EST-003",
@@ -11315,13 +11413,14 @@
     "deck": "English · 8 SHSID Testable Stories",
     "front": "Story 3: Picture Day Perfection",
     "chunk": "Realistic Fiction · Purpose: Entertain",
-    "back": "Twist: The boy WANTS the worst school photo on purpose (bedhead, stained wrinkled shirt, scowl), yet when the photographer says \"Smile!\", he grins and takes a great photo!",
+    "back": "The boy plans a terrible school photo. He wakes up with messy hair and spills syrup at breakfast. His big smile spoils his plan, but his mom loves the picture.",
     "lang": "en-US",
     "speak": "Story 3: Picture Day Perfection",
-    "explain": "'Picture Day Perfection' is a hilarious 1st-Person Realistic Fiction story built around a surprise twist, making it a favorite for Sequencing and Character Mood questions! Step 1: Track the morning events in order: the boy wakes up with wild bedhead, digs a wrinkled stained shirt out of the hamper, spills pancake syrup on himself, and practices a grumpy scowl. Step 2: Notice the big twist—he wasn't having bad luck at all; he actually PLANNED to take the worst school picture ever! Step 3: Watch his mood flip at the end—when the cheerful photographer says 'Smile!' and snaps the shot, the boy accidentally lets out a huge, genuine grin, ruining his 'terrible photo' plan while delighting his mom.",
-    "example": "Event sequence: Woke up with bedhead -> Grabbed wrinkled shirt from hamper -> Spilled syrup -> Practiced a scowl -> Accidentally grinned for the camera!",
-    "tip": "Don't confuse the genre! Even though the twist is silly, everything in the story COULD happen in real life -> Realistic Fiction! Ask Austin: Why did the boy want to take a terrible photo on Picture Day?",
-    "practice": "Q1: Why is 'Picture Day Perfection' Realistic Fiction instead of Fantasy?\nAnswer: Because even though the story is made up and funny, the characters and events (waking up with messy hair, spilling syrup, taking school photos) could really happen in everyday life.\nQ2: Put these events in order (1–4): [ ] He accidentally grins for the camera.  [ ] He pulls a wrinkled shirt from the hamper.  [ ] He spills syrup on his shirt at breakfast.  [ ] He wakes up with messy bedhead.\nAnswer: 4, 2, 3, 1. Follow his morning from wake-up to school: (1) Wakes up with messy bedhead -> (2) Pulls a wrinkled shirt from the hamper -> (3) Spills syrup on his shirt at breakfast -> (4) Accidentally grins for the camera."
+    "practice": "Q1: Why is the story realistic fiction?\nAnswer: The story is made up, but these events could happen to a real student.\nQ2: What happens first, the syrup spill or the photo? Why is the ending a surprise?\nAnswer: He spills syrup first. He hoped for a terrible picture, but his mom thinks it is his best.",
+    "tip": "Retell the beginning, middle and end from the boy’s point of view.",
+    "sets": {
+      "G2 · Reading selections": 3
+    }
   },
   {
     "id": "KP-EST-004",
@@ -11330,13 +11429,14 @@
     "deck": "English · 8 SHSID Testable Stories",
     "front": "Story 4: Being a Good Citizen",
     "chunk": "Informational · Purpose: Inform",
-    "back": "Main Idea: Kids and adults can be good citizens by following rules/laws, volunteering to help neighbors, cheering up sad (\"blue\") friends, and voting in mock/real elections.",
+    "back": "People can improve their community by following rules, learning about local news, volunteering and helping neighbors. Children can practice voting in a mock election.",
     "lang": "en-US",
     "speak": "Story 4: Being a Good Citizen",
-    "explain": "'Being a Good Citizen' is an Informational Text whose Central Idea is that BOTH kids and adults can make their community stronger every day. Step 1: Connect the Central Idea to its 3 big Supporting Detail buckets: following rules and laws to keep everyone safe, volunteering and showing kindness (such as picking up park litter or cheering up a friend who feels 'blue'), and participating in democracy by voting. Step 2: Notice how the author connects civic life to Grade 2 students—even though kids are too young for real elections, they practice good citizenship in school 'mock elections.' Step 3: Watch the idiom 'feeling blue' on vocabulary tests—it means feeling sad!",
-    "example": "Question: How can a Grade 2 student be a good citizen?\nText Evidence: Follow class rules, pick up park litter, give a kind compliment to a sad friend, and vote in a mock election.",
-    "tip": "Connect this text to Social Studies too—good citizens care for their local community! Ask Austin: In 'Being a Good Citizen,' what does it mean when a friend is feeling 'blue'?",
-    "practice": "Q1: In 'Being a Good Citizen,' what does the phrase 'feeling blue' mean, and how can a good citizen help a classmate who feels blue?\nAnswer: 'Feeling blue' is an idiom that means feeling sad. A good citizen can cheer up a classmate by giving a kind compliment, listening carefully, or inviting them to play.\nQ2: How can Grade 2 students practice voting before they turn 18?\nAnswer: They can take part in a school mock election—such as voting for a class activity, a favorite snack, or a student leader—to learn how fair voting works."
+    "practice": "Q1: Why do students hold a mock election?\nAnswer: It helps them learn how voting works.\nQ2: Which detail supports the idea that small acts can help a community?\nAnswer: For example, a friendly greeting can help a new neighbor feel welcome.",
+    "tip": "State the main idea and find two different supporting details.",
+    "sets": {
+      "G2 · Reading selections": 4
+    }
   },
   {
     "id": "KP-EST-005",
@@ -11345,13 +11445,14 @@
     "deck": "English · 8 SHSID Testable Stories",
     "front": "Biography 5: Wilma Rudolph (Against All Odds)",
     "chunk": "Biography · Chronological Order",
-    "back": "Born tiny in 1940 → caught polio at age 4 (wore leg brace) → family helped massage leg → trained with coach Ed Temple → won 3 Olympic Gold Medals in 1960 Rome Olympics!",
+    "back": "Wilma Rudolph had polio at age four. Her family helped her exercise her leg. She kept working at sports and won three gold medals at the 1960 Olympics.",
     "lang": "en-US",
     "speak": "Biography 5: Wilma Rudolph (Against All Odds)",
-    "explain": "'Against All Odds: Wilma Rudolph' is a Chronological Biography showing how determination and family support can overcome huge obstacles. Step 1: Trace her key timeline dates carefully: born tiny in 1940, caught polio at age 4 and wore a metal leg brace, walked without her brace at age 12 after years of leg massages and exercise with her family, won a bronze medal at the 1956 Melbourne Olympics (age 16), and made history with 3 GOLD medals at the 1960 Rome Olympics! Step 2: Always back up character traits like 'persistent' and 'courageous' with exact text evidence—she even ran on a twisted ankle in Rome and insisted that her hometown parade welcome everyone equally.",
-    "example": "Character Trait: Persistent (never gives up).\nText Evidence: Even after doctors said she would never walk again, Wilma worked with her family for years, removed her brace at age 12, and won 3 Olympic gold medals in 1960!",
-    "tip": "Don't mix up her two Olympics! 1956 Melbourne (age 16) = 1 bronze medal; 1960 Rome = 3 historic GOLD medals! Ask Austin: How did Wilma's mother and brothers and sisters help her recover?",
-    "practice": "Q1: Choose one character trait for Wilma Rudolph (persistent or courageous) and prove it with 2 facts from her biography.\nAnswer: Trait: Persistent. Evidence 1: After doctors said she might never walk again, she exercised daily with her family until she walked without her leg brace at age 12. Evidence 2: She trained hard with Coach Ed Temple and won 3 gold medals at the 1960 Rome Olympics. (Great reading answers always pair a trait with 2 text facts!)\nQ2: Compare Wilma's two Olympics: What medal(s) did she win in 1956 vs. 1960?\nAnswer: In 1956 (Melbourne), she won 1 bronze medal; in 1960 (Rome), she won 3 gold medals. Keep the years and medals paired: 1956 = 1 bronze, 1960 = 3 golds!"
+    "practice": "Q1: Why did her brothers and sisters help exercise her leg?\nAnswer: They wanted her leg to get stronger so she could walk again.\nQ2: Which two events show that she did not give up?\nAnswer: She worked to walk again after polio and later trained hard enough to win Olympic races.",
+    "tip": "Tell the events in time order. Then explain which detail shows persistence.",
+    "sets": {
+      "G2 · Reading selections": 5
+    }
   },
   {
     "id": "KP-EST-006",
@@ -11360,13 +11461,14 @@
     "deck": "English · 8 SHSID Testable Stories",
     "front": "Biography 6: Thomas Edison and the Light Bulb",
     "chunk": "Biography · Problem & Solution",
-    "back": "Problem: Smoky gas lamps & bulbs burning out fast. Edison pumped air out (vacuum) and tested thousands of filaments in Menlo Park until carbonized cotton/bamboo glowed for 1,200+ hours!",
+    "back": "Early bulbs did not last very long. Edison and his team tested different materials for the glowing part, called a filament. They kept trying to make a longer-lasting light.",
     "lang": "en-US",
     "speak": "Biography 6: Thomas Edison and the Light Bulb",
-    "explain": "'Thomas Edison and the Light Bulb' is a Biography built around a Problem-and-Solution structure that proves mistakes are stepping stones to discovery. Step 1: Identify the Problem—early gas lamps were smoky and dangerous, and early electric light bulbs burned out within minutes. Step 2: Track Edison's two key scientific solutions in his Menlo Park laboratory: first, he pumped air out of the glass bulb to create a vacuum so the filament would not burn up; second, he tested thousands of filament materials until carbonized cotton thread and bamboo glowed reliably for over 1,200 hours! Step 3: Use this story to prove character traits like 'curious,' 'creative,' and 'persistent.'",
-    "example": "Cause & Effect: Early filaments burned up fast in air (Cause) -> Edison pumped air out and tested bamboo/cotton filaments (Action) -> The bulb glowed safely for hundreds of hours (Effect)!",
-    "tip": "Great character-trait evidence word: CURIOUS & PERSISTENT! Ask Austin: What is a 'filament,' and what two plant materials finally worked well for Edison?",
-    "practice": "Q1: Why did Thomas Edison pump the air out of the glass light bulb?\nAnswer: He created a vacuum (removed the air) so the glowing filament inside would not burn up quickly when electricity ran through it.\nQ2: What is a 'filament,' and which two plant materials finally helped Edison's bulb last a long time?\nAnswer: A filament is the thin wire or thread inside a light bulb that glows when electricity passes through it. Carbonized cotton thread and bamboo finally worked best and stayed lit for a long time."
+    "practice": "Q1: What was the problem?\nAnswer: The glowing part of early light bulbs burned out too quickly.\nQ2: What did the team do that shows persistence?\nAnswer: They kept testing new materials after earlier attempts failed.",
+    "tip": "Ask for one detail from the biography that supports the answer.",
+    "sets": {
+      "G2 · Reading selections": 6
+    }
   },
   {
     "id": "KP-EST-007",
@@ -11375,13 +11477,14 @@
     "deck": "English · 8 SHSID Testable Stories",
     "front": "Biography 7: I Am Helen Keller",
     "chunk": "1st-Person (\"I\") Biography · Speech Bubbles",
-    "back": "Fever at 19 months left Helen blind & deaf. At age 7, teacher Anne Sullivan spelled W-A-T-E-R into her hand at the water pump! Helen learned Braille, finished college, and helped others.",
+    "back": "Helen used motions to communicate. Her teacher, Anne (Annie) Sullivan, spelled a word into her hand while water ran over her other hand. Helen connected the word to the water. She later read Braille by touch.",
     "lang": "en-US",
     "speak": "Biography 7: I Am Helen Keller",
-    "explain": "'I Am Helen Keller' is a memorable 1st-Person ('I') Biography that uses comic-style Speech Bubbles to bring Helen's turning point to life! Step 1: Understand the Beginning—at 19 months old, a high fever left Helen blind and deaf, making her feel trapped in a dark, silent world where she threw frustrated tantrums. Step 2: Spot the dramatic Turning Point—when Helen was 7, teacher Anne Sullivan arrived and spelled words into her hand; at the outdoor water pump, Anne ran cool water over one hand while spelling W-A-T-E-R into the other, and Helen suddenly realized that words name real objects! Step 3: Follow her inspiring achievements—she learned 30 words that very day, mastered Braille (raised dots for reading by touch), graduated from college, and spent her life helping others.",
-    "example": "Before turning point: Helen copied finger-spelling like a game without knowing words named real objects.\nAfter turning point: At the water pump, she connected 'W-A-T-E-R' to cool water and unlocked communication!",
-    "tip": "Remember the contrast between 'Before' and 'After' Anne Sullivan arrived—a classic exam reading question! Ask Austin: How does Helen Keller read books without being able to see? (Using raised dots called Braille!)",
-    "practice": "Q1: Describe the Turning Point in 'I Am Helen Keller.' How did Helen's life change right after that moment?\nAnswer: At the water pump, Anne Sullivan ran cool water over one of Helen's hands while spelling W-A-T-E-R into her other hand. Helen suddenly realized that words name real things—she learned 30 words that very day and could finally communicate!\nQ2: How did Helen Keller read books without being able to see, and what special graphic feature does this biography use?\nAnswer: She read using Braille, a system of raised dots felt with her fingertips. The biography uses Speech Bubbles to show the exact words characters speak aloud."
+    "practice": "Q1: Why did Annie spell the word while Helen felt water?\nAnswer: Helen could connect the letters she felt with the real thing they named.\nQ2: How could Helen read a book without seeing print?\nAnswer: She used her fingers to feel raised dots in Braille.",
+    "tip": "Answer in a complete sentence. Include both what the teacher did and what Helen learned.",
+    "sets": {
+      "G2 · Reading selections": 7
+    }
   },
   {
     "id": "KP-EST-008",
@@ -11396,7 +11499,205 @@
     "explain": "'Roberto Clemente' is a Biography centered on a powerful Central Message: true greatness is measured not only by sports trophies, but by how selflessly you help others! Step 1: Trace his humble beginning—growing up poor in Puerto Rico, young Roberto practiced baseball using a soup can and a tree branch, proving his passion and hard work. Step 2: Track his baseball glory and perseverance—as #21 for the Pittsburgh Pirates, he pushed past unfair treatment and prejudice in the United States to achieve 3,000 career hits. Step 3: Remember why he is honored as a selfless hero—he ran free baseball clinics for kids and died in a 1972 plane crash while personally flying food and medical supplies to earthquake victims in Nicaragua.",
     "example": "Central Message: True greatness is measured not just by trophies, but by how selflessly you help others.\nEvidence: Roberto ran free kids' clinics and personally flew relief supplies after the 1972 Nicaragua earthquake.",
     "tip": "Compare-and-Contrast favorite! Both Wilma Rudolph and Roberto Clemente were great athletes who used their fame to help others and fight for fairness. Ask Austin: How did Roberto practice baseball when he was a boy with no money for gear?",
-    "practice": "Q1: What is the Central Message of 'Roberto Clemente,' and what event from 1972 best proves he was selfless?\nAnswer: Central Message: Being a true hero means using your success to help others selflessly. Proof: In 1972, Roberto personally boarded a plane to deliver food and medical supplies to earthquake victims in Nicaragua.\nQ2: How did young Roberto Clemente show determination even when his family could not afford real baseball gear?\nAnswer: He practiced batting in Puerto Rico by hitting empty soup cans with a tree branch (a guava stick), proving he never gave up on his dream."
+    "practice": "Q1: What is the Central Message of 'Roberto Clemente,' and what event from 1972 best proves he was selfless?\nAnswer: Central Message: Being a true hero means using your success to help others selflessly. Proof: In 1972, Roberto personally boarded a plane to deliver food and medical supplies to earthquake victims in Nicaragua.\nQ2: How did young Roberto Clemente show determination even when his family could not afford real baseball gear?\nAnswer: He practiced batting in Puerto Rico by hitting empty soup cans with a tree branch (a guava stick), proving he never gave up on his dream.",
+    "sets": {
+      "G2 · Reading selections": 8
+    }
+  },
+  {
+    "id": "KP-ENG-001",
+    "subject": "English",
+    "type": "concept",
+    "deck": "Reading, language and writing",
+    "front": "Alphabetical order and guide words",
+    "chunk": "Dictionary skills",
+    "back": "Compare the first letters. If they match, move to the next letter. A shorter word comes first when the whole word is a matching prefix. Guide words mark the first and last entry on a page.",
+    "lang": "en-US",
+    "speak": "Alphabetical order and guide words",
+    "practice": "Q1: Put track, tree and train in order.\nAnswer: track, train, tree. The first two start with tra. Compare c and i.\nQ2: Would crab be on a page from coat to cup?\nAnswer: Yes. Crab comes after coat and before cup.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-ENG-002",
+    "subject": "English",
+    "type": "concept",
+    "deck": "Reading, language and writing",
+    "front": "What changes with -ed and -ing?",
+    "chunk": "Word endings",
+    "back": "Start with the base verb. Add -ed for a regular past action. Use -ing with a form of be for an action in progress. Compare jump, jumped, jumping with plan, planned, planning and smile, smiled, smiling.",
+    "lang": "en-US",
+    "speak": "What changes with -ed and -ing?",
+    "practice": "Q1: Change grin to the past and to the form used after is.\nAnswer: grinned, grinning. Double the final n after the single short vowel.\nQ2: Yesterday I run to school. What changes?\nAnswer: Yesterday I ran to school. Run has an irregular past tense.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-ENG-003",
+    "subject": "English",
+    "type": "concept",
+    "deck": "Reading, language and writing",
+    "front": "Short vowels and digraphs",
+    "chunk": "Sound out a word",
+    "back": "Hear the short vowels in cat, bed, sit, hot and sun. A digraph has two letters that make one sound, like sh in ship, ch in chin, th in thin or ck in duck.",
+    "lang": "en-US",
+    "speak": "Short vowels and digraphs",
+    "practice": "Q1: How many sounds are in shop?\nAnswer: Three. The sh makes one sound, followed by short o and p.\nQ2: Which starts with a digraph, ship or slip?\nAnswer: Ship. In slip you hear both s and l.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-ENG-004",
+    "subject": "English",
+    "type": "concept",
+    "deck": "Reading, language and writing",
+    "front": "Two sounds of oo and the sound in push",
+    "chunk": "Vowel teams",
+    "back": "Read moon and book aloud. The oo in book sounds like the u in push. The oo in moon sounds like the vowel in blue, fruit and grew.",
+    "lang": "en-US",
+    "speak": "Two sounds of oo and the sound in push",
+    "practice": "Q1: Which word rhymes with look, cook or boot?\nAnswer: Cook. Cook and look share the shorter oo sound.\nQ2: Sort new, suit and glue by the spelling of the vowel team.\nAnswer: new has ew, suit has ui and glue has ue.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-ENG-005",
+    "subject": "English",
+    "type": "concept",
+    "deck": "Reading, language and writing",
+    "front": "Which spelling makes that sound?",
+    "chunk": "Vowel teams and other vowel sounds",
+    "back": "Listen for the shared sound in pause, saw and taught. Compare head with bed, then watch with hot. The same sound can have different spellings.",
+    "lang": "en-US",
+    "speak": "Which spelling makes that sound?",
+    "practice": "Q1: Find the vowel spellings in cause, claw and caught.\nAnswer: au, aw and augh.\nQ2: Does bread have the vowel sound in bed or bead? Which letter in watch makes the short o sound in our word sort?\nAnswer: Bread sounds like bed. The a in watch makes the short o sound.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-ENG-006",
+    "subject": "English",
+    "type": "concept",
+    "deck": "Reading, language and writing",
+    "front": "One noun or more than one?",
+    "chunk": "Singular and plural nouns",
+    "back": "A noun names a person, place, thing or idea. Add s to most nouns. Words ending in s, sh, ch or x often take es. Some plurals change in other ways.",
+    "lang": "en-US",
+    "speak": "One noun or more than one?",
+    "practice": "Q1: Write the plurals of box, dish and child.\nAnswer: boxes, dishes, children.\nQ2: Which is correct for two animals, cats or cat’s?\nAnswer: Cats. Cat’s can show that something belongs to one cat.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-ENG-007",
+    "subject": "English",
+    "type": "concept",
+    "deck": "Reading, language and writing",
+    "front": "Am, is, are, was or were?",
+    "chunk": "The verb be",
+    "back": "Today I am, you are, she is, we are and they are. Yesterday I was, you were, she was, we were and they were.",
+    "lang": "en-US",
+    "speak": "Am, is, are, was or were?",
+    "practice": "Q1: We ___ late yesterday, but today we ___ early.\nAnswer: were, are.\nQ2: I ___ ready now. My sister ___ ready an hour ago.\nAnswer: am, was.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-ENG-008",
+    "subject": "English",
+    "type": "concept",
+    "deck": "Reading, language and writing",
+    "front": "Choose and, but or so",
+    "chunk": "Compound sentences",
+    "back": "Use and to add information, but for a contrast and so for a result. Put a comma before the joining word when both sides are complete sentences.",
+    "lang": "en-US",
+    "speak": "Choose and, but or so",
+    "practice": "Q1: Join these ideas. I wanted to play. It was raining.\nAnswer: I wanted to play, but it was raining.\nQ2: Join these ideas. I was tired. I went to bed.\nAnswer: I was tired, so I went to bed.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-ENG-009",
+    "subject": "English",
+    "type": "concept",
+    "deck": "Reading, language and writing",
+    "front": "What is a biography?",
+    "chunk": "Main idea and supporting details",
+    "back": "A biography tells the story of a real person’s life. State what the author wants you to understand about that person, then find events that support your idea.",
+    "lang": "en-US",
+    "speak": "What is a biography?",
+    "practice": "Q1: Which is a main idea, “Wilma kept trying” or “Wilma won three gold medals in 1960”?\nAnswer: Wilma kept trying. The medals are one detail that can help support the idea.\nQ2: How can a timeline help you read a biography?\nAnswer: It shows when events happened and which came first.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-ENG-010",
+    "subject": "English",
+    "type": "concept",
+    "deck": "Reading, language and writing",
+    "front": "Tell a true story from your life",
+    "chunk": "Summer vacation and a special memory",
+    "back": "Pick one summer moment or another important event from your past. Name the people and place. Tell what happened in order, using I and past-tense verbs. End with how you felt or what you learned.",
+    "lang": "en-US",
+    "speak": "Tell a true story from your life",
+    "practice": "Q1: Which opening gives more detail, “It was fun” or “Last July, Grandpa taught me to swim at the pool”?\nAnswer: The second one tells when, who, what and where.\nQ2: Give a possible closing for that swimming story.\nAnswer: I felt proud when I finally floated all by myself.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-ENG-011",
+    "subject": "English",
+    "type": "concept",
+    "deck": "Reading, language and writing",
+    "front": "Why should someone buy your product?",
+    "chunk": "Mini Market writing",
+    "back": "Think of three features. Match each one to a benefit for your buyer. Choose a precise adjective, give an example and end by restating why the product is worth buying.",
+    "lang": "en-US",
+    "speak": "Why should someone buy your product?",
+    "practice": "Q1: Turn “My bag has a long strap” into a reason to buy it.\nAnswer: The long strap lets you carry the bag with both hands free.\nQ2: How can you support the claim that a bag is roomy?\nAnswer: Give a concrete example, such as “It holds two books and a lunch box.”",
+    "tip": "Count the sentences. One opening, three reason–example pairs and one closing make eight. Add a title and picture and indent your paragraphs."
+  },
+  {
+    "id": "KP-ENG-012",
+    "subject": "English",
+    "type": "concept",
+    "deck": "Reading, language and writing",
+    "front": "Read a dictionary entry",
+    "chunk": "Reference skills",
+    "back": "The entry word comes first. A pronunciation guide tells you how to say it. A part of speech tells you how it works in a sentence. Definitions give meanings. Examples show how to use it.",
+    "lang": "en-US",
+    "speak": "Read a dictionary entry",
+    "practice": "Q1: In “track, noun, a path for racing,” which word gives the part of speech?\nAnswer: Noun. It names a place or thing.\nQ2: Why read the examples if a word has more than one meaning?\nAnswer: The example can help you choose the meaning that fits your sentence.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-ENG-013",
+    "subject": "English",
+    "type": "concept",
+    "deck": "Reading, language and writing",
+    "front": "Read short forms",
+    "chunk": "Abbreviations",
+    "back": "An abbreviation is a shorter way to write a word. Sort these by use. Time: hr., min. Length: in., ft., yd. Weight: lb., oz. Address: St., Rd., Ave. Title: Dr., Mr., Mrs.",
+    "lang": "en-US",
+    "speak": "Read short forms",
+    "practice": "Q1: What do 2 hr. and 15 min. mean?\nAnswer: Two hours and fifteen minutes.\nQ2: Read “Dr. Lee, 10 Oak St., Tues., Dec. 8” aloud.\nAnswer: Doctor Lee, ten Oak Street, Tuesday, December eighth.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-ENG-014",
+    "subject": "English",
+    "type": "concept",
+    "deck": "Reading, language and writing",
+    "front": "How does r change a vowel?",
+    "chunk": "Spelling review",
+    "back": "Compare cat and car or pot and port. The r changes the sound of the vowel. In bird, turn and her, different spellings can make the same vowel sound.",
+    "lang": "en-US",
+    "speak": "How does r change a vowel?",
+    "practice": "Q1: Which words share a vowel sound, fork, shirt and turn?\nAnswer: Shirt and turn. Listen for ir and ur.\nQ2: Which two letters make the last sound in duck? What happens to lunch when you mean more than one?\nAnswer: The ck spells one sound. Add es to make lunches.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-ENG-015",
+    "subject": "English",
+    "type": "concept",
+    "deck": "Reading, language and writing",
+    "front": "Which detail shows a character trait?",
+    "chunk": "Reading for evidence",
+    "back": "A trait describes what someone is like. A feeling describes how someone feels at a moment. Use what a character does or says to support your answer.",
+    "lang": "en-US",
+    "speak": "Which detail shows a character trait?",
+    "practice": "Q1: A runner feels sad after losing but goes back to practice. Which is a trait, sad or determined?\nAnswer: Determined is a trait. Going back to practice is the evidence.\nQ2: Which sentence shows kindness, “Lee wore blue” or “Lee shared lunch with a new student”?\nAnswer: Sharing lunch shows kindness. Clothing color does not tell us how Lee treats people.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
   },
   {
     "id": "TR-E-01",

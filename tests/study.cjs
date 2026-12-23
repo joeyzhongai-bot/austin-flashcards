@@ -10,6 +10,41 @@ const files = ['english', 'chinese', 'math', 'science', 'ss'];
 const decks = files.map(name => require('../data/' + name + '.json'));
 const cards = new Map(decks.flat().map(c => [c.id, c]));
 
+function checkContent() {
+  const groups = new Map();
+  for (const c of cards.values()) {
+    assert.ok(c.back.trim() && !/[（(]$/.test(c.back.trim()), 'Incomplete answer ' + c.id);
+    if (c.subject !== 'Chinese') assert.doesNotMatch(JSON.stringify(c), /[\u4e00-\u9fff]/);
+    if (c.type === 'concept') {
+      const count = (c.practice.match(/^(?:Q|例题)\d+/gm) || []).length;
+      const answers = (c.practice.match(/^(?:→ 答案：|Answer:)/gm) || []).length;
+      assert.ok(count >= 2 && count === answers, 'Check practice answers ' + c.id);
+    }
+    for (const [name, rank] of Object.entries(c.sets || {})) {
+      const key = c.subject + '/' + name;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(rank);
+    }
+  }
+  for (const [name, ranks] of groups) {
+    assert.deepEqual(ranks.sort((a,b) => a-b), ranks.map((_,i) => i+1), name);
+  }
+  const zh = decks[1];
+  const writing = zh.filter(c => c.deck === '二年级上 · 写字表');
+  const reading = zh.filter(c => c.sets?.['二年级上 · 识字表']);
+  assert.equal(new Set(writing.map(c => c.front)).size, 250);
+  assert.equal(new Set(reading.map(c => c.front)).size, 448);
+  assert.ok([...writing, ...reading].every(c => c.front.length === 1 && c.back.startsWith('拼音：')));
+  assert.equal(writing.filter(c => reading.includes(c)).length, 114);
+  assert.match(cards.get('KP-CH-003').back, /石榴/);
+  assert.match(cards.get('KP-CH-004').back, /港湾.*石桥用“座”/);
+  assert.match(cards.get('KP-CH-010').back, /晾房/);
+  assert.match(cards.get('FC-EHFW-136').back, /strength/i);
+  assert.match(cards.get('KP-EWR-001').back, /eight detailed sentences.*three reasons/i);
+  assert.match(cards.get('KP-SC-005').back, /Ask.*Imagine.*Plan.*Create.*Improve/);
+  console.log('PASS card content, practice answer counts and ordered study sets');
+}
+
 function localAsset(route) {
   const url = new URL(route.request().url());
   if (url.origin + '/' !== origin) return route.abort();
@@ -80,6 +115,44 @@ async function checkDecks(page) {
     await page.locator('#homeBtn').click();
   }
   console.log('PASS full deck rendering, hidden answers and dictation prompts');
+}
+
+async function checkSchoolSets(page) {
+  const select = async (name, size, first) => {
+    await page.locator('#deckSelect').selectOption(name);
+    assert.equal(await page.textContent('#posLabel'), '1 / ' + size);
+    if (first) assert.equal(await page.textContent('#frontText'), first);
+  };
+  for (const [index, size] of [[0,32],[1,448],[2,40],[3,54],[4,27]]) {
+    await page.locator('.subj-card').nth(index).click();
+    await page.locator('#toggleFilterBtn').click();
+    if (index === 1) {
+      await select('二年级上 · 词语表', 239, '妈妈');
+      await select('二年级上 · 写字表', 250, '两');
+      await select('二年级上 · 课文精读', 19, '《小蝌蚪找妈妈》');
+      await select('二年级上 · 指定背诵', 13);
+      await select('二年级上 · 识字表', size, '蝌');
+      for (let i = 0; i < 6; i++) await page.click('#nextBtn');
+      assert.equal(await page.textContent('#frontText'), '活');
+      await page.click('#goodBtn');
+      await page.click('#undoBtn');
+      assert.equal(await page.inputValue('#deckSelect'), '二年级上 · 识字表');
+      assert.equal(await page.textContent('#frontText'), '活');
+    } else {
+      if (!index) await select('G2 · Reading selections', 8);
+      await select('G2 · Key vocabulary', size, index === 0 ? 'munch' : '');
+    }
+    await page.click('#homeBtn');
+    if (index === 1) {
+      await page.reload();
+      await page.locator('.subj-card').nth(index).click();
+      await page.locator('#cardWrap').waitFor();
+      assert.equal(await page.textContent('#posLabel'), '7 / 448');
+      assert.equal(await page.textContent('#frontText'), '活');
+      await page.click('#homeBtn');
+    }
+  }
+  console.log('PASS school vocabulary, overlapping reading and writing sets, undo and resume');
 }
 
 async function check(page) {
@@ -253,6 +326,7 @@ async function check(page) {
 }
 
 (async () => {
+  checkContent();
   const browser = await chromium.launch(process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   try {
@@ -263,6 +337,9 @@ async function check(page) {
     await page.route('**/*', localAsset);
     await page.goto(origin);
     await checkDecks(page);
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await checkSchoolSets(page);
     await page.evaluate(() => localStorage.clear());
     await page.reload();
     await check(page);

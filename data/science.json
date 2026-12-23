@@ -30,44 +30,41 @@
   {
     "id": "FC-S-03",
     "subject": "Science",
+    "type": "word",
     "deck": "Science Units 1–6 Glossary",
     "front": "5-Step Engineering Design Process",
     "chunk": "Unit 2: Engineers & Technology",
-    "back": "1. Find a Problem → 2. Plan & Build → 3. Test & Improve → 4. Redesign → 5. Communicate. (Pencils, zippers & parachutes are technology!)",
+    "back": "Ask → Imagine → Plan → Create and test → Improve. Repeat a test after a change, then communicate what happened.",
     "lang": "en-US",
-    "speak": "find a problem, plan and build, test and improve, redesign, communicate",
-    "type": "word",
-    "explain": "Engineers don't just guess and stop on their first try—they follow 5 organized steps to invent and fix things. First they find a problem, then plan and build a model, test how it works, redesign to make it even better, and finally communicate what they learned.",
-    "example": "If your paper bridge collapses under toy cars, you test why it bent, fold the paper into triangles (redesign), and show your class how many cars it holds now.",
-    "tip": "Remember: Technology is NOT just screens or robots—a pencil, zipper, or spoon is technology too! Ask Austin: What step comes right after 'Test & Improve'?"
+    "speak": "5-Step Engineering Design Process",
+    "tip": "Explain what you changed and what the new test showed.",
+    "example": "Imagine different ways to slow a fall. Draw one, build it, test it and improve it."
   },
   {
     "id": "FC-S-04",
     "subject": "Science",
+    "type": "word",
     "deck": "Science Units 1–6 Glossary",
     "front": "canopy, air resistance & gravity",
     "chunk": "Unit 2: Parachute STEAM Lab",
-    "back": "Gravity pulls DOWN ↓; Air resistance pushes UP ↑ against the canopy. Bigger canopy = MORE air resistance = SLOWER fall! Heavier load = faster fall.",
+    "back": "Gravity pulls the load down. Air resistance pushes against the falling canopy. A larger open canopy usually slows the same load.",
     "lang": "en-US",
-    "speak": "canopy, air resistance, gravity",
-    "type": "word",
-    "explain": "A falling parachute is a tug-of-war between two invisible forces pointing in opposite directions. Gravity always pulls the parachute and its load straight DOWN toward Earth, while air pushes UP against the open fabric canopy—called air resistance—to slow the fall.",
-    "example": "Drop two cups with the same coins inside: the cup tied to a big plastic-bag canopy floats down gently, while the one with a tiny tissue canopy drops fast like a stone.",
-    "tip": "Point your fingers while saying it: Gravity = DOWN ↓, Air Resistance = UP ↑! Bigger canopy = more air trapped = SLOWER landing."
+    "speak": "canopy, air resistance & gravity",
+    "tip": "Compare parachutes with the same load and drop height.",
+    "example": "A canopy that stays folded catches very little air."
   },
   {
     "id": "FC-S-05",
     "subject": "Science",
+    "type": "word",
     "deck": "Science Units 1–6 Glossary",
     "front": "mammal / bird / fish",
     "chunk": "Unit 3: Vertebrate Groups",
-    "back": "Mammals (whale, bat, dog) = fur/hair, lungs, live young, milk. Birds (penguin, eagle) = feathers, lungs, eggs. Fish = wet scales, fins, gills.",
+    "back": "Mammals feed their young milk. Birds have feathers. Fish use gills to take oxygen from water.",
     "lang": "en-US",
-    "speak": "mammal, bird, fish",
-    "type": "word",
-    "explain": "Mammals, birds, and fish are all vertebrates (animals with a backbone), but their skin, breathing, and babies are totally different. Mammals have fur or hair, breathe air with lungs, and feed live babies milk; birds have feathers and lay eggs; fish live underwater with wet scales, fins, and gills.",
-    "example": "A whale swims in the ocean like a fish, yet it comes up to breathe air through lungs and feeds its calf milk—so it's a mammal, just like a dog or a bat!",
-    "tip": "Tricky trio check! Ask Austin: Whale (mammal or fish?), Bat (mammal or bird?), Penguin (bird or fish?)—always check hair/feathers/gills, not where it moves!"
+    "speak": "mammal / bird / fish",
+    "tip": "Classify animals by their features, not just where they live.",
+    "example": "A whale breathes air with lungs and feeds its young milk."
   },
   {
     "id": "FC-S-06",
@@ -123,7 +120,10 @@
     "type": "word",
     "explain": "Some animals don't look anything like their parents when they hatch—they go through a dramatic body makeover called metamorphosis. During metamorphosis, the young animal's whole body shape, legs, and even how it breathes or moves completely transform into the adult form.",
     "example": "A swimming tadpole with a tail and gills turns into a hopping adult frog with 4 legs and lungs, and a crawling caterpillar wraps into a chrysalis (pupa) and emerges as a winged butterfly.",
-    "tip": "Contrast check: Does a puppy or chick go through metamorphosis? NO! Puppies already look like tiny dogs—only huge body changes like frog and butterfly count!"
+    "tip": "Contrast check: Does a puppy or chick go through metamorphosis? NO! Puppies already look like tiny dogs—only huge body changes like frog and butterfly count!",
+    "sets": {
+      "G2 · Key vocabulary": 28
+    }
   },
   {
     "id": "FC-S-10",
@@ -212,16 +212,15 @@
   {
     "id": "FC-S-16",
     "subject": "Science",
+    "type": "word",
     "deck": "Science Units 1–6 Glossary",
     "front": "Fast vs. Slow Earth Changes",
     "chunk": "Unit 6: Earth's Surface",
-    "back": "FAST: earthquake, volcano, flood, landslide. SLOW: weathering, erosion, glacier (huge slow-moving ice), drought.",
+    "back": "Some changes happen quickly, such as an earthquake. Others take a long time, such as a glacier carving a valley.",
     "lang": "en-US",
-    "speak": "earthquake, volcano, flood, landslide, glacier",
-    "type": "word",
-    "explain": "Earth's surface is never frozen still—some changes reshape land in minutes, while others take thousands of years. Earthquakes, volcanoes, floods, and landslides are fast changes you can watch happen in a day, while weathering, erosion, glaciers, and droughts are slow changes that build up gradually.",
-    "example": "A sudden landslide can bury a mountain road in 30 seconds (fast), while a giant icy glacier takes hundreds of years to scrape out a deep valley (slow).",
-    "tip": "Watch out for GLACIER and DROUGHT! Even though glaciers are huge and powerful, they crawl inches a day—so glacier = SLOW change!"
+    "speak": "Fast vs. Slow Earth Changes",
+    "tip": "Check the time in the example.",
+    "example": "A storm can wash sand away in minutes. A stream can deepen a valley over many years."
   },
   {
     "id": "FC-S-17",
@@ -277,7 +276,10 @@
     "type": "word",
     "explain": "Inquiry skills are the special brain tools scientists use whenever they ask curious questions and hunt for truthful answers. Instead of guessing wildly, scientists observe, compare, classify, measure, infer, and predict step by step to gather real evidence.",
     "example": "When you find a mystery rock at the park and look closely at its colors, test its weight, and sort it with smooth pebbles, you are using inquiry skills.",
-    "tip": "'Inquiry' sounds like 'inquire' (to ask!). Ask Austin: Can you name 3 inquiry skills you would use to study a new bug?"
+    "tip": "'Inquiry' sounds like 'inquire' (to ask!). Ask Austin: Can you name 3 inquiry skills you would use to study a new bug?",
+    "sets": {
+      "G2 · Key vocabulary": 1
+    }
   },
   {
     "id": "FC-SV-002",
@@ -389,7 +391,10 @@
     "type": "word",
     "explain": "To investigate means planning and running a careful, fair experiment to answer a science question instead of just guessing. During an investigation, you change only ONE thing at a time, collect real data, and check whether your idea was right.",
     "example": "To find out whether bean seeds sprout faster in warm air or a cold fridge, you plant two identical cups of beans—one on a sunny desk and one in the fridge—and check them every day.",
-    "tip": "Golden Fair-Test Rule: Change ONLY ONE thing! Ask Austin: If we water the warm bean every day but forget to water the cold bean, is our investigation fair?"
+    "tip": "Golden Fair-Test Rule: Change ONLY ONE thing! Ask Austin: If we water the warm bean every day but forget to water the cold bean, is our investigation fair?",
+    "sets": {
+      "G2 · Key vocabulary": 9
+    }
   },
   {
     "id": "FC-SV-010",
@@ -403,7 +408,10 @@
     "type": "word",
     "explain": "A hypothesis is a smart, testable statement you write BEFORE starting an experiment to say what you think the test will show. Even if the experiment proves your hypothesis wrong, that's still great science—because testing it taught you the truth!",
     "example": "Before dropping toy parachutes, Austin writes his hypothesis: 'If I use a bigger plastic canopy, then the parachute will take longer to reach the floor.'",
-    "tip": "Key word: TESTABLE! 'Chocolate tastes best' is an opinion, not a hypothesis—'Ice melts faster in warm water than cold water' CAN be tested!"
+    "tip": "Key word: TESTABLE! 'Chocolate tastes best' is an opinion, not a hypothesis—'Ice melts faster in warm water than cold water' CAN be tested!",
+    "sets": {
+      "G2 · Key vocabulary": 10
+    }
   },
   {
     "id": "FC-SV-011",
@@ -417,7 +425,10 @@
     "type": "word",
     "explain": "After an experiment finishes, scientists don't just pack up—they study their measurements and charts to draw conclusions. Drawing conclusions means deciding what the results prove, why it happened, and whether your starting hypothesis matched the evidence.",
     "example": "Your data chart shows the sunlit plant grew 8 cm green while the closet plant stayed pale and 1 cm tall, so you draw the conclusion that plants need sunlight to grow healthy.",
-    "tip": "Always back up your conclusion with DATA, not wishes! Ask Austin: Should you draw conclusions BEFORE or AFTER looking at your experiment chart?"
+    "tip": "Always back up your conclusion with DATA, not wishes! Ask Austin: Should you draw conclusions BEFORE or AFTER looking at your experiment chart?",
+    "sets": {
+      "G2 · Key vocabulary": 11
+    }
   },
   {
     "id": "FC-SV-013",
@@ -431,7 +442,10 @@
     "type": "word",
     "explain": "A thermometer is a science tool that measures temperature—how hot or cold something is—using numbered scales like °C (Celsius) or °F (Fahrenheit). Inside a classic liquid thermometer, the red liquid expands and rises up the tube as it gets warmer, and shrinks downward when it gets colder.",
     "example": "You dip a thermometer into ice water and read 0°C, check the classroom wall thermometer at 21°C, and feel a fever when a forehead thermometer hits 38.5°C.",
-    "tip": "Root clue: THERMO = heat (like a Thermos bottle!) + METER = measure. Never mix up thermometer (temperature) with balance (mass)!"
+    "tip": "Root clue: THERMO = heat (like a Thermos bottle!) + METER = measure. Never mix up thermometer (temperature) with balance (mass)!",
+    "sets": {
+      "G2 · Key vocabulary": 3
+    }
   },
   {
     "id": "FC-SV-014",
@@ -445,7 +459,10 @@
     "type": "word",
     "explain": "A scale is a tool that measures weight—how strongly Earth's gravity pulls downward on an object. When you place something on a spring scale or bathroom scale, gravity pushes or pulls the spring to show the weight on a dial or screen.",
     "example": "Stepping on the bathroom scale at home or hanging a bag of apples on a grocery store scale shows how heavy they are.",
-    "tip": "Scale vs. Balance trap: Scale = WEIGHT (usually 1 platform or hook); Balance = MASS (TWO pans comparing against gram weights)!"
+    "tip": "Scale vs. Balance trap: Scale = WEIGHT (usually 1 platform or hook); Balance = MASS (TWO pans comparing against gram weights)!",
+    "sets": {
+      "G2 · Key vocabulary": 6
+    }
   },
   {
     "id": "FC-SV-015",
@@ -459,7 +476,10 @@
     "type": "word",
     "explain": "A pan balance has two trays hanging from a beam like a seesaw to measure and compare mass—how much matter is packed inside an object. The heavier side sinks lower, and when the beam sits perfectly level, both pans hold the exact same mass!",
     "example": "Put a shiny rock in the left pan and add gram cubes to the right pan until both pans line up flat—counting 45 cubes tells you the rock's mass is 45 grams.",
-    "tip": "Picture the word BALANCE like balancing on a seesaw—two sides! Exam keyword pair: Two pans + mass = BALANCE."
+    "tip": "Picture the word BALANCE like balancing on a seesaw—two sides! Exam keyword pair: Two pans + mass = BALANCE.",
+    "sets": {
+      "G2 · Key vocabulary": 5
+    }
   },
   {
     "id": "FC-SV-016",
@@ -473,7 +493,10 @@
     "type": "word",
     "explain": "A measuring cup is a clear container with numbered lines on the side that measures liquid volume—how much space a liquid takes up. Because liquids pour and change shape to fit their container, a ruler can't measure water, so we pour it into a measuring cup instead.",
     "example": "Pouring 200 mL of water into a measuring cup so every classroom plant in a fair test gets the exact same drink of water.",
-    "tip": "Read the liquid line at EYE LEVEL on a flat table! Ask Austin: Would you use a measuring cup or a pan balance to measure orange juice?"
+    "tip": "Read the liquid line at EYE LEVEL on a flat table! Ask Austin: Would you use a measuring cup or a pan balance to measure orange juice?",
+    "sets": {
+      "G2 · Key vocabulary": 7
+    }
   },
   {
     "id": "FC-SV-017",
@@ -487,7 +510,10 @@
     "type": "word",
     "explain": "Both rulers and tape measures find length and distance, but their shapes fit different objects. A stiff straight ruler measures flat lines like a book edge, while a bendy tape measure wraps smoothly around curved or round objects.",
     "example": "Use a ruler to measure how long your pencil is (16 cm), and wrap a flexible tape measure around a round pumpkin or a tree trunk.",
-    "tip": "Exam favorite! Anytime a question mentions measuring AROUND a pumpkin, basketball, head, or tree trunk → pick TAPE MEASURE!"
+    "tip": "Exam favorite! Anytime a question mentions measuring AROUND a pumpkin, basketball, head, or tree trunk → pick TAPE MEASURE!",
+    "sets": {
+      "G2 · Key vocabulary": 4
+    }
   },
   {
     "id": "FC-SV-018",
@@ -501,7 +527,10 @@
     "type": "word",
     "explain": "A hand lens (magnifying glass) has a curved piece of clear glass or plastic that bends light so tiny objects appear much larger to your eyes. It boosts your sense of sight to notice tiny hairs, veins, or insect parts, but it has no numbers and NEVER measures anything.",
     "example": "Holding a hand lens over a maple leaf lets you see tiny criss-crossing veins, and holding it near a grain of salt reveals tiny square cubes!",
-    "tip": "Repeat this golden rule: Hand lens = OBSERVE ONLY (magnifies, does NOT measure!). Move it slightly closer or farther until the image looks sharp."
+    "tip": "Repeat this golden rule: Hand lens = OBSERVE ONLY (magnifies, does NOT measure!). Move it slightly closer or farther until the image looks sharp.",
+    "sets": {
+      "G2 · Key vocabulary": 8
+    }
   },
   {
     "id": "FC-SV-019",
@@ -534,16 +563,15 @@
   {
     "id": "FC-SV-021",
     "subject": "Science",
+    "type": "word",
     "deck": "Science Unit 2 Glossary",
     "front": "design process",
     "chunk": "ScienceFusion G2 Glossary",
-    "back": "A set of steps engineers follow: 1. Find a problem → 2. Plan & Build → 3. Test & Improve → 4. Redesign → 5. Communicate.",
+    "back": "Ask → Imagine → Plan → Create and test → Improve. Repeat a test after a change, then communicate what happened.",
     "lang": "en-US",
-    "speak": "design process. A set of steps engineers follow: 1. Find a problem → 2. Plan & Build → 3. Test & Improve → 4. Redesign → 5. Communicate.",
-    "type": "word",
-    "explain": "The engineering design process is a 5-step loop engineers follow so they don't waste time or miss mistakes: Find a problem, Plan & Build, Test & Improve, Redesign, and Communicate. Notice that testing and redesigning sit right in the middle—because first prototypes almost always need tweaks!",
-    "example": "When building a paper cup parachute, you notice it falls too fast (Test), swap in a wider plastic canopy (Redesign), time it again, and share your chart with classmates (Communicate).",
-    "tip": "Hand-count the 5 steps on 5 fingers: 1-Problem, 2-Plan/Build, 3-Test, 4-Redesign, 5-Communicate! Ask Austin: Why do engineers test before they communicate?"
+    "speak": "design process",
+    "tip": "Explain what you changed and what the new test showed.",
+    "example": "Imagine different ways to slow a fall. Draw one, build it, test it and improve it."
   },
   {
     "id": "FC-SV-022",
@@ -585,7 +613,10 @@
     "type": "word",
     "explain": "The canopy is the wide, umbrella-like top sheet of a parachute made from light, flexible material like nylon or a thin plastic bag. Its job is to puff open and catch as much air as possible—the wider the canopy, the more air pushes up to brake the fall!",
     "example": "In our STEAM lab, a 30 cm plastic-bag canopy catches way more air than a 10 cm napkin canopy, making the cup float down gently.",
-    "tip": "Bonus STEAM fact: Why do some canopies have a tiny hole in the center? To let extra trapped air sneak out smoothly so the parachute doesn't wobble sideways!"
+    "tip": "Bonus STEAM fact: Why do some canopies have a tiny hole in the center? To let extra trapped air sneak out smoothly so the parachute doesn't wobble sideways!",
+    "sets": {
+      "G2 · Key vocabulary": 40
+    }
   },
   {
     "id": "FC-SV-025",
@@ -599,21 +630,23 @@
     "type": "word",
     "explain": "The strings (suspension lines) are the lightweight cords that tie the edges of the canopy evenly down to the cup or load underneath. They must all be the exact same length and untangled—otherwise the canopy tilts sideways, spills its trapped air, and plummets!",
     "example": "Tying four 25 cm pieces of yarn evenly to the four corners of a square plastic bag keeps the cup hanging straight below the open canopy.",
-    "tip": "Fair-test fix! Ask Austin: If one string is much shorter than the other three, what happens to the canopy when you drop it?"
+    "tip": "Fair-test fix! Ask Austin: If one string is much shorter than the other three, what happens to the canopy when you drop it?",
+    "sets": {
+      "G2 · Key vocabulary": 41
+    }
   },
   {
     "id": "FC-SV-026",
     "subject": "Science",
+    "type": "word",
     "deck": "Science Unit 2 Glossary",
     "front": "load",
     "chunk": "ScienceFusion G2 Glossary",
-    "back": "The weight or object carried by the parachute.",
+    "back": "The object carried by a parachute.",
     "lang": "en-US",
-    "speak": "load. The weight or object carried by the parachute.",
-    "type": "word",
-    "explain": "The load is the object or weight hanging below a parachute that needs a safe landing—like a skydiver, a supply box, or a paper cup holding coins. Adding a heavier load gives gravity more pull, so the parachute falls faster unless you also widen the canopy.",
-    "example": "Putting 10 metal washers inside your lab cup makes a heavier load than 2 washers, so the 10-washer parachute hits the floor sooner.",
-    "tip": "Variable rule: When testing canopy size in a fair test, keep the LOAD the exact same weight every drop!"
+    "speak": "load",
+    "tip": "Keep the load the same when comparing canopy sizes.",
+    "example": "The cup and its contents are the load."
   },
   {
     "id": "FC-SV-027",
@@ -627,21 +660,26 @@
     "type": "word",
     "explain": "Gravity is an invisible pulling force from Earth that pulls every single object—raindrops, soccer balls, people, and parachutes—straight DOWN toward the ground. Without gravity, everything on your desk and even the air around us would float right off into space!",
     "example": "When you kick a soccer ball high into the sky, gravity slows its climb and pulls it right back down onto the grass.",
-    "tip": "Direction check: Gravity ALWAYS pulls DOWN toward Earth's center—never up, never sideways!"
+    "tip": "Direction check: Gravity ALWAYS pulls DOWN toward Earth's center—never up, never sideways!",
+    "sets": {
+      "G2 · Key vocabulary": 43
+    }
   },
   {
     "id": "FC-SV-028",
     "subject": "Science",
+    "type": "word",
     "deck": "Science Unit 2 Glossary",
     "front": "air resistance",
     "chunk": "ScienceFusion G2 Glossary",
-    "back": "The force of air pushing UP against a falling object to slow it down (bigger canopy = more air resistance = slower fall!).",
+    "back": "Air pushes against an object moving through it. For a falling parachute this push is upward.",
     "lang": "en-US",
-    "speak": "air resistance. The force of air pushing UP against a falling object to slow it down (bigger canopy = more air resistance = slower fall!).",
-    "type": "word",
-    "explain": "Air looks invisible, yet it's full of tiny gas particles that push back whenever something moves through them—that push is air resistance! On a falling object, air resistance pushes UP against gravity, slowing wide flat things down much more than tiny crumpled ones.",
-    "example": "Drop two identical sheets of paper from the same height: the crumpled paper ball drops fast, while the flat open sheet flutters slowly because of air resistance!",
-    "tip": "Try the 2-second paper demo with Austin right now! Same paper, same weight—why did the flat sheet lose the race? MORE AIR RESISTANCE!"
+    "speak": "air resistance",
+    "tip": "Compare an open canopy and a folded one.",
+    "example": "An open canopy slows the fall of the load.",
+    "sets": {
+      "G2 · Key vocabulary": 42
+    }
   },
   {
     "id": "FC-SV-029",
@@ -669,7 +707,10 @@
     "type": "word",
     "explain": "To survive simply means to stay alive—even when weather turns freezing, food is hard to find, or hungry predators are nearby. Every adaptation a plant or animal has, from thick fur to sharp cactus spines, exists to help it survive in its habitat.",
     "example": "A camel stores fat in its hump and has wide flat feet for hot sand so it can survive weeks in a scorching desert.",
-    "tip": "In 5-point science writing questions, always finish your sentence with '...so it can SURVIVE!'—teachers love that clear science link!"
+    "tip": "In 5-point science writing questions, always finish your sentence with '...so it can SURVIVE!'—teachers love that clear science link!",
+    "sets": {
+      "G2 · Key vocabulary": 14
+    }
   },
   {
     "id": "FC-SV-031",
@@ -744,58 +785,66 @@
   {
     "id": "FC-SV-036",
     "subject": "Science",
+    "type": "word",
     "deck": "Science Unit 3 Glossary",
     "front": "mammal",
     "chunk": "ScienceFusion G2 Glossary",
-    "back": "Has fur or hair, breathes with lungs, gives birth to live young, feeds babies milk (people, dogs, whales, bats).",
+    "back": "An animal with hair at some stage of its life that breathes with lungs and feeds its young milk. Most mammals give birth to live young.",
     "lang": "en-US",
-    "speak": "mammal. Has fur or hair, breathes with lungs, gives birth to live young, feeds babies milk (people, dogs, whales, bats).",
-    "type": "word",
-    "explain": "Mammals are warm-blooded vertebrates that have fur or hair on their bodies and breathe air with lungs. Almost all mammals give birth to live babies (instead of laying eggs) and mothers feed their newborns nutritious milk.",
-    "example": "Dogs, cats, humans, flying bats, and swimming blue whales are all mammals—even whales have a few tiny hairs near their chin and nurse their calves with milk!",
-    "tip": "Exam favorites! Bats fly like birds and whales swim like fish, yet BOTH are MAMMALS because they have hair, lungs, live babies, and milk!"
+    "speak": "mammal",
+    "tip": "Milk is a better clue than where an animal lives.",
+    "example": "Bats, whales and dogs are mammals.",
+    "sets": {
+      "G2 · Key vocabulary": 17
+    }
   },
   {
     "id": "FC-SV-038",
     "subject": "Science",
+    "type": "word",
     "deck": "Science Unit 3 Glossary",
     "front": "reptile",
     "chunk": "ScienceFusion G2 Glossary",
-    "back": "Has dry, scaly skin, breathes with lungs, lays eggs (snake, lizard, turtle, crocodile).",
+    "back": "An animal with dry, scaly skin that breathes with lungs. Many reptiles lay eggs.",
     "lang": "en-US",
-    "speak": "reptile. Has dry, scaly skin, breathes with lungs, lays eggs (snake, lizard, turtle, crocodile).",
-    "type": "word",
-    "explain": "Reptiles are cold-blooded vertebrates covered in dry, tough scales (or a hard shell) that keep water from drying out of their bodies. They breathe air with lungs their whole lives and usually lay leathery-shelled eggs on dry land.",
-    "example": "A green sea turtle swims in the ocean, yet it comes up to breathe air with lungs and crawls onto warm sandy beaches to lay eggs—so it's a reptile!",
-    "tip": "Never call a snake or lizard an amphibian! Check the skin: DRY & SCALY = Reptile; SMOOTH & WET = Amphibian."
+    "speak": "reptile",
+    "tip": "Some snakes give birth to live young.",
+    "example": "Turtles, lizards and snakes are reptiles.",
+    "sets": {
+      "G2 · Key vocabulary": 19
+    }
   },
   {
     "id": "FC-SV-039",
     "subject": "Science",
+    "type": "word",
     "deck": "Science Unit 3 Glossary",
     "front": "amphibian",
     "chunk": "ScienceFusion G2 Glossary",
-    "back": "Has smooth, moist (wet) skin, starts life in water with gills and grows lungs for land as an adult (frog, toad, salamander, newt).",
+    "back": "An animal with moist skin. Many amphibians start life in water with gills and later grow lungs.",
     "lang": "en-US",
-    "speak": "amphibian. Has smooth, moist (wet) skin, starts life in water with gills and grows lungs for land as an adult (frog, toad, salamander, newt).",
-    "type": "word",
-    "explain": "The word amphibian means 'double life' because these animals spend part of their life in water and part on land! They have smooth, moist skin with no scales, hatch from jelly-like eggs in water with gills, and later grow lungs and legs to hop onto land.",
-    "example": "A frog lays jelly eggs in a pond; baby tadpoles breathe with gills underwater, then transform into adult frogs with lungs that catch bugs on wet riverbanks.",
-    "tip": "Ask Austin: Why must frogs and salamanders live near ponds or damp forests? Because their thin, smooth skin must stay MOIST!"
+    "speak": "amphibian",
+    "tip": "Look for changes as the animal grows.",
+    "example": "A frog develops from a tadpole.",
+    "sets": {
+      "G2 · Key vocabulary": 20
+    }
   },
   {
     "id": "FC-SV-040",
     "subject": "Science",
+    "type": "word",
     "deck": "Science Unit 3 Glossary",
     "front": "fish",
     "chunk": "ScienceFusion G2 Glossary",
-    "back": "Lives in water, breathes with gills, has scales and fins (shark, goldfish).",
+    "back": "An animal that lives in water and uses gills. Most fish have fins and scales.",
     "lang": "en-US",
-    "speak": "fish. Lives in water, breathes with gills, has scales and fins (shark, goldfish).",
-    "type": "word",
-    "explain": "Fish are vertebrates built completely for life underwater—they never need to come up to gulp air! They breathe oxygen dissolved in water through gills, steer and push forward using fins, and most are covered in slippery wet scales.",
-    "example": "A shark and a goldfish look very different in size, yet both live underwater, steer with fins, and breathe through gills—so both are fish!",
-    "tip": "Trap alert! Sharks ARE fish (they have gills!), whereas whales and dolphins are NOT fish (they have lungs and drink milk = mammals)!"
+    "speak": "fish",
+    "tip": "Some sharks give birth to live young.",
+    "example": "A goldfish takes in oxygen through its gills.",
+    "sets": {
+      "G2 · Key vocabulary": 21
+    }
   },
   {
     "id": "FC-SV-041",
@@ -809,7 +858,10 @@
     "type": "word",
     "explain": "Insects are the largest group of invertebrates (animals with NO backbone), protected by a hard outer armor called an exoskeleton. To be a true insect, an animal must have 3 body parts (head, thorax, abdomen), 6 legs attached to the middle section, and 2 feeler antennae.",
     "example": "Look at a honeybee or ladybug under a hand lens: count 3 legs on the left + 3 legs on the right = 6 legs, plus 2 wiggly antennae!",
-    "tip": "3-6-0 code for insects: 3 body parts, 6 legs, 0 backbones! Spiders have 8 legs → NOT insects!"
+    "tip": "3-6-0 code for insects: 3 body parts, 6 legs, 0 backbones! Spiders have 8 legs → NOT insects!",
+    "sets": {
+      "G2 · Key vocabulary": 22
+    }
   },
   {
     "id": "FC-SV-042",
@@ -823,7 +875,10 @@
     "type": "word",
     "explain": "A life cycle is the repeating circle of stages a living thing moves through—being born or sprouting, growing into an adult, reproducing to make new young, and eventually growing old. Because adults create new babies or seeds, the cycle keeps going round and round like a wheel!",
     "example": "A chicken's life cycle goes egg → fluffy chick → adult hen laying new eggs; a bean plant goes seed → sprout → seedling → adult plant making new seeds.",
-    "tip": "Why is it called a CYCLE (like bi-cycle wheel)? Because when adults reproduce, the circle starts all over again with a new egg or seed!"
+    "tip": "Why is it called a CYCLE (like bi-cycle wheel)? Because when adults reproduce, the circle starts all over again with a new egg or seed!",
+    "sets": {
+      "G2 · Key vocabulary": 23
+    }
   },
   {
     "id": "FC-SV-043",
@@ -837,7 +892,10 @@
     "type": "word",
     "explain": "To reproduce means for adult living things to make new young of the exact same kind—like kittens from cats, tadpoles from frogs, or apple seeds from apple trees. Reproducing is what keeps a species alive on Earth instead of going extinct.",
     "example": "A mother robin lays blue eggs that hatch into baby robins, and a sunflower makes hundreds of seeds that grow into new sunflowers next spring.",
-    "tip": "Prefix clue: RE- (again) + PRODUCE (make) = make more of the same kind again! Rocks and toy robots cannot reproduce, so they are nonliving."
+    "tip": "Prefix clue: RE- (again) + PRODUCE (make) = make more of the same kind again! Rocks and toy robots cannot reproduce, so they are nonliving.",
+    "sets": {
+      "G2 · Key vocabulary": 24
+    }
   },
   {
     "id": "FC-SV-045",
@@ -851,7 +909,10 @@
     "type": "word",
     "explain": "Green plants need 5 basic things to grow strong: sunlight, water, air, space, and soil nutrients. Unlike animals, plants make their own sugary food inside their leaves—and sunlight is the power switch that runs that food factory!",
     "example": "Put one potted bean on a bright windowsill and another inside a pitch-dark closet: even with water, the dark-closet plant turns pale yellow and wilts because it lacks sunlight.",
-    "tip": "Classic exam question! 'Why can't a seed grow into a healthy green plant in a dark cave?' Answer keyword: Leaves need SUNLIGHT to make food!"
+    "tip": "Classic exam question! 'Why can't a seed grow into a healthy green plant in a dark cave?' Answer keyword: Leaves need SUNLIGHT to make food!",
+    "sets": {
+      "G2 · Key vocabulary": 29
+    }
   },
   {
     "id": "FC-SV-046",
@@ -865,7 +926,10 @@
     "type": "word",
     "explain": "Roots grow downward underground and perform two superpower jobs at once. First, they act like anchors grabbing soil tightly so wind and rain don't blow or wash the plant away; second, tiny root hairs slurp up water and dissolved nutrients like straws.",
     "example": "Pull up a dandelion weed and see its long taproot, or notice carrots and sweet potatoes—those are thick roots that even store extra plant food!",
-    "tip": "Bonus Unit 6 link: Why does planting trees and grass stop soil erosion? Because ROOTS hold the soil tightly in place!"
+    "tip": "Bonus Unit 6 link: Why does planting trees and grass stop soil erosion? Because ROOTS hold the soil tightly in place!",
+    "sets": {
+      "G2 · Key vocabulary": 36
+    }
   },
   {
     "id": "FC-SV-047",
@@ -879,7 +943,10 @@
     "type": "word",
     "explain": "The stem is both the plant's sturdy backbone and its built-in delivery elevator. It holds leaves and flowers up toward the bright sun, and inside it tiny tube-like pipes carry water and nutrients upward from the roots to every leaf.",
     "example": "Stand a white celery stalk in a cup of blue-dyed water overnight—by morning, blue streaks climb right up the stem's tiny tubes into the leaves!",
-    "tip": "Fun fact for Austin: A giant tree trunk is actually a thick, woody STEM! Ask Austin: Which direction does water travel in a stem—up or down?"
+    "tip": "Fun fact for Austin: A giant tree trunk is actually a thick, woody STEM! Ask Austin: Which direction does water travel in a stem—up or down?",
+    "sets": {
+      "G2 · Key vocabulary": 35
+    }
   },
   {
     "id": "FC-SV-048",
@@ -893,7 +960,10 @@
     "type": "word",
     "explain": "Leaves are a plant's solar-powered kitchen where food gets cooked every sunny day! Using green chlorophyll, leaves catch sunlight, breathe in air through tiny holes, mix them with water from the stem, and make sugary food that keeps the whole plant alive.",
     "example": "Broad flat oak leaves spread out wide in summer to soak up sunshine, and shiny waxy spinach leaves are packed with energy the plant made.",
-    "tip": "Never mix up Roots vs. Leaves: Roots absorb WATER & NUTRIENTS; Leaves MAKE FOOD using sunlight!"
+    "tip": "Never mix up Roots vs. Leaves: Roots absorb WATER & NUTRIENTS; Leaves MAKE FOOD using sunlight!",
+    "sets": {
+      "G2 · Key vocabulary": 34
+    }
   },
   {
     "id": "FC-SV-049",
@@ -907,7 +977,10 @@
     "type": "word",
     "explain": "Flowers aren't just pretty decorations—they are the seed-making part of flowering plants! Bright petals and sweet scents invite bees and butterflies to bring pollen so the flower can produce new seeds, often wrapped inside a tasty fruit.",
     "example": "After bees pollinate white apple blossoms in spring, the petals fall off and the flower's center swells into a crisp apple holding shiny brown seeds inside.",
-    "tip": "Ask Austin: Do ALL plants make flowers to produce seeds? (No! Pine and fir trees make seeds inside woody CONES instead!)"
+    "tip": "Ask Austin: Do ALL plants make flowers to produce seeds? (No! Pine and fir trees make seeds inside woody CONES instead!)",
+    "sets": {
+      "G2 · Key vocabulary": 31
+    }
   },
   {
     "id": "FC-SV-050",
@@ -921,7 +994,10 @@
     "type": "word",
     "explain": "Not every tree blooms with colorful flowers—evergreen conifer trees like pines, spruces, and firs make their seeds inside tough, woody cones instead. When the cone matures and dries out, its wooden scales open up so winged seeds can flutter away on the breeze!",
     "example": "Pick up an open brown pinecone in a park and shake it gently—you may see tiny paper-winged pine seeds tumble out from between the scales.",
-    "tip": "Contrast pair: Apple tree / rose = seeds from FLOWERS; Pine / spruce tree = seeds from CONES!"
+    "tip": "Contrast pair: Apple tree / rose = seeds from FLOWERS; Pine / spruce tree = seeds from CONES!",
+    "sets": {
+      "G2 · Key vocabulary": 39
+    }
   },
   {
     "id": "FC-SV-051",
@@ -935,7 +1011,10 @@
     "type": "word",
     "explain": "Pollen is the fine yellow or orange dust made inside flowers that a plant MUST share with another flower before it can grow new seeds. Because flowers can't walk over to each other, bees, butterflies, hummingbirds, and wind act as delivery couriers—a process called pollination.",
     "example": "A bumblebee dives into a lily for sweet nectar, gets covered in golden pollen dust, and carries that pollen to the next lily it lands on.",
-    "tip": "Interdependence bonus! Animals help plants by moving POLLEN (and seeds), while plants give animals food, shelter, and oxygen!"
+    "tip": "Interdependence bonus! Animals help plants by moving POLLEN (and seeds), while plants give animals food, shelter, and oxygen!",
+    "sets": {
+      "G2 · Key vocabulary": 32
+    }
   },
   {
     "id": "FC-SV-052",
@@ -982,16 +1061,18 @@
   {
     "id": "FC-SV-055",
     "subject": "Science",
+    "type": "word",
     "deck": "Science Unit 4 Glossary",
     "front": "germinate",
     "chunk": "ScienceFusion G2 Glossary",
-    "back": "To start to grow from a seed (needs water and warmth).",
+    "back": "To begin growing from a seed. Most seeds need water, oxygen and a suitable temperature.",
     "lang": "en-US",
-    "speak": "germinate. To start to grow from a seed (needs water and warmth).",
-    "type": "word",
-    "explain": "To germinate means a sleeping seed wakes up, cracks open its seed coat, and starts growing its very first root downward and shoot upward. Most seeds need water and warmth (and air) to germinate—they don't even need sunlight yet until their green shoot breaks through the dirt!",
-    "example": "Wrap 3 bean seeds in a damp paper towel inside a warm sunny zip bag—within 3 to 5 days, white roots poke out as the seeds germinate!",
-    "tip": "Word link: GERM-inate = sprout to life! What 2 main things wake up a seed to germinate? WATER and WARMTH!"
+    "speak": "germinate",
+    "tip": "Look for the first root.",
+    "example": "A moist bean can sprout before it has leaves.",
+    "sets": {
+      "G2 · Key vocabulary": 37
+    }
   },
   {
     "id": "FC-SV-056",
@@ -1005,7 +1086,10 @@
     "type": "word",
     "explain": "Once a germinating seed pushes its stem above the soil and unfolds its first green leaves, it becomes a young plant called a sprout or seedling. Now its leaves can catch sunlight to make its own food instead of relying only on the seed's stored food.",
     "example": "A little 5-centimeter green sunflower baby with two fresh leaves peeking out of garden soil is a seedling.",
-    "tip": "Order check: Seed → Germinate → Seedling (young plant with leaves) → Adult plant! Remember: Seedling is the BABY PLANT, never the seed's outer coat!"
+    "tip": "Order check: Seed → Germinate → Seedling (young plant with leaves) → Adult plant! Remember: Seedling is the BABY PLANT, never the seed's outer coat!",
+    "sets": {
+      "G2 · Key vocabulary": 38
+    }
   },
   {
     "id": "FC-SV-057",
@@ -1033,7 +1117,10 @@
     "type": "word",
     "explain": "An environment includes EVERYTHING in a place—both the living things (plants, animals, fungi) AND the nonliving things (water, rocks, soil, air, sunlight, temperature). Different environments like deserts, rainforests, oceans, and tundras support very different kinds of life.",
     "example": "A pond environment includes living frogs, lily pads, and fish PLUS nonliving water, mud, pebbles, air, and warm sunlight.",
-    "tip": "Trap check! Does an environment include ONLY animals and plants? NO—it's ALL living AND nonliving things in that place!"
+    "tip": "Trap check! Does an environment include ONLY animals and plants? NO—it's ALL living AND nonliving things in that place!",
+    "sets": {
+      "G2 · Key vocabulary": 44
+    }
   },
   {
     "id": "FC-SV-059",
@@ -1047,7 +1134,10 @@
     "type": "word",
     "explain": "A food chain traces the exact pathway of energy moving from the Sun into plants and then from animal to animal as each living thing eats. Green plants are producers (making food from sunlight), and animals are consumers (eating plants or other animals).",
     "example": "Sun → Pond Algae → Small Minnow → Big Bass → Heron shows energy traveling step by step through a lake food chain.",
-    "tip": "If grass dries up in a drought, what happens to the rabbits that eat it?"
+    "tip": "If grass dries up in a drought, what happens to the rabbits that eat it?",
+    "sets": {
+      "G2 · Key vocabulary": 45
+    }
   },
   {
     "id": "FC-SV-060",
@@ -1061,7 +1151,10 @@
     "type": "word",
     "explain": "A resource is anything living things or people can use to stay alive and meet their daily needs. Birds use twigs as a resource for nests, plants use sunlight and soil water as resources, and people use wood, water, and energy resources every day.",
     "example": "Fresh drinking water, rich garden soil for growing vegetables, and cotton fibers for making clothes are all important resources.",
-    "tip": "Remember the umbrella word: Resource = anything useful to meet needs; Natural resource = specifically a resource that comes straight from NATURE!"
+    "tip": "Remember the umbrella word: Resource = anything useful to meet needs; Natural resource = specifically a resource that comes straight from NATURE!",
+    "sets": {
+      "G2 · Key vocabulary": 46
+    }
   },
   {
     "id": "FC-SV-061",
@@ -1075,7 +1168,10 @@
     "type": "word",
     "explain": "A natural resource is any useful material that comes straight from nature—not built in a human factory. Sunlight, air, fresh water, soil, rocks, trees, animals, coal, and oil are all natural resources that keep people alive and supply raw materials.",
     "example": "Rainwater filling reservoirs, pine trees growing in a forest, and quartz sand on a beach are all natural resources.",
-    "tip": "Sorting trick: Ask 'Could you find this in nature with zero people around?' If YES → Natural resource (water, rocks, trees)!"
+    "tip": "Sorting trick: Ask 'Could you find this in nature with zero people around?' If YES → Natural resource (water, rocks, trees)!",
+    "sets": {
+      "G2 · Key vocabulary": 53
+    }
   },
   {
     "id": "FC-SV-062",
@@ -1089,7 +1185,10 @@
     "type": "word",
     "explain": "A product is a finished item made by people or machines using natural resources as ingredients. Factories transform raw natural materials—like turning trees into notebook paper, cotton bolls into T-shirts, or melted sand into clear glass windows.",
     "example": "Your classroom wooden chair (from trees), cotton shirt (from cotton plants), glass window (from sand), and sandwich bread (from wheat) are all products!",
-    "tip": "Quick quiz! Ask Austin: Name the natural resource used to make each product—1) Paper, 2) Glass, 3) T-shirt! (Trees, sand, cotton!)"
+    "tip": "Quick quiz! Ask Austin: Name the natural resource used to make each product—1) Paper, 2) Glass, 3) T-shirt! (Trees, sand, cotton!)",
+    "sets": {
+      "G2 · Key vocabulary": 54
+    }
   },
   {
     "id": "FC-SV-063",
@@ -1117,7 +1216,10 @@
     "type": "word",
     "explain": "Weathering is a slow Earth change where wind, rushing water, freezing ice, or even strong plant roots crack and break solid rock into smaller pieces, pebbles, and sand. Important: during weathering, the rock gets broken down right in place—it hasn't been carried away yet!",
     "example": "Water sneaks into a crack in a mountain boulder, freezes into expanding ice in winter, and splits the rock apart—or a tree root grows right through a sidewalk slab and cracks it!",
-    "tip": "One-word power cue: Weathering = BREAK! (Break rocks into smaller bits right where they sit.)"
+    "tip": "One-word power cue: Weathering = BREAK! (Break rocks into smaller bits right where they sit.)",
+    "sets": {
+      "G2 · Key vocabulary": 50
+    }
   },
   {
     "id": "FC-SV-065",
@@ -1131,7 +1233,10 @@
     "type": "word",
     "explain": "Erosion is what happens right after rocks break down: moving wind, flowing rivers, crashing ocean waves, or sliding ice pick up broken rocks and soil and carry them to a brand-new place. Over millions of years, river erosion can carve giant canyons straight through rock!",
     "example": "After a heavy storm, muddy brown rainwater races down a bare hillside and washes topsoil onto the road below—that moving dirt is erosion.",
-    "tip": "One-word power cue: Erosion = MOVE / CARRY AWAY! Remember the pair: Weathering breaks rock in place, Erosion moves it!"
+    "tip": "One-word power cue: Erosion = MOVE / CARRY AWAY! Remember the pair: Weathering breaks rock in place, Erosion moves it!",
+    "sets": {
+      "G2 · Key vocabulary": 51
+    }
   },
   {
     "id": "FC-SV-066",
@@ -1159,7 +1264,10 @@
     "type": "word",
     "explain": "A drought is a long stretch of weeks, months, or even years when an area gets far less rain than normal—or no rain at all. Because water slowly dries up, ponds shrink, soil turns hard and cracked, plants wilt, and wild animals must search far away for a drink.",
     "example": "When no rain falls all summer on a grassland farm, the creek turns into a dry rocky bed and green crops turn yellow and crispy.",
-    "tip": "Opposite pair: Drought = LONG time with NO rain (SLOW, DRY); Flood = HEAVY rain overflowing fast (FAST, WET)!"
+    "tip": "Opposite pair: Drought = LONG time with NO rain (SLOW, DRY); Flood = HEAVY rain overflowing fast (FAST, WET)!",
+    "sets": {
+      "G2 · Key vocabulary": 52
+    }
   },
   {
     "id": "FC-SV-068",
@@ -1173,7 +1281,10 @@
     "type": "word",
     "explain": "A flood is a fast Earth change that happens when heavy storms, melting snow, or hurricanes dump more water than rivers and soil can soak up. Streams swell rapidly and spill over their banks onto normally dry roads, farms, and towns, washing soil away.",
     "example": "After two days of nonstop typhoon rain, a neighborhood river overflows its banks and turns a dry soccer field into a muddy lake.",
-    "tip": "Speed check: Flood happens in hours or days → FAST change! Ask Austin: What wall along a riverbank helps stop floodwater? (A levee!)"
+    "tip": "Speed check: Flood happens in hours or days → FAST change! Ask Austin: What wall along a riverbank helps stop floodwater? (A levee!)",
+    "sets": {
+      "G2 · Key vocabulary": 49
+    }
   },
   {
     "id": "FC-SV-069",
@@ -1187,7 +1298,10 @@
     "type": "word",
     "explain": "An earthquake is a sudden, fast shaking of Earth's surface caused when huge underground rock slabs shift or snap along cracks. In just seconds, a strong earthquake can crack roads, topple buildings, and reshape hillsides.",
     "example": "During an earthquake, dishes rattle on kitchen shelves, the ground rolls underneath your feet, and deep cracks can split open a paved street.",
-    "tip": "Word parts: EARTH + QUAKE (shake)! Fast or slow? SUPER FAST—it changes land in mere seconds!"
+    "tip": "Word parts: EARTH + QUAKE (shake)! Fast or slow? SUPER FAST—it changes land in mere seconds!",
+    "sets": {
+      "G2 · Key vocabulary": 47
+    }
   },
   {
     "id": "FC-SV-070",
@@ -1201,7 +1315,10 @@
     "type": "word",
     "explain": "A volcano is an opening in Earth's crust where super-hot melted rock (magma underground, called lava once it erupts), ash, and hot gases burst out onto the surface. When flowing lava cools and hardens, it builds brand-new solid rock and can even form whole mountains and islands!",
     "example": "Hawaii's islands were built by undersea volcanoes erupting glowing orange lava that cooled into dark black rock.",
-    "tip": "Key exam sentence: 'When lava from a volcano cools, it becomes new ROCK!' Fast or slow? FAST change!"
+    "tip": "Key exam sentence: 'When lava from a volcano cools, it becomes new ROCK!' Fast or slow? FAST change!",
+    "sets": {
+      "G2 · Key vocabulary": 48
+    }
   },
   {
     "id": "FC-S1-01",
@@ -1276,16 +1393,15 @@
   {
     "id": "FC-S1-06",
     "subject": "Science",
+    "type": "word",
     "deck": "Science G1 Foundation Words",
     "front": "heavy / light",
     "chunk": "G1 Science · Properties of Matter",
-    "back": "Describes an object's weight or mass—how hard gravity pulls down on it (big does not always mean heavy!).",
+    "back": "Heavy objects weigh more than light objects in the same place.",
     "lang": "en-US",
     "speak": "heavy / light",
-    "type": "word",
-    "explain": "Heavy and light describe an object's weight or mass—how much matter is packed inside and how hard gravity pulls it down. Be careful: big doesn't always mean heavy! A giant balloon is light, while a tiny metal marble can be surprisingly heavy.",
-    "example": "A brick feels heavy in your hand, while a fluffy feather or an empty plastic cup feels light—and in our parachute lab, a heavier load falls faster!",
-    "tip": "Ask Austin: Which is heavier—a big fluffy pillow or a small rock? How could a pan balance prove your answer?"
+    "tip": "Size alone cannot tell you which is heavier.",
+    "example": "A small stone can weigh more than a large sponge."
   },
   {
     "id": "FC-S1-07",
@@ -1498,6 +1614,183 @@
     "tip": "Watch the 'moving' trap! Cars and rivers move, yet they are NONLIVING; trees stay rooted in one spot, yet they ARE LIVING because they grow, need water/sunlight, and make seeds!"
   },
   {
+    "id": "FC-SV-012",
+    "subject": "Science",
+    "type": "word",
+    "deck": "Science Unit 1 Glossary",
+    "front": "communicate",
+    "chunk": "Science vocabulary",
+    "back": "Share what you found using words, pictures or data.",
+    "lang": "en-US",
+    "speak": "communicate",
+    "example": "I drew a chart to show how far each car rolled.",
+    "sets": {
+      "G2 · Key vocabulary": 12
+    }
+  },
+  {
+    "id": "FC-SV-037",
+    "subject": "Science",
+    "type": "word",
+    "deck": "Science Unit 1 Glossary",
+    "front": "bird",
+    "chunk": "Science vocabulary",
+    "back": "An animal with feathers, a beak and wings. Birds lay eggs.",
+    "lang": "en-US",
+    "speak": "bird",
+    "example": "A penguin is a bird even though it cannot fly.",
+    "sets": {
+      "G2 · Key vocabulary": 18
+    }
+  },
+  {
+    "id": "FC-SV-044",
+    "subject": "Science",
+    "type": "word",
+    "deck": "Science Unit 1 Glossary",
+    "front": "tadpole",
+    "chunk": "Science vocabulary",
+    "back": "The young stage of a frog that usually swims with a tail and breathes with gills.",
+    "lang": "en-US",
+    "speak": "tadpole",
+    "example": "A tadpole grows legs as it becomes a frog.",
+    "sets": {
+      "G2 · Key vocabulary": 25
+    }
+  },
+  {
+    "id": "FC-SV-071",
+    "subject": "Science",
+    "type": "word",
+    "deck": "Science Unit 1 Glossary",
+    "front": "larva",
+    "chunk": "Science vocabulary",
+    "back": "An early stage after hatching in animals such as butterflies.",
+    "lang": "en-US",
+    "speak": "larva",
+    "example": "A caterpillar is a butterfly larva.",
+    "sets": {
+      "G2 · Key vocabulary": 26
+    }
+  },
+  {
+    "id": "FC-SV-072",
+    "subject": "Science",
+    "type": "word",
+    "deck": "Science Unit 1 Glossary",
+    "front": "pupa",
+    "chunk": "Science vocabulary",
+    "back": "The stage between larva and adult in insects that go through complete metamorphosis.",
+    "lang": "en-US",
+    "speak": "pupa",
+    "example": "A butterfly pupa is called a chrysalis.",
+    "sets": {
+      "G2 · Key vocabulary": 27
+    }
+  },
+  {
+    "id": "FC-SV-073",
+    "subject": "Science",
+    "type": "word",
+    "deck": "Science Unit 1 Glossary",
+    "front": "seed",
+    "chunk": "Science vocabulary",
+    "back": "A young plant with a protective covering and a food supply.",
+    "lang": "en-US",
+    "speak": "seed",
+    "example": "A bean can grow into a new plant.",
+    "sets": {
+      "G2 · Key vocabulary": 33
+    }
+  },
+  {
+    "id": "FC-SV-074",
+    "subject": "Science",
+    "type": "word",
+    "deck": "Science Unit 1 Glossary",
+    "front": "nutrients",
+    "chunk": "Science vocabulary",
+    "back": "Substances living things need to grow and stay healthy.",
+    "lang": "en-US",
+    "speak": "nutrients",
+    "example": "Roots take in water and mineral nutrients. Leaves make sugars.",
+    "sets": {
+      "G2 · Key vocabulary": 30
+    }
+  },
+  {
+    "id": "FC-SV-075",
+    "subject": "Science",
+    "type": "word",
+    "deck": "Science Unit 1 Glossary",
+    "front": "shelter",
+    "chunk": "Science vocabulary",
+    "back": "A place that helps protect an animal from danger or bad weather.",
+    "lang": "en-US",
+    "speak": "shelter",
+    "example": "A rabbit can hide in a burrow.",
+    "sets": {
+      "G2 · Key vocabulary": 13
+    }
+  },
+  {
+    "id": "FC-SV-076",
+    "subject": "Science",
+    "type": "word",
+    "deck": "Science Unit 1 Glossary",
+    "front": "science tools",
+    "chunk": "Science vocabulary",
+    "back": "Objects that help scientists observe, measure or record things.",
+    "lang": "en-US",
+    "speak": "science tools",
+    "example": "Use a hand lens to see tiny parts and a measuring cup to measure water.",
+    "sets": {
+      "G2 · Key vocabulary": 2
+    }
+  },
+  {
+    "id": "FC-SV-077",
+    "subject": "Science",
+    "type": "word",
+    "deck": "Science Unit 1 Glossary",
+    "front": "lungs",
+    "chunk": "Science vocabulary",
+    "back": "Body parts that take oxygen from air.",
+    "lang": "en-US",
+    "speak": "lungs",
+    "example": "A whale swims to the surface to breathe.",
+    "sets": {
+      "G2 · Key vocabulary": 15
+    }
+  },
+  {
+    "id": "FC-SV-078",
+    "subject": "Science",
+    "type": "word",
+    "deck": "Science Unit 1 Glossary",
+    "front": "gills",
+    "chunk": "Science vocabulary",
+    "back": "Body parts that take oxygen from water.",
+    "lang": "en-US",
+    "speak": "gills",
+    "example": "A fish uses gills as water flows over them.",
+    "sets": {
+      "G2 · Key vocabulary": 16
+    }
+  },
+  {
+    "id": "FC-SV-079",
+    "subject": "Science",
+    "type": "word",
+    "deck": "Science Unit 1 Glossary",
+    "front": "hatchling",
+    "chunk": "Science vocabulary",
+    "back": "A young animal that has just come out of an egg.",
+    "lang": "en-US",
+    "speak": "hatchling",
+    "example": "A newly hatched chick is a hatchling."
+  },
+  {
     "id": "KP-SC-001",
     "subject": "Science",
     "type": "concept",
@@ -1564,13 +1857,11 @@
     "deck": "Science · Unit 2: Engineering",
     "front": "5-Step Engineering Design Process",
     "chunk": "Building & fixing",
-    "back": "1. Find a problem → 2. Plan & build → 3. Test & improve → 4. Redesign → 5. Communicate your solution.",
+    "back": "Ask → Imagine → Plan → Create and test → Improve. Ask what needs fixing, brainstorm, draw a plan, build and test it, then use the results to make it better.",
     "lang": "en-US",
     "speak": "5-Step Engineering Design Process",
-    "explain": "While the Scientific Method helps us answer questions about how nature works, the 5-Step Engineering Design Process helps people invent and improve solutions to real-world problems. Engineers start by finding a clear problem, then plan and build a prototype (first model), test how it performs, redesign to fix weak spots, and finally communicate their working solution. Unlike a one-shot quiz, engineering is a loop where testing and redesigning happen again and again—every wobble, crack, or failure gives clues that make the next version stronger and safer!",
-    "example": "Building an egg-drop parachute: Problem (save the egg), Plan & Build (plastic canopy + padded cup), Test (egg cracked!), Redesign (wider canopy + cotton), Communicate (show winning design).",
-    "tip": "Why are Steps 3 & 4 (Test & Redesign) so special? Because real engineers almost never stop on Try #1—testing shows how to make it stronger!",
-    "practice": "Q1: A team builds a flat paper bridge to hold toy cars, but it bends and collapses on Try #1. They fold the paper into zig-zag pleats and test it again—now it holds 5 cars! Which two engineering steps did they just complete?\nAnswer: Test & Improve and Redesign. Trying the flat bridge with toy cars and seeing it bend was testing, and folding the paper into strong zig-zag pleats to try again was redesigning.\nQ2: A class wants to build a better lunchbox that keeps ice pops frozen for 3 hours. Why should they sketch a plan BEFORE cutting foam and foil, and why shouldn't they stop after Try #1 if the ice pop melts in 1 hour?\nAnswer: Sketching a plan first helps engineers choose the right materials and shape so they do not waste supplies. If the ice pop melts in 1 hour, the first prototype has not solved the 3-hour goal yet—so they should redesign by adding thicker insulation or sealing gaps and test again until it works."
+    "practice": "Q1: Your parachute tips sideways. You sketch a new design before building it. Which step is the sketch?\nAnswer: Plan. You show how the parts fit together and list materials.\nQ2: What follows the first test?\nAnswer: Improve the design using your results. Test again and share what changed.",
+    "tip": "Ask the child to explain why a second test is useful."
   },
   {
     "id": "KP-SC-006",
@@ -1594,13 +1885,11 @@
     "deck": "Science · Unit 2: Engineering",
     "front": "Parachute Canopy Size Rule",
     "chunk": "Fair test prediction",
-    "back": "A LARGER canopy traps more air → MORE air resistance → falls SLOWER. Heavier weight falls faster unless canopy increases.",
+    "back": "For the same load, a larger open canopy usually creates more air resistance and slows the fall. Compare trials with the same material, strings, drop height and load.",
     "lang": "en-US",
     "speak": "Parachute Canopy Size Rule",
-    "explain": "In the Parachute STEAM Lab, canopy size controls air resistance through a clear cause-and-effect chain: a LARGER canopy has more surface area to scoop up air molecules underneath it, creating MORE upward air resistance, which makes the parachute fall SLOWER and take MORE seconds to land. By contrast, piling heavier weight (more load) into the cup increases the downward pull of gravity, making it fall faster unless you also widen the canopy to catch more air. To prove the canopy size rule in a fair test, you must keep drop height, cup weight, string length, and canopy material identical and change ONLY the canopy diameter!",
-    "example": "Dropping two equal cups from the balcony, the 40 cm trash-bag canopy floats gently down in 5 seconds, while the 15 cm napkin canopy hits the ground in 1.5 seconds.",
-    "tip": "Cause-and-effect sentence stem for exams: 'A LARGER canopy catches MORE air, creating MORE air resistance, so it falls SLOWER!'",
-    "practice": "Q1: Look at Austin's fair-test drop data from a 2-meter balcony with the same 10 g cup: 15 cm canopy = 1.2 sec; 30 cm canopy = 2.8 sec; 45 cm canopy = 4.6 sec. Which canopy fell SLOWEST, and what caused it?\nAnswer: The 45 cm canopy fell the slowest because it took the longest time (4.6 seconds) to reach the ground. Its larger surface area caught the most air, creating the greatest upward air resistance.\nQ2: A 30 cm parachute lands an egg safely with 1 coin inside, but when you put 5 heavy coins inside, it slams down too fast! Name ONE engineering redesign change to make it land slowly again.\nAnswer: Make the canopy larger (for example, widen it to 45–50 cm). Extra coins increase the downward pull of gravity, so a bigger canopy is needed to catch more air and create enough upward air resistance to slow the fall."
+    "practice": "Q1: One design takes 2 seconds to land and another takes 4 seconds from the same height. Which falls more slowly?\nAnswer: The 4-second design. It takes longer to cover the same distance.\nQ2: If both the load and the canopy changed, can you tell which change caused the result?\nAnswer: No. Test again, changing only one thing at a time.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
   },
   {
     "id": "KP-SC-008",
@@ -1639,13 +1928,11 @@
     "deck": "Science · Unit 3: Animals",
     "front": "Mammals vs. Birds vs. Reptiles",
     "chunk": "Key body traits",
-    "back": "Mammals: fur/hair, live babies, milk. Birds: feathers, wings, beak, lay eggs. Reptiles: dry scaly skin, cold-blooded, lay eggs.",
+    "back": "Mammals have hair and feed their young milk. Birds have feathers. Reptiles have dry scales. Most mammals give birth to live young, but egg laying alone cannot identify a group.",
     "lang": "en-US",
     "speak": "Mammals vs. Birds vs. Reptiles",
-    "explain": "Mammals, birds, and reptiles all have backbones and breathe air with lungs, so to tell them apart accurately you check three key clues: body covering, temperature control, and how babies start life. Mammals are warm-blooded, have fur or hair, usually give birth to live young, and feed their babies milk; birds are warm-blooded, have feathers, beaks, and wings, and lay hard-shelled eggs; reptiles are cold-blooded (so they sunbathe to warm up), have dry scaly skin, and usually lay leathery eggs on land. Watch out for famous exam tricksters: whales, dolphins, and bats are mammals (not fish or birds!), and penguins are flightless birds!",
-    "example": "A bat has fur and nurses live pups (mammal), a penguin has feathers and hatches from an egg (bird), and a crocodile has dry tough scales and lays eggs (reptile).",
-    "tip": "One-word giveaway for each: Fur/Milk = Mammal; Feathers = Bird; Dry Scales = Reptile! All three breathe air with LUNGS.",
-    "practice": "Q1: A dolphin lives in the ocean and swims with flippers, yet it breathes air with lungs, gives birth to live babies, and feeds its calf milk. Is a dolphin a fish or a mammal? Why?\nAnswer: A mammal! Do not classify an animal only by where it lives. A dolphin breathes air with lungs, has live babies, and feeds them milk—all key mammal traits (while fish have gills, wet scales, and usually lay eggs).\nQ2: Tell ONE way a lizard and a robin are ALIKE, and TWO ways they are DIFFERENT.\nAnswer: Alike (any one): Both are vertebrates with a backbone, breathe air with lungs, and lay eggs. Different: (1) Body covering—a robin has feathers, while a lizard has dry scaly skin; (2) Body temperature—a robin is warm-blooded, while a lizard is cold-blooded."
+    "practice": "Q1: Is every animal that lays eggs a bird?\nAnswer: No. Turtles lay eggs too. Look for feathers.\nQ2: How do you know a bat is a mammal?\nAnswer: It has hair and feeds its young milk.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
   },
   {
     "id": "KP-SC-011",
@@ -1654,13 +1941,11 @@
     "deck": "Science · Unit 3: Animals",
     "front": "Amphibians vs. Fish",
     "chunk": "Water & skin traits",
-    "back": "Fish: live in water only, gills, scales, fins. Amphibians: moist smooth skin, start with gills in water, grow lungs to live on land (frog).",
+    "back": "Most fish use gills throughout life. Many amphibians start life in water with gills. Adult frogs use lungs and moist skin to breathe.",
     "lang": "en-US",
     "speak": "Amphibians vs. Fish",
-    "explain": "Fish and amphibians are both cold-blooded vertebrates that lay soft, jelly-like eggs in water, which is why students often mix them up—look closely at their skin and how they breathe as adults! Fish spend their entire lives underwater using fins to steer, wet overlapping scales to protect their bodies, and gills to pull oxygen straight out of water. Amphibians—like frogs, toads, and salamanders—have smooth, moist, scale-free skin; they hatch in water with gills, then go through metamorphosis to grow legs and lungs so they can live on land as adults!",
-    "example": "A clownfish spends its whole life swimming with fins and gills in the ocean, while a salamander hatches with gills in a stream and later walks on damp forest moss using lungs.",
-    "tip": "Check 2 clues: Has FINS & SCALES forever → Fish! Smooth wet skin & switches GILLS → LUNGS → Amphibian!",
-    "practice": "Q1: Both a painted turtle and a green frog swim in a pond and rest on logs. Why is the frog an amphibian while the turtle is a reptile?\nAnswer: The frog is an amphibian because it has smooth, wet skin with no scales, starts life in water breathing with gills, and later grows lungs. The turtle is a reptile because it has dry scaly skin and a hard shell, and it breathes air with lungs from the day it hatches.\nQ2: True or False: \"Fish and adult frogs both breathe using only gills.\" Fix the statement if it is false!\nAnswer: False. Fix: \"Fish breathe using gills their whole lives, while adult frogs breathe air using lungs (and also through their moist skin).\" Only baby frogs (tadpoles) use gills!"
+    "practice": "Q1: What can both a tadpole and a goldfish use to breathe?\nAnswer: Gills.\nQ2: An animal has moist skin and grew from a tadpole. What group does it belong to?\nAnswer: It is an amphibian.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
   },
   {
     "id": "KP-SC-012",
@@ -1849,13 +2134,11 @@
     "deck": "Science · Unit 6: Earth & Resources",
     "front": "Fast vs. Slow Earth Changes",
     "chunk": "Landform speed",
-    "back": "FAST (minutes/days): earthquake, volcano eruption, landslide, flood. SLOW (hundreds–millions of years): weathering, erosion by wind/water/ice.",
+    "back": "Earthquakes can change land in seconds. Glaciers can shape valleys over many years. Erosion can happen slowly in a stream or quickly in a flood.",
     "lang": "en-US",
     "speak": "Fast vs. Slow Earth Changes",
-    "explain": "Earth's landforms—mountains, cliffs, valleys, and beaches—never stay frozen forever; they reshape at two dramatically different speeds! Fast Earth changes happen in seconds, hours, or days: earthquakes crack open roads, erupting volcanoes build new lava islands, heavy rain triggers mudslides and landslides, and rushing floods wash out riverbanks overnight. Slow Earth changes—like wind, rivers, waves, and crawling glaciers wearing down rock through weathering and erosion—move so gradually that carving a canyon or rounding off a mountain peak takes hundreds to millions of years!",
-    "example": "An erupting volcano can pile up a brand-new lava cone in a week (fast), whereas the Colorado River needed millions of years of erosion to carve the Grand Canyon (slow).",
-    "tip": "Speed test: Ask 'Could I watch this change happen on a weekend trip?' YES = Fast change; NO, takes centuries = Slow change!",
-    "practice": "Q1: Sort each landform change into Fast (F) or Slow (S): (1) A river carving a deep rocky canyon; (2) A volcano erupting and creating a new lava hill; (3) Heavy rain causing a hillside landslide; (4) Wind sculpting a sandstone arch over thousands of years.\nAnswer: (1) S (Slow); (2) F (Fast); (3) F (Fast); (4) S (Slow). Volcanic eruptions and landslides reshape land in minutes or days, while rivers carving canyons and wind sculpting rock arches take thousands or millions of years.\nQ2: Right after an earthquake shakes a town, a straight road suddenly has a 1-meter jagged crack across it. Is this a fast or slow Earth change, and what is your evidence?\nAnswer: A fast Earth change! The evidence is that the giant crack appeared suddenly in just seconds or minutes during the earthquake, instead of forming slowly over hundreds of years."
+    "practice": "Q1: Can you see erosion happen during one storm?\nAnswer: Yes. Water can carry loose soil away in minutes.\nQ2: What usually takes much longer, an earthquake shaking a road or a glacier carving a valley?\nAnswer: The glacier carving a valley.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
   },
   {
     "id": "KP-SC-025",
@@ -1978,6 +2261,97 @@
     "practice": "Q1: Classify each event as a Natural Change, a Harmful Human Change, or a Helpful Human Change: (a) A lightning strike starts a wildfire in a dry forest; (b) Volunteers plant 300 native trees along an eroded riverbank; (c) A factory leaks chemical waste into a clean lake.\nAnswer: (a) Natural Change (lightning is a force of nature); (b) Helpful Human Change (people planting trees to hold soil and heal the riverbank); (c) Harmful Human Change (factory pollution damaging clean water and wildlife).\nQ2: When a beaver cuts trees to dam a forest stream and turns dry woods into a deep pond, name ONE animal that is HELPED and ONE animal that is HARMED, and explain why!\nAnswer: Helped: Frogs, fish, or ducks—they gain a deep new pond full of water, food, and safe hiding spots. Harmed: Rabbits, chipmunks, or ground-nesting ants—their dry burrows and woodland homes flood, forcing them to move away."
   },
   {
+    "id": "KP-LAB-001",
+    "subject": "Science",
+    "type": "concept",
+    "deck": "Science investigations",
+    "front": "Open a soaked bean",
+    "chunk": "Plant parts and growth",
+    "back": "Look for a seed coat, stored food in the two halves and a tiny plant inside. The coat protects the seed. Stored food helps the young plant grow until its leaves can make food.",
+    "lang": "en-US",
+    "speak": "Open a soaked bean",
+    "practice": "Q1: What part did you peel off first?\nAnswer: The seed coat.\nQ2: Why can the seed start growing before it has green leaves?\nAnswer: It uses stored food.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-LAB-002",
+    "subject": "Science",
+    "type": "concept",
+    "deck": "Science investigations",
+    "front": "Follow a flowering plant’s life cycle",
+    "chunk": "From seed to new seeds",
+    "back": "A seed germinates. A root and shoot grow. A seedling develops leaves. The adult plant flowers and can produce fruit containing seeds. Seeds travel and the cycle can begin again.",
+    "lang": "en-US",
+    "speak": "Follow a flowering plant’s life cycle",
+    "practice": "Q1: What stage comes between a sprouting seed and an adult plant?\nAnswer: A seedling.\nQ2: How might a new plant grow far from the parent?\nAnswer: Wind, water or animals can move seeds to another place.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-LAB-003",
+    "subject": "Science",
+    "type": "concept",
+    "deck": "Science investigations",
+    "front": "Sort products by their plant source",
+    "chunk": "Natural resources",
+    "back": "Match the useful material to a plant part. Paper can come from wood, cotton cloth from fibers around seeds, and orange juice from fruit.",
+    "lang": "en-US",
+    "speak": "Sort products by their plant source",
+    "practice": "Q1: Which two can come from trees, a wooden spoon, a metal can or paper?\nAnswer: The wooden spoon and paper can both come from wood.\nQ2: Sort cotton cloth, apple juice and a glass jar by whether they come from plants.\nAnswer: Cotton cloth and apple juice come from plants. A glass jar is made mainly from sand.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-LAB-004",
+    "subject": "Science",
+    "type": "concept",
+    "deck": "Science investigations",
+    "front": "Test, improve and report a parachute",
+    "chunk": "Design investigation",
+    "back": "Describe the problem, name the one change you made, compare the results and explain your next step. Measure several drops from the same height.",
+    "lang": "en-US",
+    "speak": "Test, improve and report a parachute",
+    "practice": "Q1: The cup tilted. What could you check before the next test?\nAnswer: Check whether all the strings are the same length and evenly spaced.\nQ2: The old design took 2 seconds to land. The new one took 3. How would you report the change?\nAnswer: The new design took 1 second longer to land from the same height. I would repeat the test to see whether that happens again.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-LAB-005",
+    "subject": "Science",
+    "type": "concept",
+    "deck": "Science investigations",
+    "front": "Weather, people and a changing habitat",
+    "chunk": "Cause and effect",
+    "back": "Heavy rain can wash soil away. A drought can dry out a pond. People can remove plants or protect a slope by planting grasses. Ask what changed and how that affects living things.",
+    "lang": "en-US",
+    "speak": "Weather, people and a changing habitat",
+    "practice": "Q1: A pond shrinks after weeks without rain. What might happen to frogs?\nAnswer: They may lose food and places to lay eggs.\nQ2: Which helps a bare hillside lose less soil during rain?\nAnswer: Planting grasses helps because roots hold soil in place.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-LAB-006",
+    "subject": "Science",
+    "type": "concept",
+    "deck": "Science investigations",
+    "front": "Compare life cycles",
+    "chunk": "Six animal groups",
+    "back": "People grow from babies to children to adolescents to adults. A chicken grows from egg to hatchling, then juvenile and adult. Young fish are called fry. Many reptiles hatch as small versions of adults.",
+    "lang": "en-US",
+    "speak": "Compare life cycles",
+    "practice": "Q1: Order these stages of a ladybug. Adult, pupa, egg, larva.\nAnswer: Egg → larva → pupa → adult. The larva looks very different from the adult.\nQ2: What stages do you see in the newt example?\nAnswer: Egg → larva → eft → adult. An eft is the young land stage in this example.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-LAB-007",
+    "subject": "Science",
+    "type": "concept",
+    "deck": "Science investigations",
+    "front": "How does a body covering help?",
+    "chunk": "Animal adaptations",
+    "back": "Match a feature to a job and a habitat. Fur or down can trap warm air. Feathers can help keep a bird warm and dry. Dry scales help reptiles lose less water.",
+    "lang": "en-US",
+    "speak": "How does a body covering help?",
+    "practice": "Q1: How can a flying squirrel move from tree to tree?\nAnswer: A flap of skin between its legs spreads out and helps it glide.\nQ2: Give a feature, habitat and benefit for a polar bear.\nAnswer: In the Arctic, thick fur traps air and helps the bear stay warm.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
     "id": "TR-S-01",
     "subject": "Science",
     "type": "trap",
@@ -2043,7 +2417,7 @@
     "back": "mammals (whales/dolphins/bats); birds (penguins) — Whales breathe air with lungs and feed babies milk (NOT fish!); all birds have feathers.",
     "lang": "en-US",
     "speak": "Which animal group do whales, dolphins, and bats belong to? What about penguins?",
-    "explain": "Exams love 'rule-breaker' animals that live in surprising habitats so they can check if you know true body traits! Whales, dolphins, and bats are mammals (breathe air with lungs, live babies, feed milk—NOT fish or birds!), and penguins are birds because they have feathers, wings, and lay eggs even though they swim.",
+    "explain": "Whales and dolphins live in water and bats fly. All three breathe air with lungs and feed milk to their young. Penguins have feathers, so they are birds.",
     "example": "A dolphin leaps out of the waves to breathe air into its lungs through its blowhole, and a mother penguin warms her hard-shelled egg under her waterproof feathers.",
     "tip": "Never classify by WHERE an animal moves (swim/fly)! Always check body covering + breathing + babies: Feathers = Bird; Hair + Milk = Mammal!"
   },

@@ -2,16 +2,15 @@
   {
     "id": "FC-SS-01",
     "subject": "SS",
+    "type": "word",
     "deck": "Social Studies Full Semester",
     "front": "primary vs. secondary source",
     "chunk": "Historian's Evidence",
-    "back": "Primary source = created AT THE TIME by someone who was THERE (photo, diary, letter, oral interview, artifact). Secondary = written LATER (textbook, encyclopedia).",
+    "back": "A primary source gives firsthand evidence. A secondary source explains or interprets evidence from other sources.",
     "lang": "en-US",
-    "speak": "primary source, secondary source",
-    "type": "word",
-    "explain": "Historians act like detectives, and they sort clues into two baskets. A primary source comes straight from someone who lived through the event at that exact time. A secondary source is written later by someone who studied those clues and explained them.",
-    "example": "Grandpa's 1968 school report card and his faded class photo are primary sources. A 2026 children's book about schools in the 1960s is a secondary source.",
-    "tip": "Exam trap: Keep 'primary source' and 'secondary source' lowercase inside a sentence! Ask Austin: If you interview Grandma about her childhood, is that primary or secondary? (Primary!)"
+    "speak": "primary vs. secondary source",
+    "tip": "Ask who saw or did the thing you are studying.",
+    "example": "A witness can describe an event years later. That interview still gives firsthand evidence."
   },
   {
     "id": "FC-SS-02",
@@ -142,16 +141,15 @@
   {
     "id": "FC-SS-11",
     "subject": "SS",
+    "type": "word",
     "deck": "Social Studies Full Semester",
     "front": "barter vs. trade",
     "chunk": "Exchanging Goods",
-    "back": "Trade = exchanging goods/services (usually with money). Barter = swapping goods/services directly WITHOUT using any money!",
+    "back": "In the market word sort, use trade for a purchase and barter for a direct swap without money. Barter is also a kind of trade in everyday English.",
     "lang": "en-US",
-    "speak": "barter, trade",
-    "type": "word",
-    "explain": "People have exchanged things for thousands of years, both with money and without it. Trade means any exchange of goods or services, while barter is a special kind of trade where you swap directly without using any money at all.",
-    "example": "Paying $2 for a notebook at the school store is trade using money. Swapping your extra soccer sticker for your friend's cool eraser with zero money is barter.",
-    "tip": "Exam keyword alert: Whenever a question says 'WITHOUT money' or 'swapping directly', the answer is ALWAYS 'barter'! Ask Austin: Why can barter be tricky sometimes? (What if they don't want what you have!)"
+    "speak": "barter vs. trade",
+    "tip": "Look for whether the buyer paid money.",
+    "example": "Pay $1 for a pencil, or swap a pencil for an eraser."
   },
   {
     "id": "FC-SS-12",
@@ -212,16 +210,15 @@
   {
     "id": "FC-SS-16",
     "subject": "SS",
+    "type": "word",
     "deck": "Social Studies Full Semester",
     "front": "Persuasive Slogan & Ad Language",
     "chunk": "Mini Market Poster",
-    "back": "A slogan is a short, catchy phrase (3–8 words) using rhyme or alliteration ('Read Like a Pro, Mark Where You Go!') + exciting benefit words + Call to Action!",
+    "back": "A slogan is a short phrase that helps people remember a product. Persuasive words give a reason to buy.",
     "lang": "en-US",
-    "speak": "persuasive slogan and advertisement",
-    "type": "word",
-    "explain": "A slogan is a short, musical phrase that sticks in a shopper's head like a mini song. Pairing a catchy rhyme or repeated starting sound with strong benefit words and a clear Call to Action convinces customers to visit your booth.",
-    "example": "Instead of a boring sign saying 'Buy my planes for $2', a persuasive slogan says: 'Super Speedy Paper Jets—Zoom Across the Room! Visit Booth 4 Today!'",
-    "tip": "Check your ad for 3 ingredients: Catchy Slogan + Benefit Words (fast, sparkling, sturdy) + Call to Action ('Try one today!'). Ask Austin: Can you invent a 5-word rhyming slogan for bookmarks?"
+    "speak": "Persuasive Slogan & Ad Language",
+    "tip": "Try a rhyme or repeated sound, then check that the message is true.",
+    "example": "“Mark your spot with a dot!” could advertise a spotted bookmark."
   },
   {
     "id": "FC-SSV-01",
@@ -235,7 +232,10 @@
     "type": "word",
     "explain": "A community is more than just buildings—it is a place where neighbors live, work, learn, and play together. People in a community share places like schools, parks, shops, and libraries, and help keep the neighborhood safe and welcoming.",
     "example": "Austin's neighborhood in Shanghai—with his apartment complex, local park, grocery store, and SHSID school—is his everyday community.",
-    "tip": "Remember the three action verbs for community: LIVE, WORK, and PLAY together! Ask Austin: Who are two helpers who work in our community? (Teachers, doctors, firefighters, mail carriers.)"
+    "tip": "Remember the three action verbs for community: LIVE, WORK, and PLAY together! Ask Austin: Who are two helpers who work in our community? (Teachers, doctors, firefighters, mail carriers.)",
+    "sets": {
+      "G2 · Key vocabulary": 1
+    }
   },
   {
     "id": "FC-SSV-02",
@@ -249,7 +249,10 @@
     "type": "word",
     "explain": "A citizen is someone who belongs to a community or country, and being a good citizen is shown through daily choices. Good citizens follow rules and laws, treat everyone with respect, tell the truth, help neighbors, and vote when they grow up.",
     "example": "Waiting in line at the cafeteria, picking up a dropped wrapper in the park, and welcoming a new classmate are all ways a Grade 2 student acts as a good citizen.",
-    "tip": "True/False check: You don't have to be an adult to be a good citizen—kids can be good citizens right now at home and school! Ask Austin: Name one way you were a good citizen this week."
+    "tip": "True/False check: You don't have to be an adult to be a good citizen—kids can be good citizens right now at home and school! Ask Austin: Name one way you were a good citizen this week.",
+    "sets": {
+      "G2 · Key vocabulary": 4
+    }
   },
   {
     "id": "FC-SSV-03",
@@ -263,7 +266,10 @@
     "type": "word",
     "explain": "An urban community is a big, energetic city where many people live and work close together. Because land is packed, buildings grow tall into skyscrapers and people often travel by subway, bus, or on foot.",
     "example": "Walking down Nanjing Road or riding Shanghai Metro Line 2 past towering office buildings and museums shows an urban community.",
-    "tip": "Picture clues for 'urban': skyscrapers, subways, crowded sidewalks, and apartment towers. Ask Austin: Why do urban buildings grow tall instead of spreading wide? (Because lots of people share limited space!)"
+    "tip": "Picture clues for 'urban': skyscrapers, subways, crowded sidewalks, and apartment towers. Ask Austin: Why do urban buildings grow tall instead of spreading wide? (Because lots of people share limited space!)",
+    "sets": {
+      "G2 · Key vocabulary": 16
+    }
   },
   {
     "id": "FC-SSV-04",
@@ -277,7 +283,10 @@
     "type": "word",
     "explain": "A suburb is a quieter community built right outside a big city, sitting right in the middle between urban and rural. Families there often live in houses with yards, drive cars to local malls or parks, and many parents commute into the city for work.",
     "example": "A peaceful town outside downtown Shanghai with rows of houses, green yards, bike paths, and a neighborhood supermarket is a suburb.",
-    "tip": "Don't confuse suburb with rural! Suburbs are NEAR a big city and have neighborhoods of houses, NOT miles of empty farmland. Ask Austin: How is a suburb different from downtown?"
+    "tip": "Don't confuse suburb with rural! Suburbs are NEAR a big city and have neighborhoods of houses, NOT miles of empty farmland. Ask Austin: How is a suburb different from downtown?",
+    "sets": {
+      "G2 · Key vocabulary": 8
+    }
   },
   {
     "id": "FC-SSV-05",
@@ -291,7 +300,10 @@
     "type": "word",
     "explain": "A rural community is the quiet countryside where houses are far apart and nature stretches wide. Instead of subways and skyscrapers, you see farms, barns, animals, woods, and pickup trucks driving along open country roads.",
     "example": "Driving out to Chongming Island to see wide green rice paddies, red barns, chickens, and tractors shows a rural community.",
-    "tip": "Clue words for 'rural': countryside, farms, barns, cows, tractors, open land, fewer people. Ask Austin: Where does most of the fresh food for city supermarkets come from? (Rural farms!)"
+    "tip": "Clue words for 'rural': countryside, farms, barns, cows, tractors, open land, fewer people. Ask Austin: Where does most of the fresh food for city supermarkets come from? (Rural farms!)",
+    "sets": {
+      "G2 · Key vocabulary": 15
+    }
   },
   {
     "id": "FC-SSV-06",
@@ -319,7 +331,10 @@
     "type": "word",
     "explain": "A generation is a group of people born and growing up around the same time period. In most families, grandparents form one older generation, parents form the middle generation, and children form the younger generation.",
     "example": "Grandpa and Grandma belong to an older generation, Mom and Dad belong to the next generation, and Austin and his cousins belong to the youngest generation.",
-    "tip": "Exam trap: Counting people is NOT counting generations! Even if there are 8 people on a family tree, grandparents + parents + kids = 3 generations. Ask Austin: Are you and your cousin in the same generation? (Yes!)"
+    "tip": "Exam trap: Counting people is NOT counting generations! Even if there are 8 people on a family tree, grandparents + parents + kids = 3 generations. Ask Austin: Are you and your cousin in the same generation? (Yes!)",
+    "sets": {
+      "G2 · Key vocabulary": 2
+    }
   },
   {
     "id": "FC-SSV-08",
@@ -347,7 +362,10 @@
     "type": "word",
     "explain": "An immigrant is a person who leaves their home country to move and build a new permanent life in a different country. Immigrants bring their foods, languages, music, and traditions, making their new communities richer and more diverse.",
     "example": "When Aunt Mei moves permanently from China to Australia to open a bakery and raise her family, she is an immigrant to Australia.",
-    "tip": "Distinction check: Going to Japan for a 5-day vacation makes you a tourist, NOT an immigrant—an immigrant moves to LIVE there permanently! Ask Austin: What might an immigrant share with their new neighborhood?"
+    "tip": "Distinction check: Going to Japan for a 5-day vacation makes you a tourist, NOT an immigrant—an immigrant moves to LIVE there permanently! Ask Austin: What might an immigrant share with their new neighborhood?",
+    "sets": {
+      "G2 · Key vocabulary": 3
+    }
   },
   {
     "id": "FC-SSV-10",
@@ -361,7 +379,10 @@
     "type": "word",
     "explain": "Culture is the big umbrella that covers a group's entire way of life—everything from the language they speak and foods they cook to their clothes, music, art, beliefs, and holidays. Learning about different cultures helps us respect and appreciate neighbors around the world.",
     "example": "Eating with chopsticks, writing Chinese characters, playing the erhu, and wearing red at Spring Festival are all parts of Chinese culture.",
-    "tip": "Big vs. Small check: Culture = the WHOLE way of life; Tradition = ONE specific custom passed down inside that culture. Ask Austin: Name three things that are part of your family's culture!"
+    "tip": "Big vs. Small check: Culture = the WHOLE way of life; Tradition = ONE specific custom passed down inside that culture. Ask Austin: Name three things that are part of your family's culture!",
+    "sets": {
+      "G2 · Key vocabulary": 12
+    }
   },
   {
     "id": "FC-SSV-11",
@@ -375,7 +396,10 @@
     "type": "word",
     "explain": "A tradition is a special custom, activity, or celebration that a family or community repeats and passes down from older generations to younger ones. Traditions help families feel connected to their past and create warm memories together.",
     "example": "Eating mooncakes while admiring the full moon every Mid-Autumn Festival—or singing 'Happy Birthday' before blowing out candles—is a tradition.",
-    "tip": "Exam trap: 'Celebrating Spring Festival with dumplings every year is a timeline' is FALSE—fix it to 'tradition'! Ask Austin: What is your favorite holiday tradition with your family?"
+    "tip": "Exam trap: 'Celebrating Spring Festival with dumplings every year is a timeline' is FALSE—fix it to 'tradition'! Ask Austin: What is your favorite holiday tradition with your family?",
+    "sets": {
+      "G2 · Key vocabulary": 11
+    }
   },
   {
     "id": "FC-SSV-12",
@@ -389,7 +413,10 @@
     "type": "word",
     "explain": "History is the true story of what happened in the past, and time moves in three parts: past (already happened), present (happening now), and future (hasn't happened yet). Studying history shows us how schools, tools, cities, and daily life change over time.",
     "example": "In the past, children wrote on chalk slates and mailed paper letters; in the present, Austin uses an iPad and video calls; in the future, he might design robots!",
-    "tip": "Think of 'present' like a gift you are holding RIGHT NOW. Ask Austin: Is your first day of kindergarten in the past, present, or future? (Past!)"
+    "tip": "Think of 'present' like a gift you are holding RIGHT NOW. Ask Austin: Is your first day of kindergarten in the past, present, or future? (Past!)",
+    "sets": {
+      "G2 · Key vocabulary": 5
+    }
   },
   {
     "id": "FC-SSV-13",
@@ -403,7 +430,10 @@
     "type": "word",
     "explain": "A timeline is a straight line marked with dates that puts events in chronological (time) order. It always starts with the earliest date on the left and moves forward to the latest date on the right so you can see what came first, next, and last.",
     "example": "A Shanghai timeline reads left to right: 1200 (fishing village) → 1292 (town) → 1800 (trade port) → 1990 (Pudong grows) → 2025 (mega-city).",
-    "tip": "Timeline math rule: To find how many years passed between two points, subtract Later Year − Earlier Year! Ask Austin: Which year goes farther LEFT on a timeline, 1985 or 2015? (1985!)"
+    "tip": "Timeline math rule: To find how many years passed between two points, subtract Later Year − Earlier Year! Ask Austin: Which year goes farther LEFT on a timeline, 1985 or 2015? (1985!)",
+    "sets": {
+      "G2 · Key vocabulary": 13
+    }
   },
   {
     "id": "FC-SSV-14",
@@ -417,49 +447,58 @@
     "type": "word",
     "explain": "An artifact is a real physical object made or used by people in the past that gives us clues about how they lived. Even small everyday items—like an old clay bowl, a vintage coin, or Grandpa's pocket watch—can be artifacts.",
     "example": "A 1920 silver pocket watch, an ancient clay pot from a museum, and Grandpa's worn wooden toy train from 1960 are all artifacts.",
-    "tip": "Look at an old lunchbox. What can you learn about the person who used it?"
+    "tip": "Look at an old lunchbox. What can you learn about the person who used it?",
+    "sets": {
+      "G2 · Key vocabulary": 9
+    }
   },
   {
     "id": "FC-SSV-15",
     "subject": "SS",
+    "type": "word",
     "deck": "SS History & Communities",
     "front": "oral history",
     "chunk": "Savvas myWorld G2 Term",
-    "back": "History passed down by speaking / interviewing elders about their memories.",
+    "back": "Memories of the past collected by listening to people tell their stories.",
     "lang": "en-US",
-    "speak": "oral history. History passed down by speaking / interviewing elders about their memories.",
-    "type": "word",
-    "explain": "Oral history is history passed down through spoken words rather than written books. When you interview an older family member or neighbor and listen to their firsthand memories, you are collecting oral history.",
-    "example": "Austin asks Grandpa what his Grade 2 classroom looked like in 1965, and Grandpa tells the story out loud—that interview is oral history.",
-    "tip": "Remember: Oral history is a PRIMARY source because the speaker was actually there! Ask Austin: What is one great question you could ask Grandma for an oral history interview?"
+    "speak": "oral history",
+    "tip": "Ask what the person remembers seeing or doing.",
+    "example": "Grandma tells us what her first classroom looked like.",
+    "sets": {
+      "G2 · Key vocabulary": 10
+    }
   },
   {
     "id": "FC-SSV-16",
     "subject": "SS",
+    "type": "word",
     "deck": "SS History & Communities",
     "front": "primary source",
     "chunk": "Savvas myWorld G2 Term",
-    "back": "Firsthand evidence created at the time by someone who was there (photographs, diaries, letters, interviews, old newspapers, artifacts).",
+    "back": "Firsthand evidence about what you are studying.",
     "lang": "en-US",
-    "speak": "primary source. Firsthand evidence created at the time by someone who was there (photographs, diaries, letters, interviews, old newspapers, artifacts).",
-    "type": "word",
-    "explain": "A primary source is firsthand evidence created right at the time of an event by an eyewitness who was actually there. Photos, diaries, old letters, original newspapers, artifacts, and oral history interviews are all primary sources.",
-    "example": "A black-and-white photograph of Grandma's first bicycle in 1962 and her handwritten diary page from that day are both primary sources.",
-    "tip": "Ask the golden question: 'Was the creator THERE when it happened?' If YES → primary source! Watch spelling & capitalization: lowercase 'primary source' inside a sentence."
+    "speak": "primary source",
+    "tip": "Ask where the information came from.",
+    "example": "A photo of a family picnic or a recording of a grandparent remembering that picnic can both give firsthand evidence.",
+    "sets": {
+      "G2 · Key vocabulary": 6
+    }
   },
   {
     "id": "FC-SSV-17",
     "subject": "SS",
+    "type": "word",
     "deck": "SS History & Communities",
     "front": "secondary source",
     "chunk": "Savvas myWorld G2 Term",
-    "back": "Information created later by someone who was NOT there (a modern history textbook, an encyclopedia article).",
+    "back": "An account that uses other sources to explain a topic or event.",
     "lang": "en-US",
-    "speak": "secondary source. Information created later by someone who was NOT there (a modern history textbook, an encyclopedia article).",
-    "type": "word",
-    "explain": "A secondary source is information created later by someone who was NOT at the event. Authors of secondary sources read primary sources first, then summarize and explain the history in books, articles, or reports.",
-    "example": "Austin's 2026 Social Studies textbook chapter about ancient China, or a report Austin writes today about Thomas Edison's 1879 lightbulb, is a secondary source.",
-    "tip": "Think 'SECOND-hand': it comes second, AFTER the event! Ask Austin: Is a 2025 encyclopedia entry about the 1969 Moon landing primary or secondary? (Secondary!)"
+    "speak": "secondary source",
+    "tip": "Check how the author learned about the event.",
+    "example": "A writer studies letters and photos to write a chapter about a town’s history.",
+    "sets": {
+      "G2 · Key vocabulary": 7
+    }
   },
   {
     "id": "FC-SSV-19",
@@ -473,7 +512,10 @@
     "type": "word",
     "explain": "A want is something fun or nice to have, even though your body does not need it to stay alive and healthy. It is totally fine to enjoy wants—as long as you pay for your needs first and stay within your budget!",
     "example": "A new LEGO castle, a scoop of strawberry ice cream, and flashy light-up sneakers are all wants.",
-    "tip": "True/False trap: 'Clean water and shelter are wants' is FALSE—those are NEEDS! Ask Austin: Name one want you are saving up for right now."
+    "tip": "True/False trap: 'Clean water and shelter are wants' is FALSE—those are NEEDS! Ask Austin: Name one want you are saving up for right now.",
+    "sets": {
+      "G2 · Key vocabulary": 27
+    }
   },
   {
     "id": "FC-SSV-20",
@@ -557,7 +599,10 @@
     "type": "word",
     "explain": "Goods are physical things that people grow, build, or craft so others can buy them, touch them, and take them home. From apples grown on a farm to handmade bookmarks at a school booth, if it's a solid item you can hold, it's a good.",
     "example": "A soccer ball, a fresh pear, a box of markers, and a pair of winter boots are all goods.",
-    "tip": "Exam trap: 'A basketball and a notebook are services' is FALSE—fix it to 'goods'! Ask Austin: Look around your desk and point to three goods."
+    "tip": "Exam trap: 'A basketball and a notebook are services' is FALSE—fix it to 'goods'! Ask Austin: Look around your desk and point to three goods.",
+    "sets": {
+      "G2 · Key vocabulary": 20
+    }
   },
   {
     "id": "FC-SSV-26",
@@ -571,7 +616,10 @@
     "type": "word",
     "explain": "A service is helpful work or an action that one person performs for another person, usually for pay. You can't put a service inside your shopping bag, because what you pay for is someone's skill, time, and care.",
     "example": "A dentist cleaning Austin's teeth, a bus driver taking kids to school, and a chef cooking hot soup are all providing services.",
-    "tip": "Exam trap: 'A firefighter putting out a fire is providing goods' is FALSE—fix it to 'services'! Ask Austin: When you visit a vet for your puppy, are you buying a good or a service? (A service!)"
+    "tip": "Exam trap: 'A firefighter putting out a fire is providing goods' is FALSE—fix it to 'services'! Ask Austin: When you visit a vet for your puppy, are you buying a good or a service? (A service!)",
+    "sets": {
+      "G2 · Key vocabulary": 25
+    }
   },
   {
     "id": "FC-SSV-27",
@@ -585,7 +633,10 @@
     "type": "word",
     "explain": "A producer is any person or business that grows food, makes products, or performs a service for other people to buy. Without producers, store shelves would be empty and we wouldn't have teachers, bakers, or builders.",
     "example": "A farmer growing strawberries, a baker frosting cakes, and Austin crafting paper airplanes to sell at his Mini Market booth are all producers.",
-    "tip": "Action check: Ask 'Who is MAKING or PROVIDING it?' That person is the producer! Ask Austin: Is a hairstylist a producer even though she doesn't make a toy? (Yes—she produces a service!)"
+    "tip": "Action check: Ask 'Who is MAKING or PROVIDING it?' That person is the producer! Ask Austin: Is a hairstylist a producer even though she doesn't make a toy? (Yes—she produces a service!)",
+    "sets": {
+      "G2 · Key vocabulary": 23
+    }
   },
   {
     "id": "FC-SSV-28",
@@ -599,21 +650,26 @@
     "type": "word",
     "explain": "A consumer is a person who buys and uses goods or services to satisfy their needs and wants. Every time you purchase a snack, ride the subway, or get a haircut, you are acting as a consumer.",
     "example": "When Leo pays $3 in pretend money to buy and eat Mia's cupcake at the Mini Market, Leo is a consumer.",
-    "tip": "Role-switch reminder: Even a baker is a consumer when he buys shoes! Ask Austin: When you check out groceries with Mom at the supermarket, are you producers or consumers? (Consumers!)"
+    "tip": "Role-switch reminder: Even a baker is a consumer when he buys shoes! Ask Austin: When you check out groceries with Mom at the supermarket, are you producers or consumers? (Consumers!)",
+    "sets": {
+      "G2 · Key vocabulary": 19
+    }
   },
   {
     "id": "FC-SSV-29",
     "subject": "SS",
+    "type": "word",
     "deck": "SS Economics & Mini Market",
     "front": "trade",
     "chunk": "Savvas myWorld G2 Term",
-    "back": "Exchanging goods and services (with money or by swapping).",
+    "back": "In our market exercises, trade means paying money for something. In everyday use, trade can also mean other kinds of exchange.",
     "lang": "en-US",
-    "speak": "trade. Exchanging goods and services (with money or by swapping).",
-    "type": "word",
-    "explain": "Trade happens whenever people exchange goods or services with one another so everyone gets what they need or want. Today, most trade uses money because coins and bills make exchanging quick, easy, and fair.",
-    "example": "Handing $4 to a cashier for a box of colored pencils, or a country shipping tea in exchange for fruit, are examples of trade.",
-    "tip": "Compare: Trade is the big word (with OR without money); Barter is the specific word for trading WITHOUT any money! Ask Austin: Why is trading with money easier than carrying 10 chickens to the store?"
+    "speak": "trade",
+    "tip": "For a direct swap without money, use the more specific word barter.",
+    "example": "I paid $2 for an apple.",
+    "sets": {
+      "G2 · Key vocabulary": 24
+    }
   },
   {
     "id": "FC-SSV-30",
@@ -627,7 +683,10 @@
     "type": "word",
     "explain": "Barter is trading goods or services directly with another person without using a single coin or dollar bill. Long before money was invented, people bartered grain, cloth, tools, and help—and kids still barter cards or stickers today!",
     "example": "Sam trades his extra soccer card to Jack for a shiny dragon bookmark, and no money changes hands—that is barter.",
-    "tip": "No-money rule: If you see 'no money' or 'swapped directly' on an exam, circle 'barter' right away! Ask Austin: Could you barter a service too, like helping clean up in exchange for a sticker? (Yes!)"
+    "tip": "No-money rule: If you see 'no money' or 'swapped directly' on an exam, circle 'barter' right away! Ask Austin: Could you barter a service too, like helping clean up in exchange for a sticker? (Yes!)",
+    "sets": {
+      "G2 · Key vocabulary": 18
+    }
   },
   {
     "id": "FC-SSV-31",
@@ -641,7 +700,10 @@
     "type": "word",
     "explain": "An advertisement—or ad for short—is a poster, sign, video commercial, or flyer designed to persuade consumers to buy a product or try a service. Strong ads share why the product is helpful or fun and tell shoppers where to get it.",
     "example": "A colorful poster hung in front of Austin's Mini Market booth with a bright drawing, price tag, and 'Best Bookmarks in Grade 2—Visit Booth 3!' is an advertisement.",
-    "tip": "Good-consumer habit: Ads try to make wants look super exciting, so pause and check your budget before buying! Ask Austin: What two brand elements should go on a great Mini Market ad? (A logo and a slogan!)"
+    "tip": "Good-consumer habit: Ads try to make wants look super exciting, so pause and check your budget before buying! Ask Austin: What two brand elements should go on a great Mini Market ad? (A logo and a slogan!)",
+    "sets": {
+      "G2 · Key vocabulary": 17
+    }
   },
   {
     "id": "FC-SSV-32",
@@ -655,7 +717,10 @@
     "type": "word",
     "explain": "A logo is a simple, eye-catching picture or symbol that stands for a brand, store, or booth. A strong logo is easy to recognize from across the room even before a shopper reads a single word.",
     "example": "The golden 'M' arches for McDonald's, Nike's swoosh, or a smiling star stamped on every bag from Austin's Star Shop are all logos.",
-    "tip": "Trap alert: A logo is a PICTURE/SYMBOL, NOT a sentence! Ask Austin: If you opened a soccer sticker shop, what simple picture would you draw for your logo?"
+    "tip": "Trap alert: A logo is a PICTURE/SYMBOL, NOT a sentence! Ask Austin: If you opened a soccer sticker shop, what simple picture would you draw for your logo?",
+    "sets": {
+      "G2 · Key vocabulary": 21
+    }
   },
   {
     "id": "FC-SSV-33",
@@ -669,7 +734,10 @@
     "type": "word",
     "explain": "A slogan is a short, catchy phrase or sentence that helps customers remember your brand and makes them eager to buy. Great slogans often use rhyme, rhythm, or exciting describing words so people repeat them easily.",
     "example": "Nike's 'Just Do It!' and a Mini Market poster saying 'Shine Bright Every Night with Star Lamps!' are memorable slogans.",
-    "tip": "Easy contrast: Logo = Picture you SEE; Slogan = Catchy words you SAY! Ask Austin: Is 'Read Like a Pro, Mark Where You Go!' a logo or a slogan? (Slogan!)"
+    "tip": "Easy contrast: Logo = Picture you SEE; Slogan = Catchy words you SAY! Ask Austin: Is 'Read Like a Pro, Mark Where You Go!' a logo or a slogan? (Slogan!)",
+    "sets": {
+      "G2 · Key vocabulary": 26
+    }
   },
   {
     "id": "FC-SS1-01",
@@ -952,19 +1020,47 @@
     "tip": "Spell-check helper: Look left-to-right across the compass—W-E spells 'WE' (West on the left, East on the right)! Ask Austin: Which direction is on the left side of a compass rose—East or West? (West!)"
   },
   {
+    "id": "FC-SSV-18",
+    "subject": "SS",
+    "type": "word",
+    "deck": "SS History & Communities",
+    "front": "need",
+    "chunk": "Social Studies vocabulary",
+    "back": "Something people must have to live, such as food, water or shelter.",
+    "lang": "en-US",
+    "speak": "need",
+    "example": "I need drinking water. I want a new water bottle with stars on it.",
+    "sets": {
+      "G2 · Key vocabulary": 22
+    }
+  },
+  {
+    "id": "FC-SSV-34",
+    "subject": "SS",
+    "type": "word",
+    "deck": "SS History & Communities",
+    "front": "change",
+    "chunk": "Social Studies vocabulary",
+    "back": "A difference between the way something was and the way it is now.",
+    "lang": "en-US",
+    "speak": "change",
+    "example": "The town added a train station. Families can now take a train to work.",
+    "sets": {
+      "G2 · Key vocabulary": 14
+    }
+  },
+  {
     "id": "KP-SS-001",
     "subject": "SS",
     "type": "concept",
     "deck": "SS · History & Families",
     "front": "Primary vs. Secondary Source",
     "chunk": "Historian evidence rule",
-    "back": "Primary = made AT THE TIME by someone who was there (diary, photo, letter, artifact, interview). Secondary = written LATER (textbook, biography, encyclopedia).",
+    "back": "Ask how the person knows. A photo or a witness’s own memories give firsthand evidence. A book that explains the event using such evidence is a secondary source.",
     "lang": "en-US",
     "speak": "Primary vs. Secondary Source",
-    "explain": "Historians act like detectives who look at clues from the past to learn what really happened. A primary source is firsthand evidence created right at the time of an event by someone who was actually there, such as a diary, an old photograph, a handwritten letter, an artifact, or an oral history interview. A secondary source is created later by someone who did not witness the event, like a history textbook, an encyclopedia, or a biography book. To tell them apart, always ask: \"Was the person who made this clue actually there when it happened?\"",
-    "example": "Helen Keller's own autobiography and photos of her are primary sources; a Grade 2 biography book written years later about her life is a secondary source.",
-    "tip": "Detective question: 'Was the maker THERE in that year?' Yes = Primary; No = Secondary! Ask Austin: Is a video recording of your 1st birthday a primary or secondary source? (Primary!)",
-    "practice": "Q1: Sort these 4 clues into Primary Source or Secondary Source: (a) Grandma's 1972 school photo, (b) a 2026 encyclopedia page about the 1970s, (c) an oral interview with Grandpa about his childhood, (d) Austin's Grade 2 Social Studies textbook.\nAnswer: Primary: (a) and (c); Secondary: (b) and (d). Grandma's 1972 photo was taken back then, and Grandpa's interview comes directly from someone who lived through it—so both are primary sources. The encyclopedia and textbook were written later by people looking back, so they are secondary sources.\nQ2: True or False? \"A biography book written in 2025 about Marie Curie is a primary source.\" If false, fix it!\nAnswer: False — change \"primary source\" to \"secondary source.\" The author writing in 2025 was not there during Marie Curie's life, so the book is a secondary source. Only Marie Curie's own diary, letters, or lab notes would be primary sources."
+    "practice": "Q1: Grandpa talks today about a game he played as a child. Is the recording a primary source for his childhood?\nAnswer: Yes. He describes what he experienced, even though the interview happened later.\nQ2: A writer uses five interviews to explain how games have changed. What kind of source is the article?\nAnswer: Secondary. The writer compares and explains other people’s accounts.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
   },
   {
     "id": "KP-SS-002",
@@ -1183,13 +1279,11 @@
     "deck": "SS · Economics & Mini Market",
     "front": "Trade & Barter",
     "chunk": "Before money existed",
-    "back": "Barter = trading goods/services directly without money (e.g., trade 2 apples for 1 pencil). Money makes trading faster and fairer.",
+    "back": "Trade is an exchange. Our market exercises use trade for buying with money and barter for swapping goods or services without money.",
     "lang": "en-US",
     "speak": "Trade & Barter",
-    "explain": "People have traded goods and services for thousands of years so they can get things they cannot make on their own. Trade means any exchange of goods or services, usually using money like coins and bills. Barter is a special kind of trade used long before money existed: swapping goods or services directly WITHOUT using any money at all! Barter can be tricky if the other person does not want what you have—and that is exactly why people invented money to make trading faster, easier, and fairer.",
-    "example": "Trading 2 fresh apples for 1 sharp pencil without using money is barter. If the pencil owner doesn't like apples, using $1 instead solves the problem!",
-    "tip": "Remember why money was invented: It solves the 'What if they don't want what I have?' problem of barter! Ask Austin: Give one example of bartering you could do with a friend.",
-    "practice": "Q1: Decide whether each example is BARTER or TRADE WITH MONEY: (a) Austin swaps 2 extra soccer cards for Mia's cool eraser with zero cash; (b) Emma pays $3 at the school store for a ruler.\nAnswer: (a) BARTER; (b) TRADE WITH MONEY. Swapping cards directly for an eraser with no cash is barter, while paying $3 for a ruler uses money to trade.\nQ2: Sam has extra apples and wants a pencil, but Lily (who has extra pencils) is allergic to apples! Why does barter fail here, and how does money solve the problem?\nAnswer: Barter fails because Lily does not want Sam's apples, so they cannot make a direct swap. Money solves the problem because everyone accepts it: Sam can sell his apples to someone else for $1, and then pay Lily $1 for her pencil!"
+    "practice": "Q1: You give a classmate two stickers for a pencil. What is the most specific word?\nAnswer: Barter. No money changed hands.\nQ2: How is buying the pencil for $1 different?\nAnswer: It is a purchase. You pay with money instead of finding something the other person wants to swap.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
   },
   {
     "id": "KP-SST-001",
@@ -1222,18 +1316,70 @@
     "practice": "Q1: At Austin's booth, a paper jet costs $3. Mia hands Austin a $10 bill to buy 2 paper jets. How much do 2 paper jets cost, and how much Change should Austin give back to Mia?\nAnswer: 2 paper jets cost $6 ($3 + $3 = $6), and Change = $4 ($10 − $6 = $4). Be careful to find the total for BOTH jets before subtracting from the $10 bill!\nQ2: At the end of the SHSID Mini Market, Austin's cash box has $32 in total sales (Revenue). Earlier, he spent $9 on paper, tape, and markers (Cost of Supplies). What is Austin's Profit?\nAnswer: Profit = $23. Use the profit formula: Revenue − Cost of Supplies = $32 − $9 = $23. You can double-check by adding back: $23 + $9 = $32!"
   },
   {
+    "id": "KP-SOC-001",
+    "subject": "SS",
+    "type": "concept",
+    "deck": "Families, communities and the Mini Market",
+    "front": "What changes in a family? What stays the same?",
+    "chunk": "Past and present",
+    "back": "Compare the same family activity in two generations. Look for a difference and something that continues, such as sharing stories at a celebration.",
+    "lang": "en-US",
+    "speak": "What changes in a family? What stays the same?",
+    "practice": "Q1: Grandpa wrote letters and I make video calls. What changed and what stayed the same?\nAnswer: The tool changed. Both of us keep in touch with family.\nQ2: What could you ask a grandparent to learn about a tradition?\nAnswer: For example, “What did you do on your birthday as a child, and who was there?”",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-SOC-002",
+    "subject": "SS",
+    "type": "concept",
+    "deck": "Families, communities and the Mini Market",
+    "front": "Read a family tree",
+    "chunk": "Generations",
+    "back": "Follow lines from children to parents and grandparents. Brothers and sisters share a generation. A cousin is the child of a parent’s sibling.",
+    "lang": "en-US",
+    "speak": "Read a family tree",
+    "practice": "Q1: Your mother has a brother. Who is he to you?\nAnswer: He is your uncle.\nQ2: Is his daughter in your generation or your mother’s generation?\nAnswer: She is your cousin and belongs to your generation.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-SOC-003",
+    "subject": "SS",
+    "type": "concept",
+    "deck": "Families, communities and the Mini Market",
+    "front": "Choose a logo for your product",
+    "chunk": "Advertising",
+    "back": "Use a simple symbol that fits the product and can be recognized quickly. A slogan uses words. A logo helps people recognize who made it.",
+    "lang": "en-US",
+    "speak": "Choose a logo for your product",
+    "practice": "Q1: Would a small open book or a picture of a shoe fit a bookmark business better?\nAnswer: The book. It gives a clue about reading.\nQ2: How can you test the design?\nAnswer: Show it briefly to someone. Ask what they remember and what they think the business sells.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
+    "id": "KP-SOC-004",
+    "subject": "SS",
+    "type": "concept",
+    "deck": "Families, communities and the Mini Market",
+    "front": "Be an effective producer",
+    "chunk": "Mini Market",
+    "back": "Ask buyers what they need. Plan a handmade product with a partner, test it, set a price and advertise it clearly. After the sale, think about what to change.",
+    "lang": "en-US",
+    "speak": "Be an effective producer",
+    "practice": "Q1: Customers say the bookmarks tear. What could you change and test?\nAnswer: Try thicker paper, then see whether a corner still tears during use.\nQ2: What evidence helps you decide whether the product worked well?\nAnswer: Count how many sold, ask buyers what they liked and record a change to try next time.",
+    "tip": "Try it without looking. Explain how you know, then check the answer."
+  },
+  {
     "id": "TR-SS-01",
     "subject": "SS",
     "type": "trap",
     "deck": "SS · Exam Traps & Real Errors",
     "front": "Grandpa's 1958 photo & diary = ___ source; 2026 history textbook = ___ source. (Watch capitalization!)",
     "chunk": "SS-01 · Past Exam (Primary Source & Lowercase)",
-    "back": "primary vs. secondary — Eyewitness evidence from that time = primary source; written later = secondary source (keep lowercase mid-sentence!).",
+    "back": "The photo and diary are primary sources about Grandpa’s life. A textbook chapter explaining his time is a secondary source.",
     "lang": "en-US",
-    "speak": "Grandpa's 1958 photo & diary = ___ source; 2026 history textbook = ___ source. (Watch capitalization!)",
-    "explain": "This real SHSID worksheet trap tests two things at once: telling primary vs. secondary sources apart AND using correct lowercase spelling! Grandpa lived through 1958, so his photo and diary are primary sources; a 2026 textbook was written decades later by someone who wasn't there, so it is a secondary source.",
+    "speak": "The photo and diary are primary sources. The textbook chapter is a secondary source.",
+    "explain": "Use firsthand evidence to learn what someone saw or did. Another author can use that evidence to explain the past.",
     "example": "Correct sentence: 'Grandpa's 1958 photo is a primary source, and our 2026 textbook is a secondary source.' (Notice lowercase 'p' and 's' mid-sentence!)",
-    "tip": "Double-check before handing in your paper: Did you accidentally write 'Primary' with a capital P in the middle of a sentence? Fix it to lowercase! Ask Austin: Is a 1958 newspaper primary or secondary? (primary!)"
+    "tip": "A later interview with Grandpa can still give firsthand evidence."
   },
   {
     "id": "TR-SS-02",

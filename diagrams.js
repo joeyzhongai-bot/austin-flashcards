@@ -354,13 +354,13 @@
       <rect x="8" y="8" width="444" height="110" rx="16" fill="#f8fafd" stroke="#e2e8f0"/>
       <text x="230" y="27" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e40af">5-Step Engineering Design Process</text>
       ${[
-        [54,'1. Problem','#fee2e2','#b91c1c'],
-        [142,'2. Plan','#fef3c7','#b45309'],
-        [230,'3. Build','#dbeafe','#1e40af'],
-        [318,'4. Test','#ede9fe','#6d28d9'],
+        [54,'1. Ask','#fee2e2','#b91c1c'],
+        [142,'2. Imagine','#fef3c7','#b45309'],
+        [230,'3. Plan','#dbeafe','#1e40af'],
+        [318,'4. Create','#ede9fe','#6d28d9'],
         [406,'5. Improve','#dcfce7','#15803d']
       ].map(([x,lbl,bg,fg],i)=>`<rect x="${x-36}" y="46" width="72" height="40" rx="10" fill="${bg}"/><text x="${x}" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="${fg}">${lbl}</text>${i<4?`<text x="${x+44}" y="71" text-anchor="middle" font-size="14" font-weight="800" fill="#94a3b8">→</text>`:''}`).join('')}
-      <text x="230" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">Engineers test, learn from mistakes, and redesign until it works!</text>
+      <text x="230" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">Create and test your model. Improve it, test again and share your results.</text>
     `),
 
     parachute_forces: svgWrap(460, 144, `
@@ -469,15 +469,15 @@
     primary_secondary: svgWrap(460, 134, `
       <rect x="8" y="8" width="214" height="118" rx="15" fill="#eff6ff" stroke="#bfdbfe"/>
       <text x="115" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">PRIMARY SOURCE</text>
-      <text x="115" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">Made AT THE TIME</text>
+      <text x="115" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">Firsthand evidence</text>
       <text x="115" y="82" text-anchor="middle" font-size="22">📷 📖 ✉️ 🏺</text>
       <text x="115" y="109" text-anchor="middle" font-size="11" font-weight="650" fill="#475569">Photo · Diary · Letter · Artifact</text>
 
       <rect x="238" y="8" width="214" height="118" rx="15" fill="#f8fafc" stroke="#cbd5e1"/>
       <text x="345" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">SECONDARY SOURCE</text>
-      <text x="345" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Written LATER</text>
+      <text x="345" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Explains other sources</text>
       <text x="345" y="82" text-anchor="middle" font-size="22">📚 📰 💻</text>
-      <text x="345" y="109" text-anchor="middle" font-size="11" font-weight="650" fill="#475569">Textbook · Biography · Website</text>
+      <text x="345" y="109" text-anchor="middle" font-size="11" font-weight="650" fill="#475569">History book · Biography</text>
     `),
 
     timeline: svgWrap(460, 122, `
@@ -714,12 +714,13 @@
 
     zh_seeds: svgWrap(460, 126, `
       <rect x="8" y="8" width="444" height="110" rx="16" fill="#f0fdf4" stroke="#bbf7d0"/>
-      <text x="230" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">《植物妈妈有办法》· 种子旅行 3 招</text>
+      <text x="230" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">《植物妈妈有办法》· 四种植物怎样传播种子</text>
       ${[
-        [86,'🌬️ 蒲公英','靠风吹 · 降落伞'],
-        [230,'🦔 苍耳','靠挂住动物皮毛'],
-        [374,'☀️ 豌豆','靠太阳晒炸开豆荚']
-      ].map(([x,t,s])=>`<rect x="${x-64}" y="40" width="128" height="62" rx="12" fill="#fff" stroke="#86efac"/><text x="${x}" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">${t}</text><text x="${x}" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${s}</text>`).join('')}
+        [65,'🌬️ 蒲公英','风吹种子飞'],
+        [175,'🦔 苍耳','挂在动物毛上'],
+        [285,'🐦 石榴','小鸟吃果传种'],
+        [395,'☀️ 豌豆','豆荚裂开弹出']
+      ].map(([x,t,s])=>`<rect x="${x-51}" y="40" width="102" height="62" rx="12" fill="#fff" stroke="#86efac"/><text x="${x}" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">${t}</text><text x="${x}" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${s}</text>`).join('')}
     `),
 
     zh_babei: svgWrap(460, 128, `
@@ -754,6 +755,9 @@
 
   // Direct ID mapping for exact visual alignment
   const ID_MAP = {
+    'KP-MAT-002': 'regrouping', 'KP-MAT-004': 'ruler', 'KP-MAT-005': 'solids_3d',
+    'KP-MAT-006': 'array', 'KP-MAT-007': 'clock', 'KP-MAT-009': 'coins',
+    'KP-LAB-004': 'parachute_forces', 'KP-LAB-002': 'plant_parts',
     'KP-MA-001': 'make_ten', 'KP-MA-002': 'near_doubles', 'KP-MA-003': 'even_odd',
     'KP-MA-004': 'array', 'KP-MA-005': 'fact_family', 'KP-MA-006': 'regrouping',
     'KP-MA-007': 'bar_model', 'KP-MA-008': 'bar_model', 'KP-MTH-004': 'bar_model',
@@ -792,7 +796,7 @@
     'KP-EN-006': 'inference_eq',
     'KP-EN-022': 'sva_bridge', 'KP-EN-023': 'sva_bridge', 'KP-EN-024': 'sva_bridge', 'KP-EN-025': 'sva_bridge', 'TR-E-02': 'sva_bridge', 'TR-E-03': 'sva_bridge',
     'KP-EN-027': 'prepositions_pyramid',
-    'KP-EWR-001': 'oreo_writing', 'KP-EWR-002': 'oreo_writing',
+    'KP-EWR-001': 'oreo_writing', 'KP-ENG-011': 'oreo_writing',
     'KP-EN-036': 'friendly_letter',
     'KP-EN-032': 'open_closed_syllable', 'KP-EN-033': 'open_closed_syllable',
 
