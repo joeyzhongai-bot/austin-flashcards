@@ -16,6 +16,8 @@
   const STATS_KEY = 'austin_fc_stats_v2';
   const PREFS_KEY = 'austin_fc_prefs_v2';
   const STAR_KEY = 'austin_fc_stars_v1';
+  const BOOKMARK_KEY = 'austin_fc_bookmarks_v1';
+  const ACTIVE_QUEST_KEY = 'austin_fc_active_quest_v1';
   const MAX_HISTORY = 100;
   const DAILY_GOAL_MIN = 40;
   const BOX_INTERVALS_DAYS = [0, 1, 3, 7, 14];
@@ -47,6 +49,7 @@
   let progress = {};
   let srs = {};
   let starred = {};
+  let bookmarks = { lastView: {}, slices: {} };
   let stats = {
     todayDate: todayStr(),
     todayCount: 0,
@@ -68,6 +71,13 @@
     try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { progress = {}; }
     try { srs = JSON.parse(localStorage.getItem(SRS_KEY) || '{}'); } catch (e) { srs = {}; }
     try { starred = JSON.parse(localStorage.getItem(STAR_KEY) || '{}'); } catch (e) { starred = {}; }
+    try {
+      const bm = JSON.parse(localStorage.getItem(BOOKMARK_KEY) || '{}');
+      bookmarks = {
+        lastView: (bm && bm.lastView) || {},
+        slices: (bm && bm.slices) || {}
+      };
+    } catch (e) { bookmarks = { lastView: {}, slices: {} }; }
     try { stats = Object.assign(stats, JSON.parse(localStorage.getItem(STATS_KEY) || '{}')); } catch (e) {}
     try { prefs = Object.assign(prefs, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}')); } catch (e) {}
 
@@ -100,8 +110,58 @@
   function saveProgress() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {} }
   function saveSrs() { try { localStorage.setItem(SRS_KEY, JSON.stringify(srs)); } catch (e) {} }
   function saveStars() { try { localStorage.setItem(STAR_KEY, JSON.stringify(starred)); } catch (e) {} }
+  function saveBookmarks() { try { localStorage.setItem(BOOKMARK_KEY, JSON.stringify(bookmarks)); } catch (e) {} }
   function saveStats() { try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (e) {} }
   function savePrefs() { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {} }
+
+  function loadSavedQuest() {
+    try {
+      const q = JSON.parse(localStorage.getItem(ACTIVE_QUEST_KEY) || 'null');
+      if (q && Array.isArray(q.cardIds) && q.cardIds.length) return q;
+    } catch (e) {}
+    return null;
+  }
+
+  function saveActiveQuest() {
+    if (!quest.active) return;
+    let savedInRetry = quest.inRetryPhase;
+    let savedPos = quest.pos;
+    if (!savedInRetry && awaitingNextAdvance) {
+      if (quest.pos + 1 < quest.cards.length) {
+        savedPos = quest.pos + 1;
+      } else if (quest.retryQueue.length > 0) {
+        savedInRetry = true;
+      } else {
+        // Every card in the block is answered and retryQueue is empty!
+        clearActiveQuest();
+        return;
+      }
+    } else if (savedInRetry && awaitingNextAdvance && quest.retryQueue.length === 0) {
+      clearActiveQuest();
+      return;
+    }
+    try {
+      localStorage.setItem(ACTIVE_QUEST_KEY, JSON.stringify({
+        kind: quest.kind,
+        title: $('studyTitle') ? $('studyTitle').textContent : '🎯 Study Block',
+        subject: state.subject,
+        mode: state.mode,
+        subjectFilter: quest.subjectFilter,
+        initialTotal: quest.initialTotal,
+        cardIds: quest.cards.map(c => c.id),
+        retryIds: quest.retryQueue.map(c => c.id),
+        inRetryPhase: savedInRetry,
+        pos: savedPos,
+        firstTryRight: quest.firstTryRight,
+        firstTryWrong: quest.firstTryWrong,
+        date: todayStr()
+      }));
+    } catch (e) {}
+  }
+
+  function clearActiveQuest() {
+    try { localStorage.removeItem(ACTIVE_QUEST_KEY); } catch (e) {}
+  }
 
   // --- ACTIVE STUDY TIMER (Counts active seconds in Study View, pauses when idle >75s) ---
   let lastInteractionTs = Date.now();
@@ -171,6 +231,10 @@
   let cardMap = Object.create(null);
   let historyStack = [];
   let pinnedCardId = null;
+  let pendingSliceResume = false;
+  let showResumeToast = false;
+  let awaitingNextAdvance = false;
+  let shuffleRanks = null;
   let filterOpen = false;
 
   let state = {
@@ -329,6 +393,17 @@
         if (isCardDue(id)) due++;
       }
       const pct = sm.total ? Math.round((g / sm.total) * 100) : 0;
+      const lv = bookmarks.lastView && bookmarks.lastView[cfg.key];
+      const sl = lv
+        ? bookmarks.slices[`${cfg.key}::${lv.mode || 'flashcard'}::${lv.type || 'ALL'}::${lv.deck || 'ALL'}::${lv.status || 'all'}`]
+        : bookmarks.slices[`${cfg.key}::flashcard::ALL::ALL::all`];
+      let resumeTag = '';
+      if (sl && typeof sl.index === 'number' && (sl.index > 0 || (lv && lv.type && lv.type !== 'ALL'))) {
+        resumeTag = `▶ Resume #${sl.index + 1}`;
+      } else if (!sl && g > 0 && g < sm.total) {
+        const nextIdx = sm.ids.findIndex(id => progress[id] !== 'good' || isCardDue(id));
+        if (nextIdx > 0) resumeTag = `▶ Resume #${nextIdx + 1}`;
+      }
 
       const card = document.createElement('div');
       card.className = 'subj-card';
@@ -347,7 +422,7 @@
         <div class="mini-bar"><div class="mini-fill" style="width:${pct}%;background:${cfg.color};"></div></div>
         <div class="subj-foot">
           <span>${pct}% mastered (${g})</span>
-          <span style="color:${a ? 'var(--again)' : 'var(--muted)'};">${a} to review</span>
+          <span style="color:${resumeTag ? 'var(--accent)' : a ? 'var(--again)' : 'var(--muted)'};font-weight:${resumeTag ? '750' : '600'};">${resumeTag || `${a} to review`}</span>
         </div>
       `;
       card.onclick = () => openSubject(cfg.key);
@@ -373,17 +448,32 @@
     $('stubbornCount').textContent = m.stubbornCount;
     $('starredCount').textContent = m.starredCount;
 
+    const savedQ = loadSavedQuest();
     const defaults = { 1: '15 words', 2: '15 chars', 3: '12 cards', 4: '20 cards' };
     for (let i = 1; i <= 4; i++) {
-      const done = Boolean(stats.todayBlocks && stats.todayBlocks[`plan${i}`]);
+      const k = `plan${i}`;
+      const done = Boolean(stats.todayBlocks && stats.todayBlocks[k]);
+      const pausedHere = !done && savedQ && savedQ.kind === k;
       $('planStep' + i).classList.toggle('done', done);
       const chk = $('planChk' + i);
-      chk.textContent = done ? '✓ Done' : defaults[i];
+      chk.textContent = done
+        ? '✓ Done'
+        : pausedHere
+          ? `⏸ ${savedQ.inRetryPhase ? 'Retry' : `${savedQ.pos + 1}/${savedQ.initialTotal}`}`
+          : defaults[i];
       chk.classList.toggle('ok', done);
     }
 
     const nextIdx = [1, 2, 3, 4].find(i => !(stats.todayBlocks && stats.todayBlocks[`plan${i}`]));
-    $('startDailyQuestBtn').textContent = nextIdx ? `▶ Start Block ${nextIdx}` : '▶ Bonus Round';
+    if (savedQ) {
+      const progLabel = savedQ.inRetryPhase ? 'Retry' : `${savedQ.pos + 1}/${savedQ.initialTotal}`;
+      const blockMatch = String(savedQ.kind || '').match(/^plan([1-4])$/);
+      $('startDailyQuestBtn').textContent = blockMatch
+        ? `▶ Resume Block ${blockMatch[1]} (${progLabel})`
+        : `▶ Resume (${progLabel})`;
+    } else {
+      $('startDailyQuestBtn').textContent = nextIdx ? `▶ Start Block ${nextIdx}` : '▶ Bonus Round';
+    }
 
     if (mins >= DAILY_GOAL_MIN || blocksDone === 4) {
       $('questHeroTitle').textContent = "🎉 Today's 40-Min Plan Complete!";
@@ -411,6 +501,7 @@
     $('lblNew').textContent = zh ? '未学' : 'New';
     $('lblAgain').textContent = zh ? '重练' : 'Again';
     $('lblGood').textContent = zh ? '已会' : 'Mastered';
+    $('firstCardBtn').textContent = zh ? '⏮ 回第1张' : '⏮ Card #1';
     $('shuffleBtn').textContent = zh ? '🔀 乱序' : '🔀 Shuffle';
     $('resetBtn').textContent = zh ? '↺ 重置' : '↺ Reset';
     $('frontHintText').textContent = zh ? '点卡片翻面 · 左滑重练 · 右滑已会' : 'Tap to flip · Swipe left: Again · Swipe right: Got it';
@@ -445,22 +536,64 @@
     for (const c of list) cardMap[c.id] = c;
   }
 
-  // --- OPEN SUBJECT ---
+  // --- OPEN SUBJECT (AUTO-RESUMES EXACT BOOKMARK OR FIRST UNMASTERED CARD) ---
+  function sliceKey() {
+    return `${state.subject}::${state.mode}::${state.type}::${state.deck}::${state.status}`;
+  }
+
+  function saveCurrentBookmark(overrideIdx) {
+    if (quest.active || state.view !== 'study' || state.query.trim() || !filtered.length) return;
+    const idx = typeof overrideIdx === 'number' ? overrideIdx : state.index;
+    const card = filtered[idx];
+    if (!card) return;
+    bookmarks.lastView[state.subject] = {
+      mode: state.mode,
+      type: state.type,
+      deck: state.deck,
+      status: state.status
+    };
+    bookmarks.slices[sliceKey()] = {
+      cardId: card.id,
+      index: idx,
+      total: filtered.length,
+      ts: Date.now()
+    };
+    saveBookmarks();
+  }
+
   async function openSubject(subj, opts = {}) {
     quest.active = false;
     state.subject = subj;
-    state.mode = (subj === 'Chinese' && opts.mode === 'spelling') ? 'flashcard' : (opts.mode || 'flashcard');
-    state.type = opts.type || 'ALL';
-    state.deck = opts.deck || 'ALL';
-    state.status = opts.status || 'all';
+
+    const hasExplicitOpts = Boolean(opts.mode || opts.type || opts.deck || opts.status);
+    const lv = (!hasExplicitOpts && bookmarks.lastView && bookmarks.lastView[subj]) || null;
+
+    const rawMode = opts.mode || (lv && lv.mode) || 'flashcard';
+    state.mode = (subj === 'Chinese' && rawMode === 'spelling')
+      ? 'flashcard'
+      : (subj !== 'Chinese' && rawMode === 'zhdict')
+        ? 'flashcard'
+        : rawMode;
+    state.type = opts.type || (lv && lv.type) || 'ALL';
+    state.deck = opts.deck || (lv && lv.deck) || 'ALL';
+    state.status = opts.status || (lv && lv.status) || 'all';
+    state.shuffled = false;
+    shuffleRanks = null;
+    $('shuffleBtn').classList.remove('active');
     state.query = '';
     state.index = 0;
     state.flipped = false;
     filterOpen = false;
+    pendingSliceResume = true;
+    showResumeToast = !hasExplicitOpts;
     $('searchInput').value = '';
 
     await loadSubjectData(subj);
     currentCards = deckCache[subj];
+    // Guard in case a previously saved deck name no longer exists
+    if (state.deck !== 'ALL' && !currentCards.some(c => c.deck === state.deck)) {
+      state.deck = 'ALL';
+    }
     rebuildCardMap(currentCards);
     loadHistory(subj);
 
@@ -472,6 +605,58 @@
     renderTypes();
     renderDecks();
     applyFilter();
+  }
+
+  async function resumeSavedQuest(savedQ) {
+    await loadAllSubjects();
+    touchInteraction();
+    const allMap = Object.create(null);
+    for (const cfg of SUBJECT_CONFIG) {
+      for (const c of (deckCache[cfg.key] || [])) allMap[c.id] = c;
+    }
+    const cards = (savedQ.cardIds || []).map(id => allMap[id]).filter(Boolean);
+    if (!cards.length) {
+      clearActiveQuest();
+      return startQuest(savedQ.kind || 'plan1');
+    }
+    const retryQueue = (savedQ.retryIds || []).map(id => allMap[id]).filter(Boolean);
+
+    quest = {
+      active: true,
+      kind: savedQ.kind || 'plan1',
+      subjectFilter: savedQ.subjectFilter || 'ALL',
+      initialTotal: savedQ.initialTotal || cards.length,
+      cards,
+      retryQueue,
+      inRetryPhase: Boolean(savedQ.inRetryPhase && retryQueue.length),
+      pos: Math.min(savedQ.pos || 0, Math.max(0, cards.length - 1)),
+      firstTryRight: savedQ.firstTryRight || 0,
+      firstTryWrong: savedQ.firstTryWrong || 0
+    };
+
+    state.subject = savedQ.subject || (quest.kind === 'plan2' ? 'Chinese' : quest.kind.toUpperCase());
+    state.mode = savedQ.mode || 'flashcard';
+    state.type = 'ALL';
+    state.deck = 'ALL';
+    state.status = 'all';
+    state.query = '';
+    state.index = 0;
+    state.flipped = false;
+    filterOpen = false;
+
+    currentCards = cards;
+    rebuildCardMap(cards);
+    loadHistory(state.subject);
+
+    $('studyTitle').textContent = savedQ.title || '🎯 Study Block';
+    showView('study');
+    localizeStudyUI();
+    syncStudyChrome();
+    applyFilter();
+    const zh = isChineseUI();
+    showToast(zh
+      ? `▶ 已继续第 ${quest.pos + 1} / ${quest.initialTotal} 题`
+      : `▶ Resumed at ${quest.pos + 1} / ${quest.initialTotal}`);
   }
 
   // --- 40-MINUTE 4-BLOCK QUEST BUILDER (1. EN Words -> 2. ZH Words -> 3. Concepts -> 4. Traps & Due) ---
@@ -611,6 +796,7 @@
     localizeStudyUI();
     syncStudyChrome();
     applyFilter();
+    saveActiveQuest();
   }
 
   function uniquePick(list, limit) {
@@ -682,6 +868,7 @@
       btn.textContent = `${icon}${labels[t]} ${counts[t] || 0}`;
       btn.onclick = () => {
         state.type = t; state.deck = 'ALL'; state.index = 0; state.flipped = false;
+        pendingSliceResume = true; showResumeToast = false;
         renderTypes(); renderDecks(); syncStudyChrome(); applyFilter();
       };
       bar.appendChild(btn);
@@ -834,11 +1021,43 @@
         if (state.status === 'starred') return Boolean(starred[c.id]);
         return (progress[c.id] || 'new') === state.status;
       });
-      if (state.shuffled) filtered = shuffleArray(filtered);
+      if (state.shuffled) {
+        if (!shuffleRanks) shuffleRanks = Object.create(null);
+        for (const c of filtered) {
+          if (shuffleRanks[c.id] === undefined) shuffleRanks[c.id] = Math.random();
+        }
+        filtered = filtered.slice().sort((a, b) => shuffleRanks[a.id] - shuffleRanks[b.id]);
+      }
       if (pinnedCardId) {
         const pos = filtered.findIndex(c => c.id === pinnedCardId);
         if (pos !== -1) state.index = pos;
         pinnedCardId = null;
+        pendingSliceResume = false;
+      } else if (pendingSliceResume && !state.query.trim() && filtered.length) {
+        pendingSliceResume = false;
+        const saved = bookmarks.slices && bookmarks.slices[sliceKey()];
+        let resumed = false;
+        if (saved) {
+          const byId = saved.cardId ? filtered.findIndex(c => c.id === saved.cardId) : -1;
+          if (byId !== -1) {
+            state.index = byId;
+            resumed = true;
+          } else if (typeof saved.index === 'number') {
+            state.index = Math.min(saved.index, filtered.length - 1);
+            resumed = true;
+          }
+        }
+        if (!resumed && state.status === 'all') {
+          // Smart first-time fallback: jump past already-mastered cards to first unmastered/due card!
+          const firstTodo = filtered.findIndex(c => progress[c.id] !== 'good' || isCardDue(c.id));
+          if (firstTodo > 0) state.index = firstTodo;
+        }
+        if (showResumeToast && state.index > 0) {
+          showToast(zh
+            ? `▶ 已接续上次进度：第 ${state.index + 1} / ${filtered.length} 张`
+            : `▶ Resumed at card ${state.index + 1} / ${filtered.length}`);
+        }
+        showResumeToast = false;
       }
       if (state.index >= filtered.length) state.index = Math.max(0, filtered.length - 1);
     }
@@ -1150,9 +1369,11 @@
       return;
     }
 
+    awaitingNextAdvance = false;
     const card = filtered[state.index];
     $('posLabel').textContent = `${state.index + 1} / ${filtered.length}`;
     syncStarButtons(card.id);
+    saveCurrentBookmark();
 
     if (state.mode === 'flashcard') renderFlashcard(card);
     else if (state.mode === 'quiz') renderQuizCard(card);
@@ -1710,10 +1931,18 @@
       }
     }
 
+    if (!advanceNow) {
+      awaitingNextAdvance = true;
+      if (!quest.active && filtered.length > 1) {
+        saveCurrentBookmark((state.index + 1) % filtered.length);
+      }
+    }
+    if (quest.active) saveActiveQuest();
     if (advanceNow) advanceCard(status);
   }
 
   function advanceCard(lastStatus) {
+    awaitingNextAdvance = false;
     state.flipped = false;
     if (quest.active) {
       if (!quest.inRetryPhase) {
@@ -1721,6 +1950,7 @@
         if (quest.pos >= quest.cards.length) {
           if (quest.retryQueue.length > 0) {
             quest.inRetryPhase = true;
+            saveActiveQuest();
             showToast(`Almost done! Let's fix the ${quest.retryQueue.length} card${quest.retryQueue.length > 1 ? 's' : ''} you missed.`);
             applyFilter();
             return;
@@ -1728,6 +1958,7 @@
           finishQuest();
           return;
         }
+        saveActiveQuest();
         applyFilter();
         return;
       } else {
@@ -1735,6 +1966,7 @@
           finishQuest();
           return;
         }
+        saveActiveQuest();
         applyFilter();
         return;
       }
@@ -1772,6 +2004,7 @@
           quest.retryQueue = quest.retryQueue.filter(c => c.id !== entry.id);
         }
       }
+      saveActiveQuest();
       applyFilter();
       showToast('Undid last card');
       return;
@@ -1792,6 +2025,7 @@
 
   // --- QUEST CELEBRATION ---
   function finishQuest() {
+    clearActiveQuest();
     stats.questsCompleted = (stats.questsCompleted || 0) + 1;
     stats.stars += 5;
     if (/^plan[1-4]$/.test(quest.kind)) {
@@ -2162,7 +2396,7 @@
 
   // --- BACKUP / RESTORE ---
   $('exportBtn').onclick = () => {
-    const payload = { version: 3, progress, srs, starred, stats, exportedAt: new Date().toISOString() };
+    const payload = { version: 4, progress, srs, starred, bookmarks, stats, exportedAt: new Date().toISOString() };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -2182,6 +2416,11 @@
           Object.assign(progress, data.progress);
           if (data.srs) Object.assign(srs, data.srs);
           if (data.starred) Object.assign(starred, data.starred);
+          if (data.bookmarks) {
+            Object.assign(bookmarks.lastView, data.bookmarks.lastView || {});
+            Object.assign(bookmarks.slices, data.bookmarks.slices || {});
+            saveBookmarks();
+          }
           if (data.stats) Object.assign(stats, data.stats);
           saveProgress(); saveSrs(); saveStars(); saveStats();
           renderHome(); renderMoreModal();
@@ -2193,19 +2432,26 @@
   };
 
   // --- EVENT WIRING ---
-  $('planStep1').onclick = () => startQuest('plan1');
-  $('planStep2').onclick = () => startQuest('plan2');
-  $('planStep3').onclick = () => startQuest('plan3');
-  $('planStep4').onclick = () => startQuest('plan4');
+  function launchOrResumeBlock(kind) {
+    const savedQ = loadSavedQuest();
+    if (savedQ && savedQ.kind === kind) return resumeSavedQuest(savedQ);
+    return startQuest(kind);
+  }
+  $('planStep1').onclick = () => launchOrResumeBlock('plan1');
+  $('planStep2').onclick = () => launchOrResumeBlock('plan2');
+  $('planStep3').onclick = () => launchOrResumeBlock('plan3');
+  $('planStep4').onclick = () => launchOrResumeBlock('plan4');
   $('startDailyQuestBtn').onclick = () => {
+    const savedQ = loadSavedQuest();
+    if (savedQ) return resumeSavedQuest(savedQ);
     const nextIdx = [1, 2, 3, 4].find(i => !(stats.todayBlocks && stats.todayBlocks[`plan${i}`]));
     startQuest(nextIdx ? `plan${nextIdx}` : 'plan1');
   };
-  $('startStubbornBtn').onclick = () => startQuest('stubborn');
-  $('startStarredBtn').onclick = () => startQuest('starred');
+  $('startStubbornBtn').onclick = () => launchOrResumeBlock('stubborn');
+  $('startStarredBtn').onclick = () => launchOrResumeBlock('starred');
   $('openDiagBtn').onclick = openDiagnostics;
   $('diagHomeBtn').onclick = goHome;
-  $('diagPracticeWrongBtn').onclick = () => startQuest('stubborn');
+  $('diagPracticeWrongBtn').onclick = () => launchOrResumeBlock('stubborn');
   $('printWorksheetBtn').onclick = printWorksheet;
   $('openMoreBtn').onclick = () => { renderMoreModal(); $('moreModal').classList.add('open'); };
   $('closeMoreBtn').onclick = () => $('moreModal').classList.remove('open');
@@ -2213,7 +2459,7 @@
   $('timerPill').onclick = () => { renderMoreModal(); $('moreModal').classList.add('open'); };
   $('streakPill').onclick = () => { renderMoreModal(); $('moreModal').classList.add('open'); };
   $('starsPill').onclick = () => { renderMoreModal(); $('moreModal').classList.add('open'); };
-  $('duePill').onclick = () => startQuest('plan4');
+  $('duePill').onclick = () => launchOrResumeBlock('plan4');
 
   $('homeBtn').onclick = goHome;
   $('toggleFilterBtn').onclick = () => {
@@ -2232,19 +2478,36 @@
     if (!btn) return;
     state.mode = btn.dataset.mode;
     state.flipped = false;
+    awaitingNextAdvance = false;
+    if (!quest.active) { pendingSliceResume = true; showResumeToast = false; }
+    else saveActiveQuest();
     syncStudyChrome();
     applyFilter();
   };
 
-  $('deckSelect').onchange = e => { state.deck = e.target.value; state.index = 0; state.flipped = false; applyFilter(); };
+  $('deckSelect').onchange = e => {
+    state.deck = e.target.value; state.index = 0; state.flipped = false;
+    pendingSliceResume = true; showResumeToast = false;
+    applyFilter();
+  };
   $('searchInput').oninput = e => { state.query = e.target.value; state.index = 0; state.flipped = false; applyFilter(); };
   $('statusTabs').onclick = e => {
     const btn = e.target.closest('.stab');
     if (!btn) return;
-    state.status = btn.dataset.status; state.index = 0; state.flipped = false; applyFilter();
+    state.status = btn.dataset.status; state.index = 0; state.flipped = false;
+    pendingSliceResume = true; showResumeToast = false;
+    applyFilter();
+  };
+  $('firstCardBtn').onclick = () => {
+    if (!filtered.length) return;
+    state.index = 0;
+    state.flipped = false;
+    renderActiveMode();
+    showToast(isChineseUI() ? '已回到第 1 张' : 'Jumped to card #1');
   };
   $('shuffleBtn').onclick = () => {
     state.shuffled = !state.shuffled;
+    shuffleRanks = state.shuffled ? Object.create(null) : null;
     $('shuffleBtn').classList.toggle('active', state.shuffled);
     state.index = 0; state.flipped = false; applyFilter();
   };
@@ -2255,6 +2518,8 @@
       : `Clear saved progress for these ${pool.length} cards?`;
     if (!pool.length || !confirm(msg)) return;
     for (const c of pool) { delete progress[c.id]; delete srs[c.id]; }
+    delete bookmarks.slices[sliceKey()];
+    saveBookmarks();
     saveProgress(); saveSrs(); state.index = 0; state.flipped = false; applyFilter();
   };
 
@@ -2283,14 +2548,14 @@
   $('goodBtn').onclick = () => markCard('good');
   $('prevBtn').onclick = () => {
     if (!filtered.length || quest.inRetryPhase) return;
-    if (quest.active) { if (quest.pos > 0) { quest.pos--; applyFilter(); } return; }
+    if (quest.active) { if (quest.pos > 0) { quest.pos--; awaitingNextAdvance = false; saveActiveQuest(); applyFilter(); } return; }
     state.index = (state.index - 1 + filtered.length) % filtered.length;
     state.flipped = false;
     renderActiveMode();
   };
   $('nextBtn').onclick = () => {
     if (!filtered.length || quest.inRetryPhase) return;
-    if (quest.active) { if (quest.pos + 1 < quest.cards.length) { quest.pos++; applyFilter(); } return; }
+    if (quest.active) { if (quest.pos + 1 < quest.cards.length) { quest.pos++; awaitingNextAdvance = false; saveActiveQuest(); applyFilter(); } return; }
     state.index = (state.index + 1) % filtered.length;
     state.flipped = false;
     renderActiveMode();
