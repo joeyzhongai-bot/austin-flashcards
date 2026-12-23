@@ -377,6 +377,13 @@
     window.scrollTo(0, 0);
   }
 
+  // Keep adjacent card counts distinct, even in the 1,316-card Chinese deck.
+  function masteryPercent(count, total) {
+    if (!total) return 0;
+    const digits = total > 1000 ? 2 : total > 100 ? 1 : 0;
+    return Number((100 * count / total).toFixed(digits));
+  }
+
   // --- HOME VIEW ---
   function renderHome() {
     const m = computeMetrics();
@@ -392,7 +399,7 @@
         else if (progress[id] === 'again') a++;
         if (isCardDue(id)) due++;
       }
-      const pct = sm.total ? Math.round((g / sm.total) * 100) : 0;
+      const pct = masteryPercent(g, sm.total);
       const lv = bookmarks.lastView && bookmarks.lastView[cfg.key];
       const sl = lv
         ? bookmarks.slices[`${cfg.key}::${lv.mode || 'flashcard'}::${lv.type || 'ALL'}::${lv.deck || 'ALL'}::${lv.status || 'all'}`]
@@ -421,7 +428,7 @@
         </div>
         <div class="mini-bar"><div class="mini-fill" style="width:${pct}%;background:${cfg.color};"></div></div>
         <div class="subj-foot">
-          <span>${pct}% mastered (${g})</span>
+          <span>${g} mastered · ${pct}%</span>
           <span style="color:${resumeTag ? 'var(--accent)' : a ? 'var(--again)' : 'var(--muted)'};font-weight:${resumeTag ? '750' : '600'};">${resumeTag || `${a} to review`}</span>
         </div>
       `;
@@ -1010,10 +1017,10 @@
       state.index = quest.inRetryPhase ? 0 : Math.min(quest.pos, Math.max(0, filtered.length - 1));
     } else {
       const zh = isChineseUI();
-      const pct = pool.length ? Math.round((nGood / pool.length) * 100) : 0;
+      const pct = masteryPercent(nGood, pool.length);
       $('progressFill').style.width = `${pct}%`;
-      $('masteredText').textContent = zh ? `${pct}% 已掌握` : `${pct}% mastered`;
-      $('progressText').textContent = `${nGood} / ${pool.length}`;
+      $('masteredText').textContent = `${pct}%`;
+      $('progressText').textContent = `${zh ? '已掌握' : 'Mastered'} ${nGood} / ${pool.length}`;
 
       filtered = pool.filter(c => {
         if (state.status === 'all') return true;
@@ -1340,6 +1347,7 @@
 
   // --- RENDER ACTIVE MODE ---
   function renderActiveMode() {
+    if ($('gradeFeedback')) $('gradeFeedback').textContent = '';
     $('cardWrap').style.display = 'none';
     $('quizWrap').style.display = 'none';
     $('spellWrap').style.display = 'none';
@@ -1938,10 +1946,10 @@
       }
     }
     if (quest.active) saveActiveQuest();
-    if (advanceNow) advanceCard(status);
+    if (advanceNow) advanceCard();
   }
 
-  function advanceCard(lastStatus) {
+  function advanceCard() {
     awaitingNextAdvance = false;
     state.flipped = false;
     if (quest.active) {
@@ -1972,16 +1980,31 @@
       }
     }
 
-    if (state.status !== 'all' && state.status !== lastStatus) applyFilter();
-    else {
-      state.index = (state.index + 1) % Math.max(1, filtered.length);
-      applyFilter();
-    }
+    // A graded card can stay in Starred or Due. Follow its successor by ID
+    // whether or not the current card disappears when the filter is reapplied.
+    if (filtered.length > 1) pinnedCardId = filtered[(state.index + 1) % filtered.length].id;
+    applyFilter();
   }
 
+  let gradeTimer;
   function markCard(status) {
     if (!filtered.length) return;
-    applySrsOutcome(filtered[state.index], status, false, true);
+    const card = filtered[state.index];
+    const wasMastered = progress[card.id] === 'good';
+    const inBlock = quest.active;
+    applySrsOutcome(card, status, false, true);
+
+    const feedback = $('gradeFeedback');
+    if (inBlock || !feedback) return;
+    const zh = isChineseUI();
+    feedback.className = status;
+    if (status === 'good') {
+      feedback.textContent = wasMastered ? (zh ? '✓ 已复习' : '✓ Reviewed') : '✓ +1';
+    } else {
+      feedback.textContent = (zh ? '↺ 重练' : '↺ Again') + (wasMastered ? ' −1' : '');
+    }
+    clearTimeout(gradeTimer);
+    gradeTimer = setTimeout(() => { feedback.textContent = ''; }, 1500);
   }
 
   function undoLast() {
@@ -2137,7 +2160,7 @@
           if (progress[c.id] === 'good') learned++;
           if (progress[c.id] === 'good' && (srs[c.id]?.box || 0) >= 3) solid++;
         }
-        const pct = subset.length ? Math.round((learned / subset.length) * 100) : 0;
+        const pct = masteryPercent(learned, subset.length);
         const pill = document.createElement('button');
         pill.type = 'button';
         pill.className = 'stage-pill';
@@ -2212,7 +2235,7 @@
           if (isCardDue(c.id)) due++;
           wrongs += (srs[c.id]?.wrong || 0);
         }
-        const pct = items.length ? Math.round((g / items.length) * 100) : 0;
+        const pct = masteryPercent(g, items.length);
         decks.push({ subj: cfg.key, color: cfg.color, deck: dName, total: items.length, g, a, due, wrongs, pct });
       }
     }
@@ -2565,7 +2588,7 @@
   $('speakBackWordBtn').onclick = speakFront;
   $('speakBackExplainBtn').onclick = speakBackExplain;
   $('quizSpeakBtn').onclick = speakFront;
-  $('quizNextBtn').onclick = () => advanceCard(progress[filtered[state.index]?.id] || 'good');
+  $('quizNextBtn').onclick = advanceCard;
 
   $('spellPlayBtn').onclick = () => { const c = filtered[state.index]; if (c) speakText(c.speak || c.front, c.lang || 'en-US', false); };
   $('spellSlowBtn').onclick = () => { const c = filtered[state.index]; if (c) speakText(c.speak || c.front, c.lang || 'en-US', true); };
@@ -2583,7 +2606,7 @@
     $('spellCheckBtn').disabled = false;
     $('spellInput').focus();
   };
-  $('spellNextBtn').onclick = () => advanceCard(progress[filtered[state.index]?.id] || 'good');
+  $('spellNextBtn').onclick = advanceCard;
 
   $('frontStarBtn').onclick = toggleStarCurrent;
   $('backStarBtn').onclick = toggleStarCurrent;
