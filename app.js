@@ -109,9 +109,10 @@
     const {known, left, again} = Review.count(deck(), lists[lang]);
     const { loop } = deck();
     const total = lists[lang].length;
-    $('reviewBtn').hidden = !again;
+    const ready = !loop && !deck().current && again > 0;
+    $('reviewBtn').hidden = !again || ready;
     $('reviewBtn').classList.toggle('in-loop', Boolean(loop));
-    $('left').hidden = Boolean(again);
+    $('left').hidden = Boolean(again) && !ready;
     if (loop) {
       text('left', label('Done', '已完成'));
       text('mastered', label('Round ' + loop.round + ' · ' + again + ' left',
@@ -122,7 +123,8 @@
       $('fill').style.width = ((loop.initial - again) / loop.initial * 100) + '%';
     } else {
       text('mastered', label('Mastered ' + known + ' / ' + total, '已掌握 ' + known + ' / ' + total));
-      text('left', label(left + ' left', '剩 ' + left + ' 张'));
+      text('left', ready ? label(again + ' to review', '待复习 ' + again + ' 张')
+        : label(left + ' left', '剩 ' + left + ' 张'));
       text('reviewBtn', label('Review missed · ' + again, '再练 ' + again + ' 张'));
       $('fill').style.width = (known / total * 100) + '%';
     }
@@ -130,8 +132,15 @@
     $('card').hidden = $('actions').hidden = !card;
     $('complete').hidden = Boolean(card);
     if (!card) {
-      $('continueBtn').hidden = !loop || !left;
-      if (loop && left) {
+      $('continueBtn').hidden = !ready && !(loop && left);
+      if (ready) {
+        text('doneTitle', label('First pass complete', '第一遍过完了'));
+        text('doneText', label(again + (again === 1 ? ' card' : ' cards') + ' saved for review.',
+          '接下来只练这 ' + again + ' 张。'));
+        text('continueBtn', deck().pausedLoop
+          ? label('Resume review', '继续复习')
+          : label('Start review', '开始复习'));
+      } else if (loop && left) {
         text('doneTitle', label('All caught up!', '这组都会了！'));
         text('doneText', label('Mastered ' + loop.initial + ' in ' + loop.round +
           (loop.round === 1 ? ' round.' : ' rounds.'),
@@ -142,9 +151,8 @@
       }
       return;
     }
-    const retry = deck().marks[card.id]?.result === 'again';
     const prefix = loop ? (loop.index + 1) + ' / ' + loop.size + ' · '
-      : retry ? label('Retry · ', '再练 · ') : '';
+      : (known + again + 1) + ' / ' + total + ' · ';
     text('source', prefix + (card.target ? '多音字 · ' + card.target : card.group));
     const term = $('term');
     term.lang = lang;
@@ -160,7 +168,7 @@
     text('reading', card.reading);
     text('definition', card.back);
     text('example', card.contrast || card.example);
-    text('hint', retry && (loop ? again : left) === 1
+    text('hint', loop && again === 1
       ? label('One word left. Tap to check.', '只剩这张了，点卡片看答案')
       : label('Tap to see the meaning', '点卡片看答案'));
     $('hint').hidden = deck().back;

@@ -108,35 +108,88 @@ function checkQueue() {
   const all = {en,zh};
   for (const lang of ['en','zh']) {
     const cards = all[lang];
-    let state = Review.open(all, null);
-    let seen = new Set();
-    for (let i=0; i<cards.length*2; i++) {
-      seen.add(state[lang].current);
-      Review.mark(state[lang],cards,'again');
-      if (i%147===0) state=Review.open(all,structuredClone(state));
+    for (const pattern of ['all','none','mixed','last']) {
+      let state = Review.open(all, null);
+      const missed = [];
+      for (const [i,c] of cards.entries()) {
+        const deck=state[lang];
+        assert.equal(deck.current,c.id);
+        const again=pattern==='all' || (pattern==='mixed' && i%5===0) ||
+          (pattern==='last' && i===cards.length-1);
+        if (again) missed.push(c.id);
+        Review.mark(deck,cards,again?'again':'known');
+        if (i%147===0) state=Review.open(all,structuredClone(state));
+      }
+      state=Review.open(all,structuredClone(state));
+      const deck=state[lang];
+      assert.equal(deck.current,null);
+      assert.equal(Review.count(deck,cards).again,missed.length);
+      Review.undo(deck);
+      assert.equal(deck.current,cards.at(-1).id);
+      Review.mark(deck,cards,missed.at(-1)===deck.current?'again':'known');
+      assert.equal(deck.current,null);
+      Review.startLoop(deck,cards);
+      if (missed.length) {
+        assert.equal(deck.loop.resume,null);
+        assert.deepEqual(Review.open(all,structuredClone(state)),state);
+        for (const id of missed) {
+          assert.equal(deck.current,id);
+          Review.mark(deck,cards,'again');
+        }
+        assert.equal(deck.loop.round,2);
+        for (const id of missed) {
+          assert.equal(deck.current,id);
+          Review.mark(deck,cards,'known');
+        }
+        assert.equal(deck.current,null);
+        assert.equal(Review.count(deck,cards).known,cards.length);
+        Review.undo(deck);
+        assert.equal(deck.current,missed.at(-1));
+        Review.mark(deck,cards,'known');
+        Review.leaveLoop(deck,cards);
+      }
+      assert.equal(deck.current,null);
+      assert(!deck.loop);
+      const updated=Review.open({...all,[lang]:[...cards,{id:'new-item'}]},state);
+      assert.equal(updated[lang].current,'new-item');
     }
-    assert.equal(seen.size,cards.length);
-    const deck=state[lang];
-    assert.equal(Review.count(deck,cards).again,cards.length);
-    const removed=new Set();
-    while (deck.current) {
-      assert(!removed.has(deck.current));
-      removed.add(deck.current);
-      Review.mark(deck,cards,'known');
-    }
-    assert.equal(removed.size,cards.length);
-    assert.equal(Review.open(all,structuredClone(state))[lang].current,null);
-    Review.undo(deck);
-    assert.equal(Review.count(deck,cards).again,1);
-    const last=deck.current;
-    Review.mark(deck,cards,'again');
-    assert.equal(deck.current,last);
-    Review.mark(deck,cards,'known');
-    assert.equal(deck.current,null);
-    const updated=Review.open({...all,[lang]:[...cards,{id:'new-item'}]},state);
-    assert.equal(updated[lang].current,'new-item');
   }
-  console.log('PASS complete rounds, no starvation, restart, final card, undo and deck updates');
+  console.log('PASS all 1,482 cards once per first pass, all/mixed/last/no misses, review only on request');
+}
+
+function checkOldRetries() {
+  const all = {en,zh};
+  for (const lang of ['en','zh']) {
+    const cards=all[lang];
+    const state=Review.open(all,null);
+    const d=state[lang];
+    const first=cards[0].id;
+    Review.mark(d,cards,'again');
+    for(let i=1;i<=4;i++) Review.mark(d,cards,'known');
+    // v17.2 automatically brought card 1 back instead of card 6.
+    d.current=first;
+    d.back=true;
+    const pending=Review.open(all,structuredClone(state))[lang];
+    assert.equal(pending.current,cards[5].id);
+    assert(!pending.back);
+    assert.equal(pending.marks[first].result,'again');
+    Review.mark(d,cards,'known');
+    const upgraded=Review.open(all,structuredClone(state));
+    const next=upgraded[lang];
+    assert.equal(next.current,cards[5].id);
+    assert.equal(next.marks[first].result,'again');
+    assert.equal(Review.count(next,cards).known,4);
+    assert.deepEqual(Review.open(all,structuredClone(upgraded)),upgraded);
+    Review.startLoop(next,cards);
+    assert.equal(next.current,first);
+    Review.mark(next,cards,'known');
+    Review.leaveLoop(next,cards);
+    assert.equal(Review.open(all,structuredClone(upgraded))[lang].marks[first].result,'known');
+    // Already completed decks and explicit review grades stay completed.
+    const complete={...all,[lang]:cards.slice(0,5)};
+    assert.equal(Review.open(complete,structuredClone(state))[lang].marks[first].result,'known');
+  }
+  console.log('PASS migrate an old automatic retry without undoing deliberate review or a completed deck');
 }
 
 function checkReviewLoop() {
@@ -280,6 +333,7 @@ async function checkStudy(browser) {
     });
   }
   await page.goto(origin);
+  await page.locator('#study').waitFor();
   assert.equal(await term(),en[0].front);
   const hint=await page.locator('#hint').boundingBox();
   await page.touchscreen.tap(hint.x+30,hint.y+11);
@@ -314,10 +368,14 @@ async function checkStudy(browser) {
   await page.tap('[data-lang=en]');
   assert.equal(await term(),en[1].front);
   for (let i=0;i<4;i++) await tap('goodBtn');
-  assert.equal(await term(),en[0].front);
-  await tap('goodBtn');
   assert.equal(await term(),en[5].front);
   await reload();
+  assert.equal(await term(),en[5].front);
+  assert.match(await page.textContent('#reviewBtn'),/Review missed · 1/);
+  await tap('reviewBtn');
+  assert.equal(await term(),en[0].front);
+  await tap('goodBtn');
+  await tap('continueBtn');
   assert.equal(await term(),en[5].front);
   assert(!await visible('reviewBtn'));
   await tap('flipBtn');
@@ -425,6 +483,57 @@ async function checkStudy(browser) {
   console.log('PASS touch in both directions, vertical scroll, persistence, backup, migration and storage errors');
 }
 
+async function reloadStudy(page) {
+  await page.reload();
+  await page.locator('#study').waitFor();
+}
+
+async function checkFirstPassScreen(browser) {
+  const lists={en,zh};
+  const page=await browser.newPage({isMobile:true,hasTouch:true,serviceWorkers:'block'});
+  page.setDefaultTimeout(5000);
+  await page.route('**/*',localAsset);
+  await page.goto(origin);
+  await page.locator('#flipBtn').waitFor();
+  const tap=id=>page.tap('#'+id);
+  const word=()=>page.textContent('#term');
+  for (const lang of ['en','zh']) {
+    const cards=lists[lang];
+    const state=Review.open(lists,null);
+    state.lang=lang;
+    for (let i=0; i<cards.length-1; i++) Review.mark(state[lang],cards,i===0?'again':'known');
+    await page.evaluate(([k,s])=>localStorage.setItem(k,JSON.stringify(s)),[key,state]);
+    await reloadStudy(page);
+    assert.equal(await word(),cards.at(-1).front);
+    await tap('againBtn');
+    await page.keyboard.press('ArrowRight');
+    await reloadStudy(page);
+    assert.match(await page.textContent('#doneTitle'),/First pass complete|第一遍过完了/);
+    assert.match(await page.textContent('#left'),/2 to review|待复习 2 张/);
+    assert(!await page.isVisible('#actions'));
+    assert(!await page.isVisible('#reviewBtn'));
+    await tap('undoBtn');
+    assert.equal(await word(),cards.at(-1).front);
+    await tap('againBtn');
+    await tap('continueBtn');
+    assert.equal(await word(),cards[0].front);
+    await tap('againBtn');
+    assert.equal(await word(),cards.at(-1).front);
+    await tap('reviewBtn');
+    await reloadStudy(page);
+    assert.match(await page.textContent('#continueBtn'),/Resume review|继续复习/);
+    await tap('continueBtn');
+    assert.equal(await word(),cards.at(-1).front);
+    await tap('goodBtn');
+    assert.equal(await word(),cards[0].front);
+    await tap('goodBtn');
+    assert.match(await page.textContent('#doneTitle'),/All words mastered|这组字词都会了/);
+    assert(!await page.isVisible('#continueBtn'));
+  }
+  await page.close();
+  console.log('PASS end-of-pass summary, explicit review, reload, undo, pause, resume, and mastery');
+}
+
 async function checkLayout(browser) {
   const p=await browser.newPage({isMobile:true,hasTouch:true,serviceWorkers:'block'});
   await p.route('**/*',localAsset);await p.goto(origin);
@@ -468,35 +577,36 @@ async function checkOffline(browser) {
   await p.click('#againBtn');
   await ctx.unroute('**/*');await ctx.setOffline(true);
   await p.goto(origin+'index.html?offline=1');
+  await p.locator('#study').waitFor();
   assert.equal(await p.textContent('#term'),zh[1].front);
   await p.click('#reviewBtn');
   await p.click('#againBtn');
-  await p.reload();
+  await reloadStudy(p);
   assert.equal(await p.textContent('#term'),zh[0].front);
   assert.match(await p.textContent('#mastered'),/第 2 轮 · 剩 1 张/);
   await p.click('#moreBtn');
   p.once('dialog', d=>d.accept());
   await p.click('#restartBtn');
-  await p.reload();
+  await reloadStudy(p);
   assert.equal(await p.textContent('#term'),zh[0].front);
   assert(!await p.isVisible('#reviewBtn'));
   assert.match(await p.textContent('#mastered'),/已掌握 0 /);
   await p.click('#undoBtn');
   assert.match(await p.textContent('#mastered'),/第 2 轮 · 剩 1 张/);
   await p.click('#goodBtn');
-  await p.reload();
+  await reloadStudy(p);
   await p.click('#continueBtn');
   assert.equal(await p.textContent('#term'),zh[1].front);
   await p.click('[data-lang=en]');
   await p.click('#goodBtn');
-  await p.reload();
+  await reloadStudy(p);
   assert.equal(await p.textContent('#term'),en[1].front);
   await p.click('#moreBtn');
   p.once('dialog', d=>d.accept());
   await p.click('#restartBtn');
   assert.equal(await p.textContent('#term'),en[0].front);
   await p.click('#againBtn');
-  await p.reload();
+  await reloadStudy(p);
   await p.click('#undoBtn');
   assert.equal(await p.textContent('#term'),en[0].front);
   assert(await p.isDisabled('#undoBtn'));
@@ -507,11 +617,12 @@ async function checkOffline(browser) {
 }
 
 (async()=>{
-  checkContent();checkWords();checkQueue();checkReviewLoop();checkPausedReview();
+  checkContent();checkWords();checkQueue();checkOldRetries();checkReviewLoop();checkPausedReview();
   const browser=await chromium.launch(process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   try {
     await checkStudy(browser);
+    await checkFirstPassScreen(browser);
     await checkLayout(browser);
     await checkOffline(browser);
   } finally {await browser.close();}
