@@ -15,25 +15,64 @@ const Review = (() => {
       if (!mark) unseen ??= id;
       else if (mark.result === 'again' && (!review || mark.due < deck.marks[review].due)) review = id;
     }
-    if (!unseen) return review || null;
+    // Every miss receives a later due value than all earlier misses. Taking
+    // the oldest first cycles through a round before repeating any miss.
+    if (deck.loop || !unseen) return review || null;
     const lastWasRetry = deck.history.at(-1)?.previous?.result === 'again';
     return review && !lastWasRetry && deck.marks[review].due <= deck.turn ? review : unseen;
+  }
+
+  function startLoop(deck, cards) {
+    if (deck.loop) return;
+    const { again } = count(deck, cards);
+    if (!again) return;
+    deck.loop = {
+      initial: again, round: 1, size: again, index: 0,
+      resume: deck.current, resumeBack: deck.back
+    };
+    deck.current = choose(deck, cards);
+    deck.back = false;
+  }
+
+  function leaveLoop(deck, cards) {
+    if (!deck.loop) return;
+    const { resume, resumeBack } = deck.loop;
+    delete deck.loop;
+    const canResume = cards.some(c => c.id === resume) && deck.marks[resume]?.result !== 'known';
+    deck.current = canResume ? resume : choose(deck, cards);
+    deck.back = canResume && resumeBack;
+  }
+
+  function canUndo(deck) {
+    // Do not undo an ordinary card from inside a newly started round.
+    return deck.history.length > 0 && (!deck.loop || deck.loop.round > 1 || deck.loop.index > 0);
   }
 
   function mark(deck, cards, result) {
     const id = deck.current;
     if (!id) return;
-    deck.history.push({ id, previous: deck.marks[id] || null, back: deck.back });
+    const { loop } = deck;
+    deck.history.push({ id, previous: deck.marks[id] || null, back: deck.back, loop: loop || null });
     if (deck.history.length > 30) deck.history.shift();
     deck.turn++;
     deck.marks[id] = { result, due: deck.turn + 4 };
+    if (loop) {
+      // Keep the old round immutable for Undo, including its final swipe.
+      const index = loop.index + 1;
+      const remaining = index === loop.size ? count(deck, cards).again : 0;
+      deck.loop = remaining
+        ? { ...loop, round: loop.round + 1, size: remaining, index: 0 }
+        : { ...loop, index };
+    }
     deck.back = false;
     deck.current = choose(deck, cards);
   }
 
   function undo(deck) {
+    if (!canUndo(deck)) return;
     const last = deck.history.pop();
-    if (!last) return;
+    if (last.loop) deck.loop = last.loop;
+    else delete deck.loop;
     if (last.previous) deck.marks[last.id] = last.previous;
     else delete deck.marks[last.id];
     deck.turn--;
@@ -51,13 +90,23 @@ const Review = (() => {
     return { known, again, left: cards.length - known };
   }
 
+  function validLoop(loop) {
+    return loop == null || (isRecord(loop) &&
+      [loop.initial, loop.round, loop.size, loop.index].every(Number.isSafeInteger) &&
+      loop.round > 0 && loop.initial >= loop.size && loop.size > 0 &&
+      loop.index >= 0 && loop.index <= loop.size &&
+      typeof loop.resume === 'string' && typeof loop.resumeBack === 'boolean');
+  }
+
   function validate(deck, ids) {
     if (!isRecord(deck) || !isRecord(deck.marks) || !Number.isSafeInteger(deck.turn) ||
         !Array.isArray(deck.history) || deck.history.length > 30 || deck.turn < deck.history.length ||
         typeof deck.back !== 'boolean' || !(deck.current === null || typeof deck.current === 'string') ||
-        !Object.values(deck.marks).every(validMark) ||
+        !validLoop(deck.loop) ||
+        !Object.entries(deck.marks).every(([id,m]) => validMark(m) && (!ids.has(id) || m.due <= deck.turn + 4)) ||
         !deck.history.every(h => isRecord(h) && typeof h.id === 'string' &&
-          typeof h.back === 'boolean' && (h.previous === null || validMark(h.previous)))) {
+          typeof h.back === 'boolean' && validLoop(h.loop) &&
+          (h.previous === null || validMark(h.previous)))) {
       throw new Error('Invalid review data');
     }
     deck.history = deck.history.filter(h => ids.has(h.id));
@@ -83,13 +132,22 @@ const Review = (() => {
         deck.current = bookmarks.find(b => ids.has(b.cardId))?.cardId || null;
         if (ids.has(bookmarks[0]?.cardId)) state.lang = lang;
       }
-      if (!ids.has(deck.current) || deck.marks[deck.current]?.result === 'known') {
+      // A newer word list can remove a card. Rebuild only an affected round.
+      if (deck.loop) {
+        const { again } = count(deck, lists[lang]);
+        const { size, index } = deck.loop;
+        if (again && (again > size || again < size - index || index === size || !ids.has(deck.current))) {
+          deck.loop = { ...deck.loop, size: again, initial: again, round: 1, index: 0 };
+        }
+      }
+      if (!ids.has(deck.current) || deck.marks[deck.current]?.result === 'known' ||
+          (deck.loop && deck.marks[deck.current]?.result !== 'again')) {
         deck.current = choose(deck, lists[lang]);
         deck.back = false;
       }
     }
     return state;
   }
-  return { mark, undo, count, open };
+  return { mark, undo, count, open, startLoop, leaveLoop, canUndo };
 })();
 if (typeof module !== 'undefined') module.exports = Review;

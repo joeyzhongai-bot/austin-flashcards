@@ -102,25 +102,50 @@
     text('brandLabel', label('Flashcards', '闪卡'));
     text('grade', label('Grade 2 · Semester 1', '二年级上册'));
     text('undoLabel', label('Undo', '撤回'));
-    $('undoBtn').disabled = !deck().history.length;
+    $('undoBtn').disabled = !Review.canUndo(deck());
     $('moreBtn').setAttribute('aria-label', label('Progress and backup', '进度与备份'));
     text('againLabel', label('Again', '再练'));
     text('goodLabel', label('Got it', '会了'));
     const {known, left, again} = Review.count(deck(), lists[lang]);
-    text('mastered', label('Mastered ' + known + ' / ' + lists[lang].length, '已掌握 ' + known + ' / ' + lists[lang].length));
-    text('left', label(left + ' left' + (again ? ' · ' + again + ' to retry' : ''),
-      '剩 ' + left + ' 张' + (again ? ' · ' + again + ' 张再练' : '')));
-    $('fill').style.width = (known / lists[lang].length * 100) + '%';
+    const { loop } = deck();
+    const total = lists[lang].length;
+    $('reviewBtn').hidden = !again;
+    $('reviewBtn').classList.toggle('in-loop', Boolean(loop));
+    $('left').hidden = Boolean(again);
+    if (loop) {
+      text('left', label('Done', '已完成'));
+      text('mastered', label('Round ' + loop.round + ' · ' + again + ' left',
+        '第 ' + loop.round + ' 轮 · 剩 ' + again + ' 张'));
+      const backToAll = label('Back to all', '返回全部');
+      text('reviewBtn', backToAll);
+      text('continueBtn', backToAll);
+      $('fill').style.width = ((loop.initial - again) / loop.initial * 100) + '%';
+    } else {
+      text('mastered', label('Mastered ' + known + ' / ' + total, '已掌握 ' + known + ' / ' + total));
+      text('left', label(left + ' left', '剩 ' + left + ' 张'));
+      text('reviewBtn', label('Review missed · ' + again, '再练 ' + again + ' 张'));
+      $('fill').style.width = (known / total * 100) + '%';
+    }
     const card = current();
     $('card').hidden = $('actions').hidden = !card;
     $('complete').hidden = Boolean(card);
     if (!card) {
-      text('doneTitle', label('All words mastered!', '这组字词都会了！'));
-      text('doneText', label('Switch decks or undo your last swipe.', '可以切换到英语，也可以撤回上一次操作。'));
+      $('continueBtn').hidden = !loop || !left;
+      if (loop && left) {
+        text('doneTitle', label('All caught up!', '这组都会了！'));
+        text('doneText', label('Mastered ' + loop.initial + ' in ' + loop.round +
+          (loop.round === 1 ? ' round.' : ' rounds.'),
+          '练了 ' + loop.round + ' 轮，掌握了 ' + loop.initial + ' 张。'));
+      } else {
+        text('doneTitle', label('All words mastered!', '这组字词都会了！'));
+        text('doneText', label('Switch decks or undo your last swipe.', '可以切换到英语，也可以撤回上一次操作。'));
+      }
       return;
     }
     const retry = deck().marks[card.id]?.result === 'again';
-    text('source', (retry ? label('Retry · ', '再练 · ') : '') + (card.target ? '多音字 · ' + card.target : card.group));
+    const prefix = loop ? (loop.index + 1) + ' / ' + loop.size + ' · '
+      : retry ? label('Retry · ', '再练 · ') : '';
+    text('source', prefix + (card.target ? '多音字 · ' + card.target : card.group));
     const term = $('term');
     term.lang = lang;
     term.classList.toggle('single', lang === 'zh' && card.front.length === 1);
@@ -135,7 +160,7 @@
     text('reading', card.reading);
     text('definition', card.back);
     text('example', card.contrast || card.example);
-    text('hint', retry && left === 1
+    text('hint', retry && (loop ? again : left) === 1
       ? label('One word left. Tap to check.', '只剩这张了，点卡片看答案')
       : label('Tap to see the meaning', '点卡片看答案'));
     $('hint').hidden = deck().back;
@@ -165,6 +190,12 @@
   for (const tab of tabs) tab.onclick = () => {
     if (state.lang === tab.dataset.lang) return;
     state.lang = tab.dataset.lang;
+    save();
+    render();
+  };
+  $('reviewBtn').onclick = $('continueBtn').onclick = () => {
+    if (deck().loop) Review.leaveLoop(deck(), lists[state.lang]);
+    else Review.startLoop(deck(), lists[state.lang]);
     save();
     render();
   };

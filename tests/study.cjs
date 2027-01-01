@@ -139,6 +139,60 @@ function checkQueue() {
   console.log('PASS complete rounds, no starvation, restart, final card, undo and deck updates');
 }
 
+function checkReviewLoop() {
+  const all = {en,zh};
+  for (const lang of ['en','zh']) {
+    const cards = all[lang];
+    const marks = Object.fromEntries(cards.slice(0,10).map(c => [c.id,'again']));
+    let state = Review.open(all, null, marks);
+    let deck = state[lang];
+    // Simulate a v16 bookmark on the back of a fresh word.
+    deck.current = cards[10].id;
+    deck.back = true;
+    Review.startLoop(deck, cards);
+    assert(!Review.canUndo(deck));
+    const start = structuredClone(deck);
+    Review.leaveLoop(deck,cards);
+    assert.equal(deck.current, cards[10].id);
+    assert(deck.back);
+    Review.startLoop(deck,cards);
+    assert.deepEqual(deck,start);
+    for (const [round, indices] of [[1,[0,1,2,3,4,5,6,7,8,9]], [2,[0,3,6,9]], [3,[3]], [4,[3]]]) {
+      for (const [index, pos] of indices.entries()) {
+        assert.equal(deck.current,cards[pos].id);
+        assert.deepEqual([deck.loop.round,deck.loop.size,deck.loop.index],[round,indices.length,index]);
+        const answer = round===1 ? pos%3===0 : round<4 && pos===3;
+        deck.back = index % 2 === 0;
+        const before = structuredClone(deck);
+        Review.mark(deck,cards,answer ? 'again' : 'known');
+        const after = structuredClone(deck);
+        state = Review.open(all, JSON.parse(JSON.stringify(state)));
+        deck = state[lang];
+        assert.deepEqual(deck,after);
+        Review.undo(deck);
+        assert.deepEqual(deck,before);
+        Review.mark(deck,cards,answer ? 'again' : 'known');
+      }
+    }
+    assert.equal(deck.current,null);
+    assert.equal(Review.count(deck,cards).again,0);
+    assert.equal(Review.count(deck,cards).known,10);
+    Review.leaveLoop(deck,cards);
+    assert.equal(deck.current,cards[10].id);
+    assert(deck.back);
+    Review.startLoop(deck,cards);
+    assert(!deck.loop);
+    // Enter from a due card, then finish it. Returning must not resurrect it.
+    const last = Review.open(all,null,{[cards[0].id]:'again'})[lang];
+    last.current=cards[0].id;
+    Review.startLoop(last,cards);
+    Review.mark(last,cards,'known');
+    Review.leaveLoop(last,cards);
+    assert.equal(last.current,cards[1].id);
+  }
+  console.log('PASS review only, 10 → 4 → 1 → 1 → 0, exact undo and re-open at every step');
+}
+
 async function checkStudy(browser) {
   const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
   await ctx.route('**/*',localAsset);
@@ -199,6 +253,47 @@ async function checkStudy(browser) {
   assert.equal(await term(),en[5].front);
   await reload();
   assert.equal(await term(),en[5].front);
+  assert(!await visible('reviewBtn'));
+  await tap('flipBtn');
+  const savedWord=await term();
+  for (let i=0;i<3;i++) await swipe(-135);
+  const normalWord=await term();
+  await tap('flipBtn');
+  await tap('reviewBtn');
+  assert.equal(await term(),savedWord);
+  assert(!await visible('answer'));
+  await swipe(145);
+  await swipe(-145);
+  await swipe(145);
+  assert.match(await page.textContent('#mastered'), /Round 2 · 1 left/);
+  assert.equal(await term(),en[6].front);
+  await tap('undoBtn');
+  assert.match(await page.textContent('#mastered'), /Round 1 · 2 left/);
+  assert.equal(await term(),en[7].front);
+  await tap('goodBtn');
+  await tap('flipBtn');
+  const pausedLoop=await read();
+  await page.tap('[data-lang=zh]');
+  await tap('againBtn');
+  await tap('reviewBtn');
+  assert.equal(await term(),zh[1].front);
+  assert.match(await page.textContent('#mastered'),/第 1 轮 · 剩 1 张/);
+  await page.tap('[data-lang=en]');
+  await reload();
+  assert.deepEqual((await read()).en,pausedLoop.en);
+  assert(await visible('answer'));
+  await tap('goodBtn');
+  assert(await visible('complete'));
+  assert(!(await visible('actions')));
+  assert.equal(await page.textContent('#left'),'Done');
+  await tap('undoBtn');
+  assert(await visible('answer'));
+  await tap('goodBtn');
+  await tap('continueBtn');
+  assert.equal(await term(),normalWord);
+  assert(await visible('answer'));
+  assert(!await visible('reviewBtn'));
+  console.log('PASS loop swipes, independent languages, mid-round save, completion and return');
   const before=await read();
   await tap('moreBtn');
   await page.keyboard.press('ArrowRight');
@@ -252,6 +347,16 @@ async function checkLayout(browser) {
           [...document.querySelectorAll('button')].every(btn=>!btn.offsetHeight || btn.offsetHeight>=44);
       });
       assert(result,lang+' '+width+'x'+height);
+      await p.tap('#againBtn');
+      await p.tap('#reviewBtn');
+      const top = await p.locator('#reviewBtn').boundingBox();
+      const tab = await p.locator('[data-lang=zh]').boundingBox();
+      assert(top.height >= 44 && top.y >= tab.y+tab.height, JSON.stringify({lang,width,height,top,tab}));
+      assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth));
+      await p.tap('#goodBtn');
+      const done = await p.locator('#continueBtn').boundingBox();
+      assert(done.y + done.height <= height);
+      await p.tap('#continueBtn');
     }
   }
   await p.close();
@@ -270,6 +375,15 @@ async function checkOffline(browser) {
   await ctx.unroute('**/*');await ctx.setOffline(true);
   await p.goto(origin+'index.html?offline=1');
   assert.equal(await p.textContent('#term'),zh[1].front);
+  await p.click('#reviewBtn');
+  await p.click('#againBtn');
+  await p.reload();
+  assert.equal(await p.textContent('#term'),zh[0].front);
+  assert.match(await p.textContent('#mastered'),/第 2 轮 · 剩 1 张/);
+  await p.click('#goodBtn');
+  await p.reload();
+  await p.click('#continueBtn');
+  assert.equal(await p.textContent('#term'),zh[1].front);
   await p.click('[data-lang=en]');
   await p.click('#goodBtn');
   await p.reload();
@@ -279,7 +393,7 @@ async function checkOffline(browser) {
 }
 
 (async()=>{
-  checkContent();checkWords();checkQueue();
+  checkContent();checkWords();checkQueue();checkReviewLoop();
   const browser=await chromium.launch(process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   try {

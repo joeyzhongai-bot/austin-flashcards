@@ -39,7 +39,11 @@
       <button data-lang="en" lang="en">English</button>
       <button data-lang="zh" lang="zh-CN">语文</button>
     </nav>
-    <div class="counts" role="status"><span id="mastered"></span><span id="left"></span></div>
+    <div class="counts">
+      <span id="mastered" role="status"></span>
+      <span id="left"></span>
+      <button id="reviewBtn" hidden></button>
+    </div>
     <div class="track"><div id="fill"></div></div>
     <div id="notice" role="alert" hidden></div>
     <div class="stack">
@@ -66,6 +70,7 @@
         <svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>
         <h2 id="doneTitle"></h2>
         <p id="doneText"></p>
+        <button id="continueBtn" hidden></button>
       </div>
     </div>
     <div class="actions" id="actions">
