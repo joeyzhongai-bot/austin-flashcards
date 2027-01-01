@@ -193,6 +193,72 @@ function checkReviewLoop() {
   console.log('PASS review only, 10 → 4 → 1 → 1 → 0, exact undo and re-open at every step');
 }
 
+function checkPausedReview() {
+  const lists = {en,zh};
+  for (const lang of ['en','zh']) {
+    const cards=lists[lang];
+    let state=Review.open(lists,null);
+    let d=state[lang];
+    const mark=result=>Review.mark(d,cards,result);
+    const reopen=()=>{
+      state=Review.open(lists,JSON.parse(JSON.stringify(state)));
+      d=state[lang];
+    };
+    const enter=()=>Review.startLoop(d,cards);
+    const leave=()=>Review.leaveLoop(d,cards);
+    for (let i=0;i<3;i++) mark('again');
+    const normal=d.current;
+    enter();
+    for (const result of ['again','known','again','again']) mark(result);
+    d.back=true;
+    const paused=structuredClone(d);
+    assert.equal(d.loop.round,2);
+    assert.equal(d.loop.index,1);
+    leave();
+    assert.equal(d.current,normal);
+    reopen();
+    enter();
+    assert.deepEqual(d,paused);
+    leave();
+    // Advancing through known new cards must not lose the unfinished round.
+    mark('known');
+    const next=d.current;
+    reopen();
+    enter();
+    assert.equal(d.current,paused.current);
+    assert(d.back && d.loop.round===2 && d.loop.index===1);
+    assert(!Review.canUndo(d)); // The last swipe belongs to the main deck.
+    mark('known');
+    Review.undo(d);
+    leave();
+    assert.equal(d.current,next);
+    assert.equal(Review.count(d,cards).again,2);
+    // A new miss changes the group. Undo restores the paused group as well.
+    const saved=structuredClone(d);
+    mark('again');
+    reopen();
+    enter();
+    assert.equal(d.loop.size,3);
+    assert.equal(d.loop.round,1);
+    assert(!d.back);
+    leave();
+    Review.undo(d);
+    assert.deepEqual(d,saved);
+    enter();
+    assert.equal(d.loop.round,2);
+    assert.equal(d.loop.index,1);
+    assert(d.back);
+    mark('known');
+    assert.equal(d.loop.round,3);
+    mark('known');
+    leave();
+    assert.equal(d.current,next);
+    assert(!d.pausedLoop);
+    assert.equal(Review.count(d,cards).again,0);
+  }
+  console.log('PASS back to all, reopen, preserve round + side, update missed set and undo');
+}
+
 async function checkStudy(browser) {
   const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
   await ctx.route('**/*',localAsset);
@@ -273,6 +339,12 @@ async function checkStudy(browser) {
   await tap('goodBtn');
   await tap('flipBtn');
   const pausedLoop=await read();
+  await tap('reviewBtn');
+  assert.equal(await term(),normalWord);
+  await reload();
+  await tap('reviewBtn');
+  assert.deepEqual((await read()).en,pausedLoop.en);
+  assert(await visible('answer'));
   await page.tap('[data-lang=zh]');
   await tap('againBtn');
   await tap('reviewBtn');
@@ -393,7 +465,7 @@ async function checkOffline(browser) {
 }
 
 (async()=>{
-  checkContent();checkWords();checkQueue();checkReviewLoop();
+  checkContent();checkWords();checkQueue();checkReviewLoop();checkPausedReview();
   const browser=await chromium.launch(process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   try {
