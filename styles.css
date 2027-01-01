@@ -20,8 +20,7 @@ button {
 }
 button:focus-visible { outline: 3px solid #7795fa; outline-offset: 2px; }
 button:disabled { opacity: .42; cursor: default; }
-button:not(:disabled,#flipBtn,#reviewBtn):active { transform: scale(.97); }
-#reviewBtn:active { background: var(--soft); }
+button:not(:disabled,#flipBtn):active { transform: scale(.97); }
 svg:not(.logo) {
   height: 21px; width: 21px; fill: none; stroke: currentColor;
   stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
@@ -52,20 +51,6 @@ nav button { flex: 1; color: #53647e; font-weight: 670; font-size: 16px; }
 nav [aria-pressed=true] { color: var(--accent); background: white; box-shadow: 0 2px 6px #293e5c14; }
 .counts { margin: max(4px, var(--space) - 12px) 2px 5px; min-height: 44px; gap: 4px; flex-wrap: wrap; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
 #left { margin-left: auto; }
-#reviewBtn {
-  margin-left: auto; padding: 0 12px; border-radius: 13px;
-  color: var(--accent); font-weight: 670; font-size: inherit;
-  background: white; border: 1px solid var(--line);
-}
-#reviewBtn::after {
-  content: ""; width: 6px; height: 6px; border: solid currentColor;
-  border-width: 2px 2px 0 0; transform: rotate(45deg);
-}
-#reviewBtn.in-loop::after { display: none; }
-#reviewBtn.in-loop::before {
-  content: ""; width: 6px; height: 6px; border: solid currentColor;
-  border-width: 2px 2px 0 0; transform: rotate(-135deg);
-}
 #continueBtn {
   margin-top: 18px; padding: 0 22px;
   background: #087962; color: white; font-size: 16px; font-weight: 680;
@@ -155,6 +140,12 @@ dialog::backdrop { background: #11234a59; }
 #summary { line-height: 1.8; margin-bottom: 12px; }
 #savedText,#importNotice { color: var(--muted); line-height: 1.5; }
 #importNotice:empty { display: none; }
+#savedList { margin: 0 0 12px; border-block: 1px solid var(--line); }
+#savedCount { padding: 12px 0; font-weight: 650; color: var(--accent); cursor: pointer; min-height: 44px; }
+#savedWords { padding: 0; margin: 0 0 8px; max-height: clamp(96px, calc(100dvh - 475px), 260px); overflow-y: auto; }
+#savedWords li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 0; overflow-wrap: anywhere; }
+#savedWords span { font-size: 13px; color: #9f451c; white-space: nowrap; }
+#savedWords .known { color: #087962; }
 #restartBtn { width: 100%; background: var(--soft); color: var(--accent); font-weight: 650; }
 #restartBtn svg { width: 18px; }
 .backup-actions { display: flex; gap: 8px; margin-top: 12px; }
@@ -170,6 +161,8 @@ dialog::backdrop { background: #11234a59; }
   .logo { width: 29px; }
   .tools { gap: 0; }
   .counts,#source { font-size: 12px; }
+  #savedText { font-size: 14px; margin: 8px 0; }
+  .actions button { font-size: 16px; gap: 6px; }
 }
 @media (max-height: 620px) {
   main { --space: 10px; }

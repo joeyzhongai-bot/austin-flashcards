@@ -3,6 +3,7 @@ const Review = (() => {
   const languages = ['en', 'zh'];
   const isRecord = x => x && typeof x === 'object' && !Array.isArray(x);
   const validMark = m => isRecord(m) && ['known', 'again'].includes(m.result) &&
+    (m.firstMiss === undefined || typeof m.firstMiss === 'boolean') &&
     Number.isSafeInteger(m.due) && m.due >= 0;
   const empty = () => ({ marks: {}, turn: 0, current: null, back: false, history: [] });
 
@@ -12,6 +13,8 @@ const Review = (() => {
 
   function choose(deck, cards) {
     if (!deck.loop) return cards.find(c => !deck.marks[c.id])?.id ?? null;
+    // Stop between rounds even if the only word left is the one just missed.
+    if (deck.loop.index === deck.loop.size) return null;
     let review = null;
     for (const { id } of cards) {
       const mark = deck.marks[id];
@@ -20,28 +23,24 @@ const Review = (() => {
     return review;
   }
 
-  // The bookmark points to the other view, so both sides survive a switch.
-  const bookmark = (deck, loop) => ({ ...loop, resume: deck.current, resumeBack: deck.back });
-
   function startLoop(deck, cards) {
-    if (deck.loop) return;
-    const { again } = count(deck, cards);
-    if (!again) return;
-    const paused = deck.pausedLoop;
-    deck.loop = bookmark(deck, paused || { initial: again, round: 1, size: again, index: 0 });
-    delete deck.pausedLoop;
-    deck.current = paused ? paused.resume : choose(deck, cards);
-    deck.back = paused ? paused.resumeBack : false;
+    if (deck.current || (deck.loop && deck.loop.index < deck.loop.size)) return;
+    const { again, left } = count(deck, cards);
+    // A review cannot begin until every word in this language has a mark.
+    if (!again || left !== again) return;
+    deck.loop = {
+      initial: deck.loop?.initial || again, round: (deck.loop?.round || 0) + 1,
+      size: again, index: 0, resume: null, resumeBack: false
+    };
+    deck.current = choose(deck, cards);
+    deck.back = false;
   }
 
-  function leaveLoop(deck, cards) {
-    if (!deck.loop) return;
-    const { resume, resumeBack } = deck.loop;
-    if (deck.current) deck.pausedLoop = bookmark(deck, deck.loop);
-    delete deck.loop;
-    const canResume = cards.some(c => c.id === resume) && !deck.marks[resume];
-    deck.current = canResume ? resume : choose(deck, cards);
-    deck.back = canResume && resumeBack;
+  function firstMisses(deck, cards) {
+    return cards.filter(({id}) => {
+      const mark = deck.marks[id];
+      return mark?.result === 'again' || mark?.firstMiss === true;
+    });
   }
 
   // Return a new deck so a failed write leaves the current session intact.
@@ -57,28 +56,20 @@ const Review = (() => {
   }
 
   function mark(deck, cards, result) {
-    const id = deck.current;
+    const { current: id, loop } = deck;
     if (!id) return;
-    delete deck.beforeRestart;
-    const { loop } = deck;
     const previous = deck.marks[id] || null;
-    const entry = { id, previous, back: deck.back, loop: loop || null };
-    if (deck.pausedLoop) {
-      entry.pausedLoop = deck.pausedLoop;
-      // Only a change to the missed words or their order needs a new round.
-      if (result === 'again' || previous?.result === 'again') delete deck.pausedLoop;
-    }
-    deck.history.push(entry);
+    // A first-pass grade can only affect an unseen card. Keep the original
+    // selection even after the active review queue gets smaller.
+    if (loop ? previous?.result !== 'again' : previous) return;
+    delete deck.beforeRestart;
+    deck.history.push({ id, previous, back: deck.back, loop: loop || null });
     if (deck.history.length > 30) deck.history.shift();
     deck.turn++;
     deck.marks[id] = { result, due: deck.turn + orderOffset };
     if (loop) {
-      // Keep the old round immutable for Undo, including its final swipe.
-      const index = loop.index + 1;
-      const remaining = index === loop.size ? count(deck, cards).again : 0;
-      deck.loop = remaining
-        ? { ...loop, round: loop.round + 1, size: remaining, index: 0 }
-        : { ...loop, index };
+      if (result === 'known') deck.marks[id].firstMiss = true;
+      deck.loop = { ...loop, index: loop.index + 1 };
     }
     deck.back = false;
     deck.current = choose(deck, cards);
@@ -89,18 +80,14 @@ const Review = (() => {
     if (deck.beforeRestart) {
       const previous = deck.beforeRestart;
       delete deck.beforeRestart;
-      for (const field of [...Object.keys(empty()), 'loop', 'pausedLoop']) {
+      for (const field of [...Object.keys(empty()), 'loop']) {
         if (Object.hasOwn(previous, field)) deck[field] = previous[field];
       }
       return;
     }
     const last = deck.history.pop();
-    if (last.loop) {
-      const { resume, resumeBack } = deck.loop || last.loop;
-      deck.loop = { ...last.loop, resume, resumeBack };
-    } else delete deck.loop;
-    if (last.pausedLoop) deck.pausedLoop = last.pausedLoop;
-    else delete deck.pausedLoop;
+    if (last.loop) deck.loop = last.loop;
+    else delete deck.loop;
     if (last.previous) deck.marks[last.id] = last.previous;
     else delete deck.marks[last.id];
     deck.turn--;
@@ -148,30 +135,59 @@ const Review = (() => {
   }
 
   function reconcile(deck, cards, ids) {
-    // Before v18 a miss could be graded again automatically in the first
-    // pass. Recover identifiable misses only in an unfinished initial pass.
-    // Stop at explicit review activity and never rewrite a completed deck.
-    if (!deck.loop && !deck.pausedLoop && cards.some(c => !deck.marks[c.id])) {
+    const unfinished = cards.some(c => !deck.marks[c.id]);
+    if (unfinished) {
+      // v18 allowed entering Review missed early. Restore the unseen
+      // bookmark and roll back only identifiable early retries. The saved
+      // history contains up to 30 actions, so never infer a miss from age.
+      if (deck.loop) {
+        deck.current = deck.loop.resume;
+        deck.back = deck.loop.resumeBack;
+        delete deck.loop;
+      }
+      delete deck.pausedLoop;
       for (let i = deck.history.length - 1; i >= 0; i--) {
         const h = deck.history[i];
-        if (h.loop || h.pausedLoop) break;
-        if (h.previous?.result === 'again' && deck.marks[h.id]?.result === 'known') {
-          deck.marks[h.id] = h.previous;
-          deck.history.splice(i, 1);
+        delete h.pausedLoop;
+        if (!h.previous && !h.loop) continue;
+        const mark = deck.marks[h.id];
+        if (h.previous?.result === 'again' && mark && !mark.firstMiss) {
+          // A null return address denotes a real post-pass review from v18.
+          if (h.loop && h.loop.resume === null) {
+            if (mark.result === 'known') mark.firstMiss = true;
+          } else {
+            deck.marks[h.id] = h.previous;
+          }
         }
+        deck.history.splice(i, 1);
+      }
+    } else {
+      // Previously completed reviews retain mastery. Rebuild the read-only
+      // list for grades still identifiable in pre-v19 backups.
+      for (const h of deck.history) {
+        const mark = deck.marks[h.id];
+        if (h.previous?.result === 'again' && mark?.result === 'known') mark.firstMiss = true;
+      }
+      if (deck.pausedLoop) {
+        deck.current = deck.pausedLoop.resume;
+        deck.back = deck.pausedLoop.resumeBack;
+        deck.loop = { ...deck.pausedLoop, resume: null, resumeBack: false };
+        delete deck.pausedLoop;
       }
     }
-    // A newer word list can remove a card. Rebuild only an affected round.
-    const review = deck.loop || deck.pausedLoop;
-    if (review) {
+    if (deck.loop) {
       const { again } = count(deck, cards);
-      const { size, index } = review;
-      const word = deck.loop ? deck.current : review.resume;
-      const invalid = !ids.has(word) || deck.marks[word]?.result !== 'again' ||
-        again > size || again < size - index || index === size;
-      if (invalid && deck.pausedLoop) delete deck.pausedLoop;
-      if (invalid && deck.loop && again) {
-        deck.loop = { ...review, size: again, initial: again, round: 1, index: 0 };
+      const { size, index } = deck.loop;
+      if (index === size || !again) {
+        deck.current = null;
+        deck.back = false;
+        return;
+      }
+      if (again > size || again < size - index || !ids.has(deck.current) ||
+          deck.marks[deck.current]?.result !== 'again') {
+        delete deck.loop;
+        deck.current = null;
+        deck.back = false;
       }
     }
     const mark = deck.marks[deck.current];
@@ -215,6 +231,6 @@ const Review = (() => {
     }
     return state;
   }
-  return { mark, undo, count, open, startLoop, leaveLoop, canUndo, restarted };
+  return { mark, undo, count, open, startLoop, firstMisses, canUndo, restarted };
 })();
 if (typeof module !== 'undefined') module.exports = Review;

@@ -136,6 +136,10 @@ function checkQueue() {
           assert.equal(deck.current,id);
           Review.mark(deck,cards,'again');
         }
+        assert.equal(deck.current,null);
+        assert.equal(deck.loop.round,1);
+        assert.deepEqual(Review.open(all,structuredClone(state)),state);
+        Review.startLoop(deck,cards);
         assert.equal(deck.loop.round,2);
         for (const id of missed) {
           assert.equal(deck.current,id);
@@ -146,10 +150,9 @@ function checkQueue() {
         Review.undo(deck);
         assert.equal(deck.current,missed.at(-1));
         Review.mark(deck,cards,'known');
-        Review.leaveLoop(deck,cards);
+        assert.deepEqual(Review.firstMisses(deck,cards).map(c=>c.id),missed);
       }
       assert.equal(deck.current,null);
-      assert(!deck.loop);
       const updated=Review.open({...all,[lang]:[...cards,{id:'new-item'}]},state);
       assert.equal(updated[lang].current,'new-item');
     }
@@ -173,143 +176,121 @@ function checkOldRetries() {
     assert.equal(pending.current,cards[5].id);
     assert(!pending.back);
     assert.equal(pending.marks[first].result,'again');
-    Review.mark(d,cards,'known');
-    const upgraded=Review.open(all,structuredClone(state));
-    const next=upgraded[lang];
-    assert.equal(next.current,cards[5].id);
-    assert.equal(next.marks[first].result,'again');
-    assert.equal(Review.count(next,cards).known,4);
-    assert.deepEqual(Review.open(all,structuredClone(upgraded)),upgraded);
-    Review.startLoop(next,cards);
-    assert.equal(next.current,first);
-    Review.mark(next,cards,'known');
-    Review.leaveLoop(next,cards);
-    assert.equal(Review.open(all,structuredClone(upgraded))[lang].marks[first].result,'known');
-    // Already completed decks and explicit review grades stay completed.
+    const miss=d.marks[first];
+    // Clicking the former Review missed button went straight to the word.
+    // Simulate the saved records from automatic and manual early reviews.
+    for (const mode of ['auto','active','paused','returned']) {
+      const copy=structuredClone(state);
+      const old=copy[lang];
+      const loop={resume:cards[5].id,resumeBack:true,initial:1,round:1,size:1,index:0};
+      old.history.push({id:first,back:true,previous:miss,loop:mode==='auto'?null:loop});
+      old.marks[first]={result:'known',due:++old.turn+4};
+      old.current=cards[5].id;
+      if (mode==='active') {
+        old.loop={...loop,index:1};
+        old.current=null;
+        old.back=false;
+      }
+      if (mode==='paused') {
+        old.marks[first].result='again';
+        old.pausedLoop={...loop,resume:first};
+      }
+      const upgraded=Review.open(all,copy);
+      const next=upgraded[lang];
+      assert(!next.loop && !next.pausedLoop);
+      assert.equal(next.current,cards[5].id);
+      assert(next.back);
+      assert.equal(next.marks[first].result,'again');
+      assert.equal(Review.count(next,cards).known,4);
+      assert.deepEqual(Review.open(all,structuredClone(upgraded)),upgraded);
+      Review.startLoop(next,cards);
+      assert(!next.loop);
+      Review.mark(next,cards,'known');
+      assert.equal(next.marks[first].result,'again');
+      Review.undo(next);
+      assert.equal(next.current,cards[5].id);
+    }
+    // A genuine completed review remains mastered, with its first miss visible.
     const complete={...all,[lang]:cards.slice(0,5)};
-    assert.equal(Review.open(complete,structuredClone(state))[lang].marks[first].result,'known');
+    const done=structuredClone(state);
+    done[lang].current=null;
+    done[lang].history.push({id:first,back:true,previous:miss,loop:null});
+    done[lang].marks[first]={result:'known',due:++done[lang].turn+4};
+    const finished=Review.open(complete,done)[lang];
+    assert.equal(finished.marks[first].result,'known');
+    assert.deepEqual(Review.firstMisses(finished,cards),[cards[0]]);
   }
-  console.log('PASS migrate an old automatic retry without undoing deliberate review or a completed deck');
+  console.log('PASS restore v18 early reviews, preserve ordinary bookmark and completed mastery');
 }
 
 function checkReviewLoop() {
-  const all = {en,zh};
   for (const lang of ['en','zh']) {
-    const cards = all[lang];
-    const marks = Object.fromEntries(cards.slice(0,10).map(c => [c.id,'again']));
-    let state = Review.open(all, null, marks);
-    let deck = state[lang];
-    // Simulate a v16 bookmark on the back of a fresh word.
-    deck.current = cards[10].id;
-    deck.back = true;
-    Review.startLoop(deck, cards);
-    assert(!Review.canUndo(deck));
-    const start = structuredClone(deck);
-    Review.leaveLoop(deck,cards);
-    assert.equal(deck.current, cards[10].id);
-    assert(deck.back);
+    const cards=({en,zh})[lang].slice(0,11);
+    const lists={en,zh,[lang]:cards};
+    let state=Review.open(lists,null);
+    let deck=state[lang];
+    for (let i=0; i<10; i++) {
+      Review.mark(deck,cards,'again');
+      const before=structuredClone(deck);
+      Review.startLoop(deck,cards);
+      assert.deepEqual(deck,before);
+    }
+    // No shortcut even if an old or damaged bookmark is missing.
+    deck.current=null;
     Review.startLoop(deck,cards);
-    assert.deepEqual(deck,start);
+    assert(!deck.loop);
+    deck.current=cards[0].id;
+    Review.mark(deck,cards,'known');
+    assert.equal(deck.marks[deck.current].result,'again');
+    deck.current=cards[10].id;
+    Review.mark(deck,cards,'known');
+    assert.equal(Review.count(deck,cards).again,10);
     for (const [round, indices] of [[1,[0,1,2,3,4,5,6,7,8,9]], [2,[0,3,6,9]], [3,[3]], [4,[3]]]) {
-      for (const [index, pos] of indices.entries()) {
+      assert.equal(deck.current,null);
+      assert.deepEqual(Review.open(lists,structuredClone(state)),state);
+      Review.startLoop(deck,cards);
+      if (round===1) assert(!Review.canUndo(deck));
+      for (const [index,pos] of indices.entries()) {
         assert.equal(deck.current,cards[pos].id);
         assert.deepEqual([deck.loop.round,deck.loop.size,deck.loop.index],[round,indices.length,index]);
-        const answer = round===1 ? pos%3===0 : round<4 && pos===3;
-        deck.back = index % 2 === 0;
-        const before = structuredClone(deck);
-        Review.mark(deck,cards,answer ? 'again' : 'known');
-        const after = structuredClone(deck);
-        state = Review.open(all, JSON.parse(JSON.stringify(state)));
-        deck = state[lang];
+        const answer=round===1 ? pos%3===0 : round<4 && pos===3;
+        deck.back=index%2===0;
+        const before=structuredClone(deck);
+        Review.mark(deck,cards,answer?'again':'known');
+        const after=structuredClone(deck);
+        state=Review.open(lists,JSON.parse(JSON.stringify(state)));
+        deck=state[lang];
         assert.deepEqual(deck,after);
         Review.undo(deck);
         assert.deepEqual(deck,before);
-        Review.mark(deck,cards,answer ? 'again' : 'known');
+        Review.mark(deck,cards,answer?'again':'known');
       }
     }
     assert.equal(deck.current,null);
     assert.equal(Review.count(deck,cards).again,0);
-    assert.equal(Review.count(deck,cards).known,10);
-    Review.leaveLoop(deck,cards);
-    assert.equal(deck.current,cards[10].id);
-    assert(deck.back);
-    Review.startLoop(deck,cards);
-    assert(!deck.loop);
-    // Enter from a due card, then finish it. Returning must not resurrect it.
-    const last = Review.open(all,null,{[cards[0].id]:'again'})[lang];
-    last.current=cards[0].id;
-    Review.startLoop(last,cards);
-    Review.mark(last,cards,'known');
-    Review.leaveLoop(last,cards);
-    assert.equal(last.current,cards[1].id);
+    assert.equal(Review.count(deck,cards).known,11);
+    assert.deepEqual(Review.firstMisses(deck,cards),cards.slice(0,10));
+    const finished=structuredClone(deck);
+    state[lang]=Review.restarted(deck,cards);
+    assert.equal(Review.firstMisses(state[lang],cards).length,0);
+    state=Review.open(lists,structuredClone(state));
+    Review.undo(state[lang]);
+    assert.deepEqual(state[lang],finished);
   }
-  console.log('PASS review only, 10 → 4 → 1 → 1 → 0, exact undo and re-open at every step');
+  console.log('PASS locked first pass, explicit review rounds 10 → 4 → 1 → 1 → 0, original list, undo and reopen');
 }
 
-function checkPausedReview() {
-  const lists = {en,zh};
-  for (const lang of ['en','zh']) {
-    const cards=lists[lang];
-    let state=Review.open(lists,null);
-    let d=state[lang];
-    const mark=result=>Review.mark(d,cards,result);
-    const reopen=()=>{
-      state=Review.open(lists,JSON.parse(JSON.stringify(state)));
-      d=state[lang];
-    };
-    const enter=()=>Review.startLoop(d,cards);
-    const leave=()=>Review.leaveLoop(d,cards);
-    for (let i=0;i<3;i++) mark('again');
-    const normal=d.current;
-    enter();
-    for (const result of ['again','known','again','again']) mark(result);
-    d.back=true;
-    const paused=structuredClone(d);
-    assert.equal(d.loop.round,2);
-    assert.equal(d.loop.index,1);
-    leave();
-    assert.equal(d.current,normal);
-    reopen();
-    enter();
-    assert.deepEqual(d,paused);
-    leave();
-    // Advancing through known new cards must not lose the unfinished round.
-    mark('known');
-    const next=d.current;
-    reopen();
-    enter();
-    assert.equal(d.current,paused.current);
-    assert(d.back && d.loop.round===2 && d.loop.index===1);
-    assert(!Review.canUndo(d)); // The last swipe belongs to the main deck.
-    mark('known');
-    Review.undo(d);
-    leave();
-    assert.equal(d.current,next);
-    assert.equal(Review.count(d,cards).again,2);
-    // A new miss changes the group. Undo restores the paused group as well.
-    const saved=structuredClone(d);
-    mark('again');
-    reopen();
-    enter();
-    assert.equal(d.loop.size,3);
-    assert.equal(d.loop.round,1);
-    assert(!d.back);
-    leave();
-    Review.undo(d);
-    assert.deepEqual(d,saved);
-    enter();
-    assert.equal(d.loop.round,2);
-    assert.equal(d.loop.index,1);
-    assert(d.back);
-    mark('known');
-    assert.equal(d.loop.round,3);
-    mark('known');
-    leave();
-    assert.equal(d.current,next);
-    assert(!d.pausedLoop);
-    assert.equal(Review.count(d,cards).again,0);
+// Simulate reaching the end of a full-size deck without shortening the app's word lists.
+async function finishNewCards(page,lang,remaining=0) {
+  const state=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+  const cards=({en,zh})[lang], deck=state[lang];
+  const {known,again}=Review.count(deck,cards);
+  for (let i=known+again; i<cards.length-remaining; i++) {
+    assert(deck.current && !deck.marks[deck.current]);
+    Review.mark(deck,cards,'known');
   }
-  console.log('PASS back to all, reopen, preserve round + side, update missed set and undo');
+  await page.evaluate(([k,s])=>localStorage.setItem(k,JSON.stringify(s)),[key,state]);
+  await reloadStudy(page);
 }
 
 async function checkStudy(browser) {
@@ -371,43 +352,42 @@ async function checkStudy(browser) {
   assert.equal(await term(),en[5].front);
   await reload();
   assert.equal(await term(),en[5].front);
-  assert.match(await page.textContent('#reviewBtn'),/Review missed · 1/);
-  await tap('reviewBtn');
-  assert.equal(await term(),en[0].front);
-  await tap('goodBtn');
-  await tap('continueBtn');
+  assert.equal(await page.textContent('#againLabel'),'Review later');
+  assert.equal(await page.textContent('#left'),'1 to review');
+  assert.equal(await page.locator('#reviewBtn').count(),0);
+  await tap('left');
   assert.equal(await term(),en[5].front);
-  assert(!await visible('reviewBtn'));
-  await tap('flipBtn');
-  const savedWord=await term();
-  for (let i=0;i<3;i++) await swipe(-135);
-  const normalWord=await term();
-  await tap('flipBtn');
-  await tap('reviewBtn');
-  assert.equal(await term(),savedWord);
-  assert(!await visible('answer'));
-  await swipe(145);
-  await swipe(-145);
-  await swipe(145);
-  assert.match(await page.textContent('#mastered'), /Round 2 · 1 left/);
-  assert.equal(await term(),en[6].front);
+  await tap('goodBtn');
+  assert.equal(await page.textContent('#left'),'1 to review');
+  for (let i=0;i<2;i++) await swipe(-135);
+  const selected=[en[0],en[6],en[7]];
+  assert.equal(await page.textContent('#left'),'3 to review');
+  await tap('moreBtn');
+  await tap('savedCount');
+  assert.equal(await page.locator('#savedWords li').count(),3);
+  assert.equal(await page.locator('#savedWords button').count(),0);
+  await tap('closeBtn');
+  assert.equal(await term(),en[8].front);
+  await finishNewCards(page,'en');
+  await tap('continueBtn');
+  for (const [i,dx] of [145,-145,145].entries()) {
+    assert.equal(await term(),selected[i].front);
+    await swipe(dx);
+  }
+  assert(!await visible('actions'));
+  assert.equal(await page.textContent('#continueBtn'),'Start round 2');
   await tap('undoBtn');
-  assert.match(await page.textContent('#mastered'), /Round 1 · 2 left/);
+  assert.equal(await page.textContent('#left'),'2 to review');
   assert.equal(await term(),en[7].front);
   await tap('goodBtn');
+  await tap('continueBtn');
+  assert.equal(await term(),en[6].front);
   await tap('flipBtn');
   const pausedLoop=await read();
-  await tap('reviewBtn');
-  assert.equal(await term(),normalWord);
-  await reload();
-  await tap('reviewBtn');
-  assert.deepEqual((await read()).en,pausedLoop.en);
-  assert(await visible('answer'));
   await page.tap('[data-lang=zh]');
   await tap('againBtn');
-  await tap('reviewBtn');
-  assert.equal(await term(),zh[1].front);
-  assert.match(await page.textContent('#mastered'),/第 1 轮 · 剩 1 张/);
+  assert.equal(await term(),zh[2].front);
+  assert.equal(await page.textContent('#left'),'待复习 1 张');
   await page.tap('[data-lang=en]');
   await reload();
   assert.deepEqual((await read()).en,pausedLoop.en);
@@ -419,11 +399,14 @@ async function checkStudy(browser) {
   await tap('undoBtn');
   assert(await visible('answer'));
   await tap('goodBtn');
-  await tap('continueBtn');
-  assert.equal(await term(),normalWord);
-  assert(await visible('answer'));
-  assert(!await visible('reviewBtn'));
-  console.log('PASS loop swipes, independent languages, mid-round save, completion and return');
+  await reloadStudy(page);
+  await tap('moreBtn');
+  await tap('savedCount');
+  assert.equal(await page.locator('#savedWords li').count(),3);
+  assert.equal(await page.locator('#savedWords .known').count(),3);
+  for (const card of selected) assert((await page.textContent('#savedWords')).includes(card.front));
+  await tap('closeBtn');
+  console.log('PASS first-pass lock, list retention after Got it, separate languages, saved rounds and undo');
   const before=await read();
   await tap('moreBtn');
   await page.keyboard.press('ArrowRight');
@@ -519,12 +502,19 @@ async function checkFirstPassScreen(browser) {
     assert.equal(await word(),cards[0].front);
     await tap('againBtn');
     assert.equal(await word(),cards.at(-1).front);
-    await tap('reviewBtn');
     await reloadStudy(page);
-    assert.match(await page.textContent('#continueBtn'),/Resume review|继续复习/);
-    await tap('continueBtn');
     assert.equal(await word(),cards.at(-1).front);
     await tap('goodBtn');
+    await reloadStudy(page);
+    assert.match(await page.textContent('#continueBtn'),/Start round 2|开始第 2 轮/);
+    assert(!await page.isVisible('#card'));
+    await tap('continueBtn');
+    assert.equal(await word(),cards[0].front);
+    await tap('againBtn');
+    assert(!await page.isVisible('#card'));
+    await page.keyboard.press('ArrowRight');
+    assert.match(await page.textContent('#continueBtn'),/Start round 3|开始第 3 轮/);
+    await tap('continueBtn');
     assert.equal(await word(),cards[0].front);
     await tap('goodBtn');
     assert.match(await page.textContent('#doneTitle'),/All words mastered|这组字词都会了/);
@@ -551,15 +541,13 @@ async function checkLayout(browser) {
       });
       assert(result,lang+' '+width+'x'+height);
       await p.tap('#againBtn');
-      await p.tap('#reviewBtn');
-      const top = await p.locator('#reviewBtn').boundingBox();
-      const tab = await p.locator('[data-lang=zh]').boundingBox();
-      assert(top.height >= 44 && top.y >= tab.y+tab.height, JSON.stringify({lang,width,height,top,tab}));
-      assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth));
+      assert(!await p.isVisible('#reviewBtn'));
+      assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth &&
+        document.querySelector('#againLabel').offsetHeight<30));
+      await p.tap('#left');
+      assert(!await p.isVisible('#continueBtn'));
       await p.tap('#goodBtn');
-      const done = await p.locator('#continueBtn').boundingBox();
-      assert(done.y + done.height <= height);
-      await p.tap('#continueBtn');
+      assert.match(await p.textContent('#left'),/to review|待复习/);
     }
   }
   await p.close();
@@ -579,11 +567,16 @@ async function checkOffline(browser) {
   await p.goto(origin+'index.html?offline=1');
   await p.locator('#study').waitFor();
   assert.equal(await p.textContent('#term'),zh[1].front);
-  await p.click('#reviewBtn');
+  await p.click('#left');
+  assert.equal(await p.textContent('#term'),zh[1].front);
+  await finishNewCards(p,'zh');
+  await p.click('#continueBtn');
   await p.click('#againBtn');
   await reloadStudy(p);
+  assert(!await p.isVisible('#card'));
+  await p.click('#continueBtn');
   assert.equal(await p.textContent('#term'),zh[0].front);
-  assert.match(await p.textContent('#mastered'),/第 2 轮 · 剩 1 张/);
+  assert.match(await p.textContent('#mastered'),/第 2 轮/);
   await p.click('#moreBtn');
   p.once('dialog', d=>d.accept());
   await p.click('#restartBtn');
@@ -592,11 +585,10 @@ async function checkOffline(browser) {
   assert(!await p.isVisible('#reviewBtn'));
   assert.match(await p.textContent('#mastered'),/已掌握 0 /);
   await p.click('#undoBtn');
-  assert.match(await p.textContent('#mastered'),/第 2 轮 · 剩 1 张/);
+  assert.match(await p.textContent('#mastered'),/第 2 轮/);
   await p.click('#goodBtn');
   await reloadStudy(p);
-  await p.click('#continueBtn');
-  assert.equal(await p.textContent('#term'),zh[1].front);
+  assert(await p.isVisible('#complete'));
   await p.click('[data-lang=en]');
   await p.click('#goodBtn');
   await reloadStudy(p);
@@ -611,13 +603,16 @@ async function checkOffline(browser) {
   assert.equal(await p.textContent('#term'),en[0].front);
   assert(await p.isDisabled('#undoBtn'));
   await p.click('[data-lang=zh]');
-  assert.equal(await p.textContent('#term'),zh[1].front);
+  assert(await p.isVisible('#complete'));
+  await p.click('#moreBtn');
+  await p.click('#savedCount');
+  assert((await p.textContent('#savedWords')).includes(zh[0].front));
   await ctx.close();
   console.log('PASS offline relaunch and progress in both decks');
 }
 
 (async()=>{
-  checkContent();checkWords();checkQueue();checkOldRetries();checkReviewLoop();checkPausedReview();
+  checkContent();checkWords();checkQueue();checkOldRetries();checkReviewLoop();
   const browser=await chromium.launch(process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   try {

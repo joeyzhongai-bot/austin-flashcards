@@ -104,47 +104,32 @@
     text('undoLabel', label('Undo', '撤回'));
     $('undoBtn').disabled = !Review.canUndo(deck());
     $('moreBtn').setAttribute('aria-label', label('Progress and backup', '进度与备份'));
-    text('againLabel', label('Again', '再练'));
-    text('goodLabel', label('Got it', '会了'));
-    const {known, left, again} = Review.count(deck(), lists[lang]);
+    const {known, again} = Review.count(deck(), lists[lang]);
     const { loop } = deck();
     const total = lists[lang].length;
-    const ready = !loop && !deck().current && again > 0;
-    $('reviewBtn').hidden = !again || ready;
-    $('reviewBtn').classList.toggle('in-loop', Boolean(loop));
-    $('left').hidden = Boolean(again) && !ready;
-    if (loop) {
-      text('left', label('Done', '已完成'));
-      text('mastered', label('Round ' + loop.round + ' · ' + again + ' left',
-        '第 ' + loop.round + ' 轮 · 剩 ' + again + ' 张'));
-      const backToAll = label('Back to all', '返回全部');
-      text('reviewBtn', backToAll);
-      text('continueBtn', backToAll);
-      $('fill').style.width = ((loop.initial - again) / loop.initial * 100) + '%';
-    } else {
-      text('mastered', label('Mastered ' + known + ' / ' + total, '已掌握 ' + known + ' / ' + total));
-      text('left', ready ? label(again + ' to review', '待复习 ' + again + ' 张')
-        : label(left + ' left', '剩 ' + left + ' 张'));
-      text('reviewBtn', label('Review missed · ' + again, '再练 ' + again + ' 张'));
-      $('fill').style.width = (known / total * 100) + '%';
-    }
+    text('againLabel', loop ? label('Next round', '下轮再练') : label('Review later', '稍后复习'));
+    text('goodLabel', label('Got it', '会了'));
+    text('mastered', loop
+      ? label('Review · Round ' + loop.round, '复习 · 第 ' + loop.round + ' 轮')
+      : label('Mastered ' + known + ' / ' + total, '已掌握 ' + known + ' / ' + total));
+    text('left', again ? label(again + ' to review', '待复习 ' + again + ' 张')
+      : known === total ? label('Done', '已完成')
+      : label((total - known) + ' left', '剩 ' + (total - known) + ' 张'));
+    $('fill').style.width = (loop ? (loop.initial - again) / loop.initial : known / total) * 100 + '%';
     const card = current();
     $('card').hidden = $('actions').hidden = !card;
     $('complete').hidden = Boolean(card);
     if (!card) {
-      $('continueBtn').hidden = !ready && !(loop && left);
-      if (ready) {
-        text('doneTitle', label('First pass complete', '第一遍过完了'));
+      $('continueBtn').hidden = !again;
+      if (again) {
+        text('doneTitle', loop
+          ? label('Round ' + loop.round + ' complete', '第 ' + loop.round + ' 轮复习完成')
+          : label('First pass complete', '第一遍过完了'));
         text('doneText', label(again + (again === 1 ? ' card' : ' cards') + ' saved for review.',
           '接下来只练这 ' + again + ' 张。'));
-        text('continueBtn', deck().pausedLoop
-          ? label('Resume review', '继续复习')
+        text('continueBtn', loop
+          ? label('Start round ' + (loop.round + 1), '开始第 ' + (loop.round + 1) + ' 轮')
           : label('Start review', '开始复习'));
-      } else if (loop && left) {
-        text('doneTitle', label('All caught up!', '这组都会了！'));
-        text('doneText', label('Mastered ' + loop.initial + ' in ' + loop.round +
-          (loop.round === 1 ? ' round.' : ' rounds.'),
-          '练了 ' + loop.round + ' 轮，掌握了 ' + loop.initial + ' 张。'));
       } else {
         text('doneTitle', label('All words mastered!', '这组字词都会了！'));
         text('doneText', label('Switch decks or undo your last swipe.', '可以切换到英语，也可以撤回上一次操作。'));
@@ -201,9 +186,8 @@
     save();
     render();
   };
-  $('reviewBtn').onclick = $('continueBtn').onclick = () => {
-    if (deck().loop) Review.leaveLoop(deck(), lists[state.lang]);
-    else Review.startLoop(deck(), lists[state.lang]);
+  $('continueBtn').onclick = () => {
+    Review.startLoop(deck(), lists[state.lang]);
     save();
     render();
   };
@@ -296,10 +280,10 @@
   });
 
   $('moreBtn').onclick = () => {
-    text('backupTitle', label('Progress', '学习进度'));
+    text('backupTitle', label('Progress', '学习进度') + ' · v19');
     text('savedText', failed || locked ? $('notice').textContent : label(
-      'Saved automatically in this browser. To switch devices, export a backup and open it on the other device.',
-      '进度自动保存在当前浏览器里。换设备时，先导出备份，再到新设备上导入。'));
+      'Saved in this browser. Export a backup to switch devices.',
+      '进度自动保存在当前浏览器里。换设备前请先导出备份。'));
     text('importNotice', '');
     text('restartLabel', label('Start over · English', '语文 · 从头开始'));
     const d = deck();
@@ -315,6 +299,19 @@
         ' · ' + known + ' / ' + lists[lang].length + label(' mastered', ' 已掌握');
       return line;
     }));
+    const saved = Review.firstMisses(d, lists[state.lang]);
+    $('savedList').open = false;
+    $('savedList').hidden = !saved.length;
+    text('savedCount', label('First-pass list', '第一遍选出的字词') + ' · ' + saved.length);
+    $('savedWords').replaceChildren(...saved.map(card => {
+      const item = document.createElement('li');
+      const status = document.createElement('span');
+      const known = d.marks[card.id].result === 'known';
+      status.textContent = known ? label('Mastered', '已掌握') : label('To review', '待复习');
+      status.classList.toggle('known', known);
+      item.append(card.front, status);
+      return item;
+    }));
     dialog.showModal();
   };
   $('closeBtn').onclick = () => dialog.close();
@@ -323,8 +320,8 @@
     const cards = lists[lang];
     const first = cards[0].front;
     if (!confirm(label(
-      'Start English over from “' + first + '”? This clears English progress and the review list. Chinese progress stays the same. You can undo until you choose Again or Got it.',
-      '从「' + first + '」开始重练语文吗？语文进度和再练列表会清零，英语进度不变。选「会了」或「再练」之前可以点「撤回」。'
+      'Start English over from “' + first + '”? This clears English progress and the review list. Chinese progress stays the same. You can undo until you choose Review later or Got it.',
+      '从「' + first + '」开始重练语文吗？语文进度和复习列表会清零，英语进度不变。选「会了」或「稍后复习」之前可以点「撤回」。'
     ))) return;
     const next = { ...state, [lang]: Review.restarted(deck(), cards) };
     try {
@@ -365,6 +362,18 @@
       text('importNotice', label('Could not restore. Progress is unchanged.', '导入失败，已保留当前进度。'));
     }
   };
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) {
+    const workers = navigator.serviceWorker;
+    if (workers.controller) {
+      workers.addEventListener('controllerchange', () => {
+        if (!failed && !locked && !drag && !dialog.open) location.reload();
+      }, { once: true });
+    }
+    workers.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && navigator.onLine) reg.update().catch(() => {});
+      });
+    }).catch(() => {});
+  }
   start();
 })();

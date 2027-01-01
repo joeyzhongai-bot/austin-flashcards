@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opening Austin Flashcards</title>
+<style>
+  body { display: grid; place-items: center; min-height: 90vh; font: 17px system-ui; color: #192844; background: #f4f6fa; }
+  a { color: #3159c9; }
+</style>
+<p>Checking for updates… <a href="./">Open flashcards</a></p>
+<script>
+  // This URL is outside the old app shell cache. Never delete site data
+  // or unregister a worker to update a family's offline copy.
+  (async () => {
+    const sw = navigator.serviceWorker;
+    if (!sw?.controller) return;
+    const reg = await sw.register('./sw.js', { updateViaCache: 'none' });
+    if (!reg.installing && !reg.waiting) await reg.update();
+    const worker = reg.installing || reg.waiting || reg.active;
+    if (!worker) return;
+    await new Promise(resolve => {
+      function check() {
+        if (worker.state === 'activated' || worker.state === 'redundant') resolve();
+      }
+      worker.addEventListener('statechange', check);
+      check();
+    });
+  })().catch(() => {}).finally(() => location.replace('./'));
+</script>
+</html>
