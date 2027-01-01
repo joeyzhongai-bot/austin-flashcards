@@ -155,8 +155,16 @@ dialog::backdrop { background: #11234a59; }
 #summary { line-height: 1.8; margin-bottom: 12px; }
 #savedText,#importNotice { color: var(--muted); line-height: 1.5; }
 #importNotice:empty { display: none; }
-#exportBtn,#importBtn { width: 100%; border: 1px solid var(--line); font-weight: 630; margin-top: 8px; }
-#exportBtn { background: var(--soft); color: var(--accent); }
+#restartBtn { width: 100%; background: var(--soft); color: var(--accent); font-weight: 650; }
+#restartBtn svg { width: 18px; }
+.backup-actions { display: flex; gap: 8px; margin-top: 12px; }
+.backup-actions button { flex: 1; padding: 6px; border: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+@media (max-height: 420px) {
+  dialog { padding: 8px 16px 12px; }
+  #savedText { margin: 4px 0; font-size: 14px; }
+  #summary { font-size: 14px; margin-bottom: 6px; line-height: 1.5; }
+  .backup-actions { margin-top: 6px; }
+}
 @media (max-width: 365px) {
   .brand { gap: 5px; }
   .logo { width: 29px; }

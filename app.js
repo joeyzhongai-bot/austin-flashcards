@@ -273,6 +273,7 @@
     if (!state || e.key !== key || !e.newValue || failed || locked) return;
     try {
       state = Review.open(lists, JSON.parse(localStorage.getItem(key)));
+      if (dialog.open) dialog.close();
       render();
     } catch { locked = true; notice(); }
   });
@@ -292,6 +293,10 @@
       'Saved automatically in this browser. To switch devices, export a backup and open it on the other device.',
       '进度自动保存在当前浏览器里。换设备时，先导出备份，再到新设备上导入。'));
     text('importNotice', '');
+    text('restartLabel', label('Start over · English', '语文 · 从头开始'));
+    const d = deck();
+    $('restartBtn').disabled = locked || failed ||
+      (d.current === lists[state.lang][0].id && !d.back && !d.loop && !Object.keys(d.marks).length);
     text('exportBtn', label('Export backup', '导出备份'));
     text('importBtn', label('Restore backup', '导入备份'));
     $('closeBtn').setAttribute('aria-label', label('Close','关闭'));
@@ -305,6 +310,25 @@
     dialog.showModal();
   };
   $('closeBtn').onclick = () => dialog.close();
+  $('restartBtn').onclick = () => {
+    const lang = state.lang;
+    const cards = lists[lang];
+    const first = cards[0].front;
+    if (!confirm(label(
+      'Start English over from “' + first + '”? This clears English progress and the review list. Chinese progress stays the same. You can undo until you choose Again or Got it.',
+      '从「' + first + '」开始重练语文吗？语文进度和再练列表会清零，英语进度不变。选「会了」或「再练」之前可以点「撤回」。'
+    ))) return;
+    const next = { ...state, [lang]: Review.restarted(deck(), cards) };
+    try {
+      localStorage.setItem(key, JSON.stringify(next));
+    } catch {
+      text('importNotice', label('Could not start over. Your progress is unchanged.', '未能重新开始，原进度已保留。'));
+      return;
+    }
+    state = next;
+    dialog.close();
+    render();
+  };
   $('exportBtn').onclick = () => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], {type: 'application/json'}));

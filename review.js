@@ -46,7 +46,13 @@ const Review = (() => {
     deck.back = canResume && resumeBack;
   }
 
+  // Return a new deck so a failed write leaves the current session intact.
+  function restarted(deck, cards) {
+    return { ...empty(), current: cards[0].id, beforeRestart: deck.beforeRestart || deck };
+  }
+
   function canUndo(deck) {
+    if (deck.beforeRestart) return true;
     // A swipe made in the main deck cannot be undone from inside review.
     const last = deck.history.at(-1);
     return !!last && (!deck.loop || (!!last.loop && (deck.loop.round > 1 || deck.loop.index > 0)));
@@ -55,6 +61,7 @@ const Review = (() => {
   function mark(deck, cards, result) {
     const id = deck.current;
     if (!id) return;
+    delete deck.beforeRestart;
     const { loop } = deck;
     const previous = deck.marks[id] || null;
     const entry = { id, previous, back: deck.back, loop: loop || null };
@@ -81,6 +88,14 @@ const Review = (() => {
 
   function undo(deck) {
     if (!canUndo(deck)) return;
+    if (deck.beforeRestart) {
+      const previous = deck.beforeRestart;
+      delete deck.beforeRestart;
+      for (const field of [...Object.keys(empty()), 'loop', 'pausedLoop']) {
+        if (Object.hasOwn(previous, field)) deck[field] = previous[field];
+      }
+      return;
+    }
     const last = deck.history.pop();
     if (last.loop) {
       const { resume, resumeBack } = deck.loop || last.loop;
@@ -131,6 +146,27 @@ const Review = (() => {
     deck.history = deck.history.filter(h => ids.has(h.id));
   }
 
+  function reconcile(deck, cards, ids) {
+    // A newer word list can remove a card. Rebuild only an affected round.
+    const review = deck.loop || deck.pausedLoop;
+    if (review) {
+      const { again } = count(deck, cards);
+      const { size, index } = review;
+      const word = deck.loop ? deck.current : review.resume;
+      const invalid = !ids.has(word) || deck.marks[word]?.result !== 'again' ||
+        again > size || again < size - index || index === size;
+      if (invalid && deck.pausedLoop) delete deck.pausedLoop;
+      if (invalid && deck.loop && again) {
+        deck.loop = { ...review, size: again, initial: again, round: 1, index: 0 };
+      }
+    }
+    if (!ids.has(deck.current) || deck.marks[deck.current]?.result === 'known' ||
+        (deck.loop && deck.marks[deck.current]?.result !== 'again')) {
+      deck.current = choose(deck, cards);
+      deck.back = false;
+    }
+  }
+
   function open(lists, saved, oldProgress = {}, oldBookmarks = {}) {
     const state = saved || { version: 1, lang: 'en', en: empty(), zh: empty() };
     if (state.version !== 1 || !languages.includes(state.lang)) throw new Error('Unknown version');
@@ -140,6 +176,16 @@ const Review = (() => {
       const deck = state[lang];
       const ids = new Set(lists[lang].map(c => c.id));
       validate(deck, ids);
+      if (deck.beforeRestart) {
+        // Older clients may have graded a card without clearing this snapshot.
+        if (deck.turn || deck.loop || deck.pausedLoop || Object.keys(deck.marks).length) {
+          delete deck.beforeRestart;
+        } else {
+          validate(deck.beforeRestart, ids);
+          if (deck.beforeRestart.beforeRestart) throw new Error('Nested restart data');
+          reconcile(deck.beforeRestart, lists[lang], ids);
+        }
+      }
       if (!saved) {
         // Only one-to-one matches keep the old grade. Split prompts must be tried individually.
         for (const id of ids) {
@@ -151,27 +197,10 @@ const Review = (() => {
         deck.current = bookmarks.find(b => ids.has(b.cardId))?.cardId || null;
         if (ids.has(bookmarks[0]?.cardId)) state.lang = lang;
       }
-      // A newer word list can remove a card. Rebuild only an affected round.
-      const review = deck.loop || deck.pausedLoop;
-      if (review) {
-        const { again } = count(deck, lists[lang]);
-        const { size, index } = review;
-        const word = deck.loop ? deck.current : review.resume;
-        const invalid = !ids.has(word) || deck.marks[word]?.result !== 'again' ||
-          again > size || again < size - index || index === size;
-        if (invalid && deck.pausedLoop) delete deck.pausedLoop;
-        if (invalid && deck.loop && again) {
-          deck.loop = { ...review, size: again, initial: again, round: 1, index: 0 };
-        }
-      }
-      if (!ids.has(deck.current) || deck.marks[deck.current]?.result === 'known' ||
-          (deck.loop && deck.marks[deck.current]?.result !== 'again')) {
-        deck.current = choose(deck, lists[lang]);
-        deck.back = false;
-      }
+      reconcile(deck, lists[lang], ids);
     }
     return state;
   }
-  return { mark, undo, count, open, startLoop, leaveLoop, canUndo };
+  return { mark, undo, count, open, startLoop, leaveLoop, canUndo, restarted };
 })();
 if (typeof module !== 'undefined') module.exports = Review;
