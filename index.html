@@ -1,436 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Flashcards">
-<meta name="theme-color" content="#f6f8fc">
-<link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="./styles.css">
-<title>Austin Flashcards</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fa">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Flashcards">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Austin Flashcards · Grade 2</title>
+  <script defer src="./review.js"></script>
+  <script defer src="./app.js"></script>
 </head>
 <body>
-<div class="shell">
-  <div id="saveWarning" role="alert" hidden>Progress may not be saved. Export a backup from Home before closing.</div>
-  <!-- HOME VIEW (PURE ENGLISH, CLEAN & CALM) -->
-  <div id="homeView">
-    <div class="topbar">
-      <div class="brand">⚽ Austin Flashcards <small>Grade 1–2</small></div>
-      <div class="btn-row">
-        <button class="icon-btn" id="openDiagBtn">📊 Parent Report</button>
-        <button class="icon-btn" id="openMoreBtn">🏆 Badges &amp; Backup</button>
-      </div>
+<main>
+  <header>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="4" y="6" width="25" height="30" rx="6" transform="rotate(-13 16 20)" fill="#94adf2"/>
+        <rect x="10" y="4" width="26" height="32" rx="6" transform="rotate(8 23 20)" fill="#365ccd" stroke="#f4f6fa" stroke-width="2"/>
+        <path d="m17 20 4 5 9-9" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      </svg>
+      <div>Austin <span id="brandLabel">Flashcards</span><small id="grade">Grade 2 · Semester 1</small></div>
     </div>
-
-    <!-- DAILY 40-MIN STUDY PLAN HERO -->
-    <div class="quest-hero">
-      <div class="quest-top">
-        <h2 class="quest-title" id="questHeroTitle">Today's 40-Min Study Plan</h2>
-        <div class="quest-pills">
-          <span class="q-stat-pill" id="timerPill">⏱ 0 / 40m</span>
-          <span class="q-stat-pill" id="streakPill">🔥 0d</span>
-          <span class="q-stat-pill" id="starsPill">⭐ 0</span>
-          <span class="q-stat-pill" id="duePill">⏰ 0 due</span>
+    <div class="tools">
+      <button id="undoBtn" disabled>
+        <svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h11a5 5 0 1 1 0 10h-3"/></svg><span id="undoLabel">Undo</span>
+      </button>
+      <button id="moreBtn" aria-haspopup="dialog" aria-label="Progress and backup" disabled>
+        <svg viewBox="0 0 24 24"><path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="3.5"/></svg>
+      </button>
+    </div>
+  </header>
+  <section id="load" role="status">Loading words… <button id="retryBtn" hidden>Retry</button></section>
+  <section id="study" hidden>
+    <nav>
+      <button data-lang="en" lang="en">English</button>
+      <button data-lang="zh" lang="zh-CN">语文</button>
+    </nav>
+    <div class="counts" role="status"><span id="mastered"></span><span id="left"></span></div>
+    <div class="track"><div id="fill"></div></div>
+    <div id="notice" role="alert" hidden></div>
+    <div class="stack">
+      <article id="card">
+        <div class="meta">
+          <span id="source"></span>
+          <button id="speakBtn" aria-label="Listen">
+            <svg viewBox="0 0 24 24"><path d="M11 4 5.8 9H3v6h2.8l5.2 5zM15 8.5a5 5 0 0 1 0 7m3-10.5a10 10 0 0 1 0 14"/></svg>
+          </button>
         </div>
-      </div>
-
-      <div class="quest-bar-row">
-        <span id="dailyGoalText">0 / 40 min · 0 cards today</span>
-        <div class="quest-bar"><div class="quest-fill" id="dailyGoalFill" style="width:0%;"></div></div>
-        <span id="dailyGoalPct">0%</span>
-      </div>
-
-      <!-- 4-BLOCK 40-MIN GUIDED ROUTINE (Words/Chars -> Concepts -> Traps) -->
-      <div class="plan-grid" id="planGrid">
-        <button class="plan-step" id="planStep1" type="button">
-          <div class="plan-step-top"><span class="plan-num">1 · ~10m</span><span class="plan-chk" id="planChk1">15 words</span></div>
-          <div class="plan-name">⌨️ EN Words</div>
-          <div class="plan-desc">Listen &amp; spell vocab</div>
+        <button id="flipBtn" aria-expanded="false" aria-controls="answer">
+          <span class="inner">
+            <span id="term"></span>
+            <span id="answer" hidden>
+              <span id="reading"></span>
+              <span id="definition"></span>
+              <span id="example"></span>
+            </span>
+          </span>
         </button>
-        <button class="plan-step" id="planStep2" type="button">
-          <div class="plan-step-top"><span class="plan-num">2 · ~10m</span><span class="plan-chk" id="planChk2">15 items</span></div>
-          <div class="plan-name">✍️ 语文字词</div>
-          <div class="plan-desc">Pinyin → 田字格默写</div>
-        </button>
-        <button class="plan-step" id="planStep3" type="button">
-          <div class="plan-step-top"><span class="plan-num">3 · ~12m</span><span class="plan-chk" id="planChk3">12 cards</span></div>
-          <div class="plan-name">📘 Concepts</div>
-          <div class="plan-desc">Diagrams &amp; Q&amp;A practice</div>
-        </button>
-        <button class="plan-step" id="planStep4" type="button">
-          <div class="plan-step-top"><span class="plan-num">4 · ~8m</span><span class="plan-chk" id="planChk4">20 cards</span></div>
-          <div class="plan-name">⚠️ Traps &amp; Due</div>
-          <div class="plan-desc">Words, traps &amp; reviews</div>
-        </button>
-      </div>
-
-      <div class="quest-actions">
-        <select class="quest-subj-select" id="questSubjectSelect" aria-label="Subject for blocks 3 and 4">
-          <option value="ALL">Blocks 3–4 · All subjects</option>
-          <option value="English">English</option>
-          <option value="Chinese">Chinese · 语文</option>
-          <option value="Math">Math</option>
-          <option value="Science">Science</option>
-          <option value="SS">Social Studies</option>
-        </select>
-        <button class="quest-cta" id="startDailyQuestBtn">▶ Next Block</button>
-        <button class="quest-cta secondary" id="startStubbornBtn">Missed (<span id="stubbornCount">0</span>)</button>
-        <button class="quest-cta secondary" id="startStarredBtn">★ Starred (<span id="starredCount">0</span>)</button>
+        <div id="hint" aria-hidden="true"></div>
+      </article>
+      <div id="complete" hidden role="status">
+        <svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>
+        <h2 id="doneTitle"></h2>
+        <p id="doneText"></p>
       </div>
     </div>
-
-    <div class="section-head">
-      <span class="section-label">Subjects</span>
-      <span class="overall-inline" id="overallInline">0 / 3,023 mastered · 0 solid (Box 3+)</span>
+    <div class="actions" id="actions">
+      <button id="againBtn"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span id="againLabel">Again</span></button>
+      <button id="goodBtn"><span id="goodLabel">Got it</span><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
     </div>
-
-    <div class="grid" id="subjectGrid"></div>
-  </div>
-
-  <!-- STUDY VIEW (MINIMALIST & DISTRACTION-FREE) -->
-  <div id="studyView">
-    <div class="study-header">
-      <div class="btn-row">
-        <button class="icon-btn" id="homeBtn">← Home</button>
-        <div class="brand" id="studyTitle" style="font-size:17px;">English</div>
-      </div>
-      <div class="mode-bar" id="modeBar">
-        <button class="mode-tab active" data-mode="flashcard" id="tabFlash">Cards</button>
-        <button class="mode-tab" data-mode="quiz" id="tabQuiz">Quiz</button>
-        <button class="mode-tab" data-mode="spelling" id="tabSpell">Spell</button>
-        <button class="mode-tab" data-mode="zhdict" id="tabZhDict" style="display:none;">✍️ 听写</button>
-      </div>
-      <div class="btn-row">
-        <span class="live-timer-pill" id="studyTimerPill" title="Today's active study time">⏱ 0m</span>
-        <button class="icon-btn" id="toggleFilterBtn">
-          <span class="filter-dot"></span>
-          <span id="filterBtnLabel">Filters</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- COLLAPSIBLE FILTER DRAWER -->
-    <div class="filter-drawer" id="filterDrawer">
-      <div class="row-scroll" id="typeBar"></div>
-      <div class="controls-row">
-        <select id="deckSelect" aria-label="Select unit"></select>
-        <input class="search-input" id="searchInput" type="search" placeholder="Search cards..." />
-      </div>
-      <div class="status-tabs" id="statusTabs">
-        <button class="stab active" data-status="all"><span id="lblAll">All</span> <span id="cntAll">0</span></button>
-        <button class="stab" data-status="due"><span id="lblDue">Due</span> <span id="cntDue">0</span></button>
-        <button class="stab" data-status="starred"><span id="lblStarred">★ Starred</span> <span id="cntStarred">0</span></button>
-        <button class="stab" data-status="new"><span id="lblNew">New</span> <span id="cntNew">0</span></button>
-        <button class="stab" data-status="again"><span id="lblAgain">Again</span> <span id="cntAgain">0</span></button>
-        <button class="stab" data-status="good"><span id="lblGood">Mastered</span> <span id="cntGood">0</span></button>
-      </div>
-      <div class="drawer-tools">
-        <button class="icon-btn" id="firstCardBtn">⏮ Card #1</button>
-        <button class="icon-btn" id="speedToggleBtn">🔊 1.0×</button>
-        <button class="icon-btn" id="shuffleBtn">🔀 Shuffle</button>
-        <button class="icon-btn" id="historyBtn">🕘 History <span id="histCount">0</span></button>
-        <button class="icon-btn" id="resetBtn">↺ Reset</button>
-      </div>
-    </div>
-
-    <!-- QUEST MINI STRIP -->
-    <div class="quest-banner-mini" id="questBannerMini">
-      <span id="questMiniText">Quest · 1 / 15</span>
-      <span id="questMiniScore">✓ 0 · ✗ 0</span>
-    </div>
-
-    <div class="progress-wrap">
-      <span id="progressText">0 / 0</span>
-      <span id="gradeFeedback" role="status"></span>
-      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-      <span id="masteredText">0%</span>
-    </div>
-
-    <div class="stage">
-      <!-- FLASHCARD MODE -->
-      <div class="card-wrap" id="cardWrap">
-        <div class="card-inner">
-          <div class="face front">
-            <div class="card-meta">
-              <div class="badges-left">
-                <span class="badge" id="frontSubject">English</span>
-                <span class="badge" id="frontType">Word</span>
-                <span class="badge srs-pill" id="frontSrs" style="display:none;"></span>
-                <span class="badge miss-pill" id="frontMiss" style="display:none;"></span>
-              </div>
-              <div class="meta-right">
-                <span class="deck-label" id="frontDeck">Unit</span>
-                <button class="star-btn" id="frontStarBtn" type="button" aria-label="Star card">☆</button>
-              </div>
-            </div>
-            <div class="card-body">
-              <div class="front-text" id="frontText"></div>
-              <div class="chunk-text" id="frontChunk"></div>
-            </div>
-            <div class="card-footer">
-              <span id="frontHintText">Tap to flip · Swipe left: Again · Swipe right: Got it</span>
-              <div class="audio-group">
-                <button class="speak-btn" id="speakFrontBtn" type="button">🔊 Audio</button>
-              </div>
-            </div>
-          </div>
-          <div class="face back">
-            <div class="card-meta">
-              <div class="badges-left">
-                <span class="badge" id="backSubject">English</span>
-                <span class="badge" id="backType">Word</span>
-                <span class="badge srs-pill" id="backSrs" style="display:none;"></span>
-              </div>
-              <div class="meta-right">
-                <span class="deck-label" id="backDeck">Unit</span>
-                <button class="star-btn" id="backStarBtn" type="button" aria-label="Star card">☆</button>
-              </div>
-            </div>
-            <div class="card-body-wrap">
-              <div class="card-body" id="backBody">
-                <div class="front-text long" id="backTitle"></div>
-                <div class="back-text" id="backText"></div>
-                <div class="rich-sections" id="backRich"></div>
-              </div>
-              <div class="scroll-fade" id="backScrollFade"><span id="scrollCueLabel">Scroll for more ↓</span></div>
-            </div>
-            <div class="card-footer">
-              <span id="cardIdLabel">ID</span>
-              <div class="audio-group">
-                <button class="speak-btn" id="speakBackWordBtn" type="button">🔊 Word</button>
-                <button class="speak-btn" id="speakBackExplainBtn" type="button">🗣️ Read</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- QUIZ MODE -->
-      <div class="interactive-card" id="quizWrap" style="display:none;">
-        <div class="card-meta">
-          <div class="badges-left">
-            <span class="badge" id="quizSubject">English</span>
-            <span class="badge" id="quizType">Concept</span>
-            <span class="badge srs-pill" id="quizSrs" style="display:none;"></span>
-          </div>
-          <div class="audio-group">
-            <button class="speak-btn" id="quizSpeakBtn" type="button">🔊 Audio</button>
-            <button class="star-btn" id="quizStarBtn" type="button" aria-label="Star card">☆</button>
-          </div>
-        </div>
-        <div class="quiz-prompt" id="quizPrompt"></div>
-        <div class="chunk-text" id="quizChunk" style="align-self:flex-start;"></div>
-        <div class="quiz-options" id="quizOptions"></div>
-        <div class="quiz-feedback" id="quizFeedback">
-          <div class="feedback-banner" id="quizFeedbackBanner"></div>
-          <div class="rich-sections" id="quizRich"></div>
-          <button class="act-btn btn-good" id="quizNextBtn" style="width:100%;">Next →</button>
-        </div>
-      </div>
-
-      <!-- SPELLING MODE -->
-      <div class="interactive-card" id="spellWrap" style="display:none;">
-        <div class="card-meta">
-          <div class="badges-left">
-            <span class="badge" id="spellSubject">English</span>
-            <span class="badge type-word" id="spellDeckBadge">Dictation</span>
-            <span class="badge srs-pill" id="spellSrs" style="display:none;"></span>
-          </div>
-          <div class="meta-right">
-            <span class="deck-label" id="spellEligibleNote"></span>
-            <button class="star-btn" id="spellStarBtn" type="button" aria-label="Star card">☆</button>
-          </div>
-        </div>
-        <div class="spell-audio-row">
-          <button class="spell-play-btn" id="spellPlayBtn" type="button">🔊 Listen</button>
-          <button class="spell-play-btn slow" id="spellSlowBtn" type="button">🐢 Slow</button>
-          <button class="spell-play-btn hint" id="spellPeekBtn" type="button">💡 Hint</button>
-        </div>
-        <div class="spell-hint-box" id="spellHint"></div>
-        <div class="spell-slots" id="spellSlots"></div>
-        <form class="spell-input-row" id="spellForm" autocomplete="off">
-          <input class="spell-input" id="spellInput" type="text" placeholder="Type the word..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
-          <button class="act-btn btn-good" id="spellCheckBtn" type="submit" style="padding:12px 20px;">Check ✓</button>
-        </form>
-        <div class="quiz-feedback" id="spellFeedback">
-          <div class="feedback-banner" id="spellFeedbackBanner"></div>
-          <div class="spell-diff" id="spellDiff"></div>
-          <div class="rich-sections" id="spellRich"></div>
-          <div style="display:flex;gap:8px;">
-            <button class="act-btn btn-again" id="spellRetryBtn" style="flex:1;display:none;">✍️ Type It Once</button>
-            <button class="act-btn btn-good" id="spellNextBtn" style="flex:1;">Next Word →</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- CHINESE PINYIN → TIANZIGE HANDWRITING DICTATION MODE -->
-      <div class="interactive-card" id="zhDictWrap" style="display:none;">
-        <div class="card-meta">
-          <div class="badges-left">
-            <span class="badge Chinese">语文</span>
-            <span class="badge type-word" id="zhDictDeck">写字表</span>
-            <span class="badge srs-pill" id="zhDictSrs" style="display:none;"></span>
-          </div>
-          <div class="meta-right">
-            <span class="deck-label" id="zhDictChunk"></span>
-            <button class="star-btn" id="zhDictStarBtn" type="button" aria-label="收藏重点">☆</button>
-          </div>
-        </div>
-
-        <div class="zhdict-prompt-box">
-          <div class="zhdict-pinyin" id="zhDictPinyin">guān</div>
-          <div class="zhdict-clue" id="zhDictClue"></div>
-        </div>
-
-        <div class="spell-audio-row" style="justify-content:space-between;">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="spell-play-btn" id="zhDictPlayBtn" type="button">🔊 听读音</button>
-            <button class="spell-play-btn slow" id="zhDictSlowBtn" type="button">🐢 慢速</button>
-          </div>
-          <div style="display:flex;gap:7px;flex-wrap:wrap;">
-            <button class="icon-btn" id="zhPadUndoBtn" type="button">↺ 撤一笔</button>
-            <button class="icon-btn" id="zhPadClearBtn" type="button">🧹 清空</button>
-          </div>
-        </div>
-
-        <div class="tzg-pad-wrap">
-          <canvas id="tzgCanvas"></canvas>
-          <div class="tzg-pad-hint" id="tzgPadHint">用 Apple Pencil / 手指在田字格内默写（也可写在练习本上），写完点下方「核对答案」</div>
-        </div>
-
-        <button class="act-btn btn-good" id="zhDictRevealBtn" type="button" style="width:100%;">👁 核对答案</button>
-
-        <div class="quiz-feedback" id="zhDictFeedback">
-          <div class="zhdict-answer-box">
-            <div class="zhdict-answer-chars" id="zhDictAnswerChars"></div>
-            <div class="zhdict-answer-meta" id="zhDictAnswerMeta"></div>
-          </div>
-          <div class="rich-sections" id="zhDictRich"></div>
-          <div style="display:flex;gap:9px;">
-            <button class="act-btn btn-again" id="zhDictWrongBtn" type="button" style="flex:1;">✗ 写错了（稍后重默）</button>
-            <button class="act-btn btn-good" id="zhDictRightBtn" type="button" style="flex:1;">✓ 写对了（过关 →）</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="empty" id="emptyState" style="display:none;">
-        <h3 id="emptyTitle">All done in this set! 🎉</h3>
-        <p id="emptyDesc">Tap Undo or adjust Filters to keep practicing.</p>
-      </div>
-    </div>
-
-    <div class="actions" id="flashActions">
-      <button class="act-btn btn-undo" id="undoBtn" disabled>↩ Undo</button>
-      <button class="act-btn btn-again" id="againBtn">← Again</button>
-      <button class="act-btn btn-flip" id="flipBtn">Flip</button>
-      <button class="act-btn btn-good" id="goodBtn">Got it →</button>
-    </div>
-
-    <div class="nav-row">
-      <button class="nav-btn" id="prevBtn">← Prev</button>
-      <span id="posLabel">1 / 1</span>
-      <button class="nav-btn" id="nextBtn">Next →</button>
-    </div>
-  </div>
-
-  <!-- PARENT REPORT VIEW (PURE ENGLISH, 3-STAGE MASTERY PATH) -->
-  <div id="diagView">
-    <div class="topbar" style="margin-bottom:2px;">
-      <div class="btn-row">
-        <button class="icon-btn" id="diagHomeBtn">← Home</button>
-        <div class="brand" style="font-size:18px;">📊 Parent Report</div>
-      </div>
-      <div class="btn-row">
-        <button class="icon-btn" id="printWorksheetBtn">🖨️ Print Worksheet</button>
-        <button class="icon-btn primary" id="diagPracticeWrongBtn">🔥 Practice Missed</button>
-      </div>
-    </div>
-
-    <div class="diag-kpi-grid" id="diagKpis"></div>
-
-    <div class="diag-section">
-      <div class="diag-head">
-        <h3>🎯 3-Stage Mastery Path</h3>
-        <span style="font-size:12px;color:var(--muted);">Goal: Solid mastery (Box 3–4) across all stages</span>
-      </div>
-      <div class="diag-list" id="masteryPathList"></div>
-    </div>
-
-    <div class="diag-section">
-      <div class="diag-head">
-        <h3>🔴 Most Missed Cards</h3>
-        <span style="font-size:12px;color:var(--muted);" id="stubbornSummary"></span>
-      </div>
-      <div class="diag-list" id="stubbornList"></div>
-    </div>
-
-    <div class="diag-section">
-      <div class="diag-head">
-        <h3>📚 Unit-by-Unit Mastery (Weakest First)</h3>
-        <div class="row-scroll" id="diagSubjTabs"></div>
-      </div>
-      <div class="diag-list" id="deckHeatmap"></div>
-    </div>
-  </div>
-</div>
-
-<!-- HISTORY MODAL -->
-<div class="modal-backdrop" id="historyModal">
-  <div class="modal">
-    <div class="modal-head">
-      <h2 id="histModalTitle">Recently Practiced</h2>
-      <button class="icon-btn" id="closeHistBtn">Close</button>
-    </div>
-    <input class="search-input" id="histSearch" type="search" placeholder="Filter history..." style="flex:0 0 auto;width:100%;" />
-    <div class="hist-list" id="histList"></div>
-  </div>
-</div>
-
-<!-- BADGES & BACKUP MODAL -->
-<div class="modal-backdrop" id="moreModal">
-  <div class="modal">
-    <div class="modal-head">
-      <h2>🏆 Austin's Badges &amp; Backup</h2>
-      <button class="icon-btn" id="closeMoreBtn">Close</button>
-    </div>
-    <div style="font-size:13px;color:var(--muted);" id="badgesSubtext"></div>
-    <div class="badge-grid" id="badgeGrid" style="overflow-y:auto;max-height:48vh;"></div>
-    <div style="display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap;">
-      <button class="icon-btn" id="exportBtn" style="flex:1;justify-content:center;">⬇ Export Backup (.json)</button>
-      <button class="icon-btn" id="importBtn" style="flex:1;justify-content:center;">⬆ Restore Backup</button>
-      <input type="file" id="importFile" accept="application/json" style="display:none;" />
-    </div>
-  </div>
-</div>
-
-<!-- QUEST CELEBRATION MODAL -->
-<canvas id="confettiCanvas"></canvas>
-<div class="celebrate-backdrop" id="celebrateModal">
-  <div class="celebrate-card">
-    <div style="font-size:48px;line-height:1;">⚽🏆🎉</div>
-    <h2 id="celTitle">Quest Complete!</h2>
-    <div style="font-size:14px;color:var(--muted);" id="celSub"></div>
-    <div class="celebrate-stats">
-      <div class="cel-stat"><div class="v" id="celAcc">100%</div><div class="l">First-Try Acc.</div></div>
-      <div class="cel-stat"><div class="v" id="celStars">+15</div><div class="l">Stars ⭐</div></div>
-      <div class="cel-stat"><div class="v" id="celStreak">1d</div><div class="l">Streak 🔥</div></div>
-    </div>
-    <div id="celNewBadges" style="display:none;background:#fffbeb;border:1px solid #fcd34d;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:750;color:#b45309;"></div>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <button class="act-btn btn-good" id="celAnotherBtn">▶ Play Another 15-Card Quest</button>
-      <button class="act-btn btn-flip" id="celHomeBtn">Back to Home</button>
-    </div>
-  </div>
-</div>
-
-<div id="printSheet" aria-hidden="true"></div>
-<div class="toast" id="toast"></div>
-
-<script src="./meta.js"></script>
-<script src="./diagrams.js"></script>
-<script src="./app.js"></script>
+  </section>
+</main>
+<dialog id="backup" aria-labelledby="backupTitle">
+  <div class="dialog-head"><h2 id="backupTitle"></h2><button id="closeBtn"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <p id="savedText"></p>
+  <div id="summary"></div>
+  <button id="exportBtn"></button><button id="importBtn"></button>
+  <input type="file" accept=".json,application/json" id="importFile" hidden>
+  <p id="importNotice" role="status"></p>
+</dialog>
 </body>
 </html>

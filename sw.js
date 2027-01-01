@@ -1,19 +1,8 @@
-const CACHE_NAME = 'austin-fc-pwa-v15.1';
+const CACHE_NAME = 'austin-fc-pwa-v16';
 const ASSETS = [
-  './',
-  './index.html',
-  './styles.css',
-  './meta.js',
-  './diagrams.js',
-  './app.js',
-  './manifest.json',
-  './apple-touch-icon.png',
-  './icon-512.png',
-  './data/english.json',
-  './data/chinese.json',
-  './data/math.json',
-  './data/science.json',
-  './data/ss.json'
+  './', './index.html', './styles.css', './review.js', './app.js',
+  './manifest.json', './apple-touch-icon.png', './icon-512.png',
+  './data/words-en.json', './data/words-zh.json'
 ];
 
 self.addEventListener('install', event => {

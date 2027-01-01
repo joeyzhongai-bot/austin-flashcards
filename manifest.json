@@ -1,11 +1,11 @@
 {
   "name": "Austin Flashcards",
   "short_name": "Flashcards",
-  "description": "Grade 1\u20132 Complete 5-Subject Flashcards for iPad (Words, Concepts & Traps)",
+  "description": "Grade 2, Semester 1 · English and Chinese vocabulary",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f6f8fc",
-  "theme_color": "#f6f8fc",
+  "background_color": "#f4f6fa",
+  "theme_color": "#f4f6fa",
   "orientation": "any",
   "icons": [
     {

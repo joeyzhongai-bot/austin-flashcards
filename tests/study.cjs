@@ -52,302 +52,239 @@ function localAsset(route) {
   return route.fulfill({ path: path.join(root, url.pathname === '/' ? 'index.html' : url.pathname) });
 }
 
-async function checkOffline(browser) {
-  const ctx = await browser.newContext();
-  await ctx.route('**/*', localAsset);
-  const page = await ctx.newPage();
-  page.setDefaultTimeout(8000);
+const Review = require('../review.js');
+const en = require('../data/words-en.json');
+const zh = require('../data/words-zh.json');
+const key = 'austin_g2s1_words_v1';
+
+function checkWords() {
+  for (const list of [en,zh]) {
+    assert.equal(new Set(list.map(c => c.front.toLowerCase())).size, list.length);
+    assert.equal(new Set(list.map(c => c.id)).size, list.length);
+    for (const c of list) {
+      assert(c.front.trim() && c.back.trim() && c.group);
+      if (cards.has(c.id)) {
+        assert.equal(cards.get(c.id).type, 'word');
+        assert.equal(cards.get(c.id).front.toLowerCase(), c.front);
+      }
+      if (list === en) {
+        assert.doesNotMatch(JSON.stringify(c), /\p{Script=Han}/u);
+        assert.doesNotMatch(c.front, /\s(?:vs\.?|\/|→|&)\s|^([a-z]|and|the|is|go|cat|dog)$/i);
+      } else {
+        assert(c.reading && /^\p{Script=Han}+$/u.test(c.front));
+        if (c.target) assert(c.front.includes(c.target) && c.contrast.includes(c.target));
+      }
+    }
+  }
+  // Final Assessment Scope pp. 2–6. "digit clock" is spelled "digital clock".
+  const final = {
+    English: 'crutch|track|deal with|approach|proud|practice|figure out|series|earn|rare|communicate|selfless|success|relay|motion|potential',
+    Math: "equal shares|halves|thirds|fourths|quarters|cent|dollar|coin|penny|nickel|dime|quarter|value|afford|pay|bill|change|price|cost|worth|clock|analog clock|digital clock|hour|minute|hands of a clock|o'clock|half an hour|one and a half hours|one quarter hour|minutes past|minutes to|elapsed time|start time|end time|duration|last|equivalent time|digit|2-digit number|3-digit number|place|place value|tens|ones|hundreds|place-value blocks|place-value chart|standard form|word form|expanded form|place-value patterns|increase|decrease|compare|less than|greater than|equal to",
+    Science: 'design process|engineer|environment|technology|food chain|adaptation|resources|earthquake|volcano|flood|weathering|erosion|drought|natural resources|product',
+    'Social Studies': 'advertisement|consumer|goods|logo|need|producer|service|slogan|want'
+  };
+  const count = Object.values(final).flatMap(s => s.split('|')).length;
+  for (const [subject, terms] of Object.entries(final)) {
+    for (const word of terms.split('|')) {
+      assert(en.slice(0,count).some(c => c.group.startsWith(subject) && c.front === word),word);
+    }
+  }
+  const chinese = new Map(zh.map(c => [c.front,c]));
+  const main = decks[1].filter(c => /二年级上 · (写字表|识字表|词语表)/.test(c.deck));
+  assert.equal(main.length, 250 + 448 - 114 + 239);
+  main.forEach(c => assert.equal(chinese.get(c.front)?.id, c.id, c.front));
+  for (const f of '朝取撞怨软呜慈祥量跌摔擦咱推驶坚硬狼猩鹤蛇鸽蚕蚯蚓骆驼狮') assert(chinese.get(f)?.readList);
+  assert.equal(zh.filter(c => c.readList).length, 476);
+  for (const ch of '教没种得行场转都好干分更号当斗觉铺盛似朝为了曲数答哪漂扎见') {
+    assert(zh.filter(c => c.target === ch).length >= 2, ch);
+  }
+  for (const [word, pinyin] of [['寒号鸟','hán háo niǎo'],['铜号','tóng hào'],['扎风筝','zā fēng zheng'],['称赞','chēng zàn'],['着火','zháo huǒ']]) {
+    assert.equal(chinese.get(word).reading, pinyin);
+  }
+  console.log('PASS', count, 'final terms, Chinese reading, writing, words and contrasts');
+}
+
+function checkQueue() {
+  const all = {en,zh};
+  for (const lang of ['en','zh']) {
+    const cards = all[lang];
+    let state = Review.open(all, null);
+    let seen = new Set();
+    for (let i=0; i<cards.length*2; i++) {
+      seen.add(state[lang].current);
+      Review.mark(state[lang],cards,'again');
+      if (i%147===0) state=Review.open(all,structuredClone(state));
+    }
+    assert.equal(seen.size,cards.length);
+    const deck=state[lang];
+    assert.equal(Review.count(deck,cards).again,cards.length);
+    const removed=new Set();
+    while (deck.current) {
+      assert(!removed.has(deck.current));
+      removed.add(deck.current);
+      Review.mark(deck,cards,'known');
+    }
+    assert.equal(removed.size,cards.length);
+    assert.equal(Review.open(all,structuredClone(state))[lang].current,null);
+    Review.undo(deck);
+    assert.equal(Review.count(deck,cards).again,1);
+    const last=deck.current;
+    Review.mark(deck,cards,'again');
+    assert.equal(deck.current,last);
+    Review.mark(deck,cards,'known');
+    assert.equal(deck.current,null);
+    const updated=Review.open({...all,[lang]:[...cards,{id:'new-item'}]},state);
+    assert.equal(updated[lang].current,'new-item');
+  }
+  console.log('PASS complete rounds, no starvation, restart, final card, undo and deck updates');
+}
+
+async function checkStudy(browser) {
+  const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+  await ctx.route('**/*',localAsset);
+  const page=await ctx.newPage();
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.setDefaultTimeout(5000);
+  const tap = id => page.locator('#'+id).tap();
+  const visible = id => page.locator('#'+id).isVisible();
+  const read = () => page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+  const term = () => page.textContent('#term');
+  const reload = async () => {await page.reload();await page.locator('#flipBtn').waitFor();};
+  const client=await ctx.newCDPSession(page);
+  async function swipe(dx,dy=0) {
+    const r=await page.locator('#flipBtn').boundingBox();
+    for (let i=0;i<=5;i++) await client.send('Input.dispatchTouchEvent',{
+      type: i===0 ? 'touchStart' : i===5 ? 'touchEnd' : 'touchMove',
+      touchPoints:i===5?[]:[{x:r.x+r.width/2+dx*(i-2)/4, y:r.y+r.height/2+dy*(i-2)/4}]
+    });
+  }
   await page.goto(origin);
-  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
-  await ctx.unroute('**/*');
-  await ctx.setOffline(true);
-  await page.reload();
-  await page.locator('.subj-card').first().click();
-  await page.locator('#goodBtn').click();
-  await page.goto(origin + 'index.html?offline=1');
-  await page.locator('.subj-card').first().click();
-  await page.locator('#cardWrap').waitFor();
-  assert.equal(await page.locator('#cntGood').textContent(), '1');
-  await page.locator('#homeBtn').click();
-  await page.locator('#openDiagBtn').click();
-  await page.locator('#masteryPathList .stage-pill').first().waitFor();
+  assert.equal(await term(),en[0].front);
+  const hint=await page.locator('#hint').boundingBox();
+  await page.touchscreen.tap(hint.x+30,hint.y+11);
+  assert(await visible('answer'));
+  await tap('flipBtn');
+  assert(!await visible('answer'));
+  await tap('speakBtn');
+  assert(!await visible('answer'));
+  await tap('flipBtn');await reload();
+  assert(await visible('answer'));
+  await swipe(0,-125);
+  assert.equal((await read()).en.turn,0);
+  await swipe(140);
+  assert.match(await page.textContent('#mastered'),/Mastered 1 /);
+  assert.equal(await term(),en[1].front);
+  assert(!await visible('answer'));
+  await tap('undoBtn');
+  assert.equal(await term(),en[0].front);
+  assert(await visible('answer'));
+  await swipe(-150);
+  assert.equal(await term(),en[1].front);
+  assert.equal((await read()).en.marks[en[0].id].result,'again');
+  await page.tap('[data-lang=zh]');
+  assert.equal(await term(),zh[0].front);
+  await tap('goodBtn');
+  await tap('flipBtn');
+  const paused=await read();
+  await reload();
+  assert.deepEqual(await read(),paused);
+  assert(await visible('answer'));
+  assert.equal(await term(),zh[1].front);
+  await page.tap('[data-lang=en]');
+  assert.equal(await term(),en[1].front);
+  for (let i=0;i<4;i++) await tap('goodBtn');
+  assert.equal(await term(),en[0].front);
+  await tap('goodBtn');
+  assert.equal(await term(),en[5].front);
+  await reload();
+  assert.equal(await term(),en[5].front);
+  const before=await read();
+  await tap('moreBtn');
+  await page.keyboard.press('ArrowRight');
+  assert.deepEqual(await read(),before);
+  const [dl]=await Promise.all([page.waitForEvent('download'),tap('exportBtn')]);
+  const data=fs.readFileSync(await dl.path());
+  assert.deepEqual(JSON.parse(data),before);
+  await page.evaluate(()=>localStorage.clear());
+  await reload();
+  await tap('moreBtn');
+  const restore = buffer => page.locator('#importFile').setInputFiles({name:'test.json',mimeType:'application/json',buffer});
+  await restore(Buffer.from('{"version":1,"lang":"en"}'));
+  await page.waitForFunction(()=>document.querySelector('#importNotice').textContent);
+  assert.equal((await read()).en.turn,0);
+  page.once('dialog', d=>d.accept());
+  await restore(data);
+  await page.locator('#backup').waitFor({state:'hidden'});
+  assert.deepEqual(await read(),before);
+  await page.evaluate(([enId,zhId,pos])=>{
+    localStorage.clear();
+    localStorage.setItem('austin_fc_progress_v1',JSON.stringify({[enId]:'good',[zhId]:'again','FC-MV-002':'good'}));
+    localStorage.setItem('austin_fc_bookmarks_v1',JSON.stringify({slices:{a:{ts:200,cardId:pos}}}));
+  },[en[0].id,zh[1].id,zh[4].id]);
+  await reload();
+  assert.equal(await term(),zh[4].front);
+  assert.equal((await read()).zh.marks[zh[1].id].result,'again');
+  assert.equal((await read()).en.marks[en[0].id].result,'known');
+  assert(!Object.hasOwn((await read()).en.marks,'FC-MV-002'));
+  assert(await page.evaluate(()=>!!localStorage.getItem('austin_fc_progress_v1')));
+  await page.evaluate(()=>{Storage.prototype.setItem=()=>{throw Error('quota');};});
+  await tap('goodBtn');
+  assert(await visible('notice'));
+  assert.deepEqual(errors,[]);
   await ctx.close();
-  console.log('PASS offline startup, offline progress and five-deck report');
+  console.log('PASS touch in both directions, vertical scroll, persistence, backup, migration and storage errors');
 }
 
-async function checkDecks(page) {
-  for (const [i, deck] of decks.entries()) {
-    await page.locator('.subj-card').nth(i).click();
-    await page.locator('#cardWrap').waitFor();
-    await page.evaluate(list => {
-      const el = id => document.getElementById(id);
-      const meta = window.SUBJECT_META[list[0].subject];
-      for (const c of list) {
-        if (el('frontText').textContent !== c.front.trim() || !el('backText').textContent.trim()) {
-          throw Error('Missing or misplaced card ' + c.id);
-        }
-        const items = [...el('backRich').querySelectorAll('.prac-item')];
-        if (c.practice && (!items.length || items.some(item =>
-          !item.querySelector('.prac-toggle') || !item.querySelector('.prac-a:not(.open)')))) {
-          throw Error('Missing or exposed practice answer ' + c.id);
-        }
-        el('nextBtn').click();
-      }
-      const zh = list[0].subject === 'Chinese';
-      const clues = zh ? ['zhDictDeck','zhDictChunk','zhDictPinyin','zhDictClue'] : ['spellDeckBadge','spellHint'];
-      el(zh ? 'tabZhDict' : 'tabSpell').click();
-      const n = Number(el('posLabel').textContent.split('/')[1]);
-      const seen = new Set();
-      for (let j = 0; j < n; j++) {
-        const bm = JSON.parse(localStorage.getItem('austin_fc_bookmarks_v1'));
-        const subj = list[0].subject;
-        const key = [subj, bm.lastView[subj].mode, 'ALL', 'ALL', 'all'].join('::');
-        const id = bm.slices[key].cardId;
-        const word = list[meta.ids.indexOf(id)].front.trim();
-        const prompt = clues.map(k => el(k).textContent).join(' ');
-        const exposed = zh ? [...word].some(ch => prompt.includes(ch)) :
-          new RegExp('\\b' + word + '\\b', 'i').test(prompt);
-        if (exposed || seen.has(id)) throw Error('Exposed or repeated dictation card ' + id);
-        seen.add(id);
-        el('nextBtn').click();
-      }
-      if (!seen.size) throw Error('No dictation cards');
-    }, deck);
-    await page.locator('#homeBtn').click();
-  }
-  console.log('PASS full deck rendering, hidden answers and dictation prompts');
-}
-
-async function checkSchoolSets(page) {
-  const select = async (name, size, first) => {
-    await page.locator('#deckSelect').selectOption(name);
-    assert.equal(await page.textContent('#posLabel'), '1 / ' + size);
-    if (first) assert.equal(await page.textContent('#frontText'), first);
-  };
-  for (const [index, size] of [[0,32],[1,448],[2,40],[3,54],[4,27]]) {
-    await page.locator('.subj-card').nth(index).click();
-    await page.locator('#toggleFilterBtn').click();
-    if (index === 1) {
-      await select('二年级上 · 词语表', 239, '妈妈');
-      await select('二年级上 · 写字表', 250, '两');
-      await select('二年级上 · 课文精读', 19, '《小蝌蚪找妈妈》');
-      await select('二年级上 · 指定背诵', 13);
-      await select('二年级上 · 识字表', size, '蝌');
-      for (let i = 0; i < 6; i++) await page.click('#nextBtn');
-      assert.equal(await page.textContent('#frontText'), '活');
-      assert.equal(await page.textContent('#frontDeck'), '二年级上 · 识字表');
-      await page.click('#goodBtn');
-      await page.click('#undoBtn');
-      assert.equal(await page.inputValue('#deckSelect'), '二年级上 · 识字表');
-      assert.equal(await page.textContent('#frontText'), '活');
-    } else {
-      if (!index) await select('G2 · Reading selections', 8);
-      await select('G2 · Key vocabulary', size, index === 0 ? 'munch' : '');
-    }
-    await page.click('#homeBtn');
-    if (index === 1) {
-      await page.reload();
-      await page.locator('.subj-card').nth(index).click();
-      await page.locator('#cardWrap').waitFor();
-      assert.equal(await page.textContent('#posLabel'), '7 / 448');
-      assert.equal(await page.textContent('#frontText'), '活');
-      await page.click('#homeBtn');
-    }
-  }
-  console.log('PASS school vocabulary, overlapping reading and writing sets, undo and resume');
-}
-
-async function check(page) {
-  const click = id => page.locator('#' + id).click();
-  const text = id => page.locator('#' + id).textContent();
-  const read = key => page.evaluate(k => JSON.parse(localStorage.getItem('austin_fc_' + k)), key);
-  const seed = async (key, value) => page.evaluate(([k,v]) =>
-    localStorage.setItem('austin_fc_' + k, JSON.stringify(v)), [key,value]);
-  const home = () => click('homeBtn');
-  const open = async i => {
-    await page.locator('.subj-card').nth(i).click();
-    await page.locator('#cardWrap').waitFor();
-  };
-  const block = async i => {
-    await click('planStep' + i);
-    await page.locator('#studyView').waitFor();
-  };
-  const saved = async kind => (await read('active_quest_v1')).find(q => q.kind === kind);
-  const stats = () => read('stats_v2');
-  const client = await page.context().newCDPSession(page);
-  const swipe = async dx => {
-    const r = await page.locator('#cardWrap').boundingBox();
-    for (let i = 0; i <= 5; i++) {
-      await client.send('Input.dispatchTouchEvent', {
-        type: i === 0 ? 'touchStart' : i === 5 ? 'touchEnd' : 'touchMove',
-        touchPoints: i === 5 ? [] : [{x: r.x + r.width / 2 + dx * (i - 2) / 4, y: r.y + r.height / 2}]
+async function checkLayout(browser) {
+  const p=await browser.newPage({isMobile:true,hasTouch:true,serviceWorkers:'block'});
+  await p.route('**/*',localAsset);await p.goto(origin);
+  for (const [width,height] of [[320,568],[390,844],[568,320],[844,390],[820,1180],[1180,820],[1280,800]]) {
+    await p.setViewportSize({width,height});
+    for (const lang of ['en','zh']) {
+      await p.tap('[data-lang='+lang+']');
+      const result=await p.evaluate(()=>{
+        const rect=sel=>document.querySelector(sel).getBoundingClientRect();
+        const a=rect('#againBtn'), b=rect('#goodBtn'), t=rect('#term'), f=rect('#flipBtn');
+        return document.body.scrollWidth<=innerWidth && document.body.scrollHeight<=innerHeight+1 &&
+          a.height>=44 && b.height>=44 && a.right < b.left && b.bottom<=innerHeight && a.top===b.top &&
+          t.bottom<=f.bottom+1 && t.top>=f.top-1 && rect('#card').bottom<a.top &&
+          [...document.querySelectorAll('button')].every(btn=>!btn.offsetHeight || btn.offsetHeight>=44);
       });
+      assert(result,lang+' '+width+'x'+height);
     }
-  };
-
-  const meta = await page.evaluate(() => window.SUBJECT_META);
-  assert.equal(cards.size, decks.flat().length);
-  for (const [i, deck] of decks.entries()) {
-    assert.deepEqual(deck.map(c => c.id), meta[deck[0].subject].ids);
-    assert(deck.every(c => c.front.trim() && c.back.trim()));
-    if (i !== 1) assert(!/\p{Script=Han}/u.test(JSON.stringify(deck)));
-    await open(i);
-    await swipe(160);
-    assert.equal(await text('cntGood'), '1');
-    assert.equal(await text('gradeFeedback'), '✓ +1');
-    await click('prevBtn');
-    await swipe(160);
-    assert.equal(await text('cntGood'), '1');
-    assert.equal((await read('srs_v2'))[deck[0].id].box, 1);
-    await click('prevBtn');
-    await swipe(-160);
-    assert.equal(await text('cntGood'), '0');
-    await click('undoBtn');
-    assert.equal(await text('cntGood'), '1');
-    assert.equal((await stats()).todayCount, (i + 1) * 2);
-    await home();
   }
-  console.log('PASS five decks, swipe, review intervals and undo');
-
-  await open(0);
-  await click('frontStarBtn');
-  await click('nextBtn');
-  await click('frontStarBtn');
-  await click('toggleFilterBtn');
-  await page.locator('.stab[data-status="starred"]').click();
-  await swipe(160);
-  assert.equal(await text('posLabel'), '2 / 2');
-  await swipe(-160);
-  await home();
-  await click('duePill');
-  await page.locator('#cardWrap').waitFor();
-  assert.equal(await text('posLabel'), '1 / 1');
-  await click('goodBtn');
-  await click('celHomeBtn');
-  assert.equal((await stats()).todayBlocks.plan4, undefined);
-  console.log('PASS Starred and Due only');
-
-  await block(3);
-  await page.keyboard.press('n');
-  assert.equal(await text('posLabel'), '1 / 12');
-  const first = await text('frontText');
-  await click('againBtn');
-  const second = await text('frontText');
-  await home();
-  await block(2);
-  await click('zhDictRevealBtn');
-  await click('zhDictRightBtn');
-  const pinyin = await text('zhDictPinyin');
-  await home();
-  await page.reload();
-  assert.match(await text('planChk3'), /2\/12/);
-  assert.match(await text('planChk2'), /2\/15/);
-  await block(2);
-  assert.equal(await text('zhDictPinyin'), pinyin);
-  await home();
-  await block(3);
-  assert.equal(await text('frontText'), second);
-  await click('undoBtn');
-  assert.equal(await text('frontText'), first);
-  await click('againBtn');
-  await click('againBtn');
-  for (let i = 0; i < 10; i++) await click('goodBtn');
-  assert.equal(await text('frontText'), first);
-  await click('goodBtn');
-  assert.equal(await text('frontText'), second);
-  await click('undoBtn');
-  assert.equal(await text('frontText'), first);
-  await click('goodBtn');
-  await home();
-  await page.reload();
-  await block(3);
-  assert.equal(await text('frontText'), second);
-  await click('goodBtn');
-  assert.equal(await text('celAcc'), '83%');
-  assert.equal(await text('celStars'), '+17');
-  await click('celHomeBtn');
-  assert.equal((await stats()).todayBlocks.plan3, true);
-  console.log('PASS independent bookmarks, retry order, undo and accurate scoring');
-
-  await block(1);
-  const words = (await saved('plan1')).cardIds.map(id => cards.get(id).front);
-  for (let i = 0; i < words.length; i++) {
-    await page.locator('#spellInput').fill(words[i]);
-    await click('spellCheckBtn');
-    if (i < words.length - 1) await click('spellNextBtn');
-  }
-  assert.equal((await stats()).todayBlocks.plan1, true);
-  assert(!await saved('plan1'));
-  await page.reload();
-  assert.equal(await text('planChk1'), '✓ Done');
-  await block(4);
-  await click('tabQuiz');
-  await page.locator('.quiz-opt').first().click();
-  await click('tabFlash');
-  const q = await saved('plan4');
-  assert.equal(q.pos, 1);
-  assert.equal(q.firstTryRight + q.firstTryWrong, 1);
-  await home();
-  console.log('PASS final spelling answer saved before Next, switching modes never regrades');
-
-  const snapshot = await stats();
-  snapshot.todaySeconds = 480;
-  snapshot.todayBlocks = {plan1:true, plan2:true, plan3:true, plan4:true};
-  await seed('stats_v2', snapshot);
-  await page.reload();
-  assert.equal(await text('dailyGoalPct'), '20%');
-  assert(!/Complete/.test(await text('questHeroTitle')));
-  const before = await read('active_quest_v1');
-  await click('openMoreBtn');
-  const [download] = await Promise.all([page.waitForEvent('download'), click('exportBtn')]);
-  const backup = fs.readFileSync(await download.path());
-  assert.deepEqual(JSON.parse(backup).savedQuests, before);
-  await page.evaluate(() => localStorage.clear());
-  await page.reload();
-  await click('openMoreBtn');
-  await page.locator('#importFile').setInputFiles({name:'test.json', mimeType:'application/json', buffer:backup});
-  await page.waitForFunction(() => document.getElementById('toast').textContent.includes('merged'));
-  await page.reload();
-  assert(await saved('plan2'));
-  assert(await saved('plan4'));
-  assert.equal(await text('dailyGoalPct'), '20%');
-  console.log('PASS 40-minute goal, export and restore');
-
-  await page.clock.install();
-  await page.clock.setFixedTime(new Date(Date.now() + 86400000));
-  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
-  assert.equal((await stats()).todaySeconds, 0);
-  assert.deepEqual((await stats()).todayBlocks, {});
-  await open(1);
-  await click('goodBtn');
-  assert.equal((await read('srs_v2'))[decks[1][0].id].box, 2);
-  await page.evaluate(() => { Storage.prototype.setItem = () => { throw Error('Simulated quota'); }; });
-  await click('goodBtn');
-  assert(await page.locator('#saveWarning').isVisible());
-  console.log('PASS midnight rollover, due review and save failure warning');
+  await p.close();
+  console.log('PASS seven phone, tablet and desktop layouts');
 }
 
-(async () => {
-  checkContent();
-  const browser = await chromium.launch(process.env.CHROME_PATH
+async function checkOffline(browser) {
+  const ctx=await browser.newContext();
+  await ctx.route('**/*',localAsset);
+  const p=await ctx.newPage();
+  p.setDefaultTimeout(8000);
+  await p.goto(origin);
+  await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  await p.click('[data-lang=zh]');
+  await p.click('#againBtn');
+  await ctx.unroute('**/*');await ctx.setOffline(true);
+  await p.goto(origin+'index.html?offline=1');
+  assert.equal(await p.textContent('#term'),zh[1].front);
+  await p.click('[data-lang=en]');
+  await p.click('#goodBtn');
+  await p.reload();
+  assert.equal(await p.textContent('#term'),en[1].front);
+  await ctx.close();
+  console.log('PASS offline relaunch and progress in both decks');
+}
+
+(async()=>{
+  checkContent();checkWords();checkQueue();
+  const browser=await chromium.launch(process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   try {
-    const page = await browser.newPage({ viewport:{width:820,height:1180}, isMobile:true, hasTouch:true, serviceWorkers:'block' });
-    const errors = [];
-    page.on('pageerror', err => errors.push(err.message));
-    page.setDefaultTimeout(5000);
-    await page.route('**/*', localAsset);
-    await page.goto(origin);
-    await checkDecks(page);
-    await page.evaluate(() => localStorage.clear());
-    await page.reload();
-    await checkSchoolSets(page);
-    await page.evaluate(() => localStorage.clear());
-    await page.reload();
-    await check(page);
-    assert.deepEqual(errors, []);
+    await checkStudy(browser);
+    await checkLayout(browser);
     await checkOffline(browser);
-  } finally {
-    await browser.close();
-  }
-})().catch(err => {console.error(err); process.exitCode = 1;});
+  } finally {await browser.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});
