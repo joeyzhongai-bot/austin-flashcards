@@ -23,17 +23,57 @@ const Review = (() => {
     return review;
   }
 
-  function startLoop(deck, cards) {
-    if (deck.current || (deck.loop && deck.loop.index < deck.loop.size)) return;
-    const { again, left } = count(deck, cards);
-    // A review cannot begin until every word in this language has a mark.
-    if (!again || left !== again) return;
+  function beginRound(deck, cards, again) {
+    const prior = deck.loop;
     deck.loop = {
-      initial: deck.loop?.initial || again, round: (deck.loop?.round || 0) + 1,
-      size: again, index: 0, resume: null, resumeBack: false
+      ...prior, initial: prior?.initial || again, round: (prior?.round || 0) + 1,
+      size: again, index: 0, resume: prior?.resume ?? null, resumeBack: prior?.resumeBack ?? false
     };
     deck.current = choose(deck, cards);
     deck.back = false;
+  }
+
+  // The ordinary Continue button starts a review only after the whole first
+  // pass, or advances an explicitly opened review at a round boundary.
+  function startLoop(deck, cards) {
+    if (deck.current || (deck.loop && deck.loop.index < deck.loop.size)) return;
+    const { again, left } = count(deck, cards);
+    if (!again || (!deck.loop?.manual && left !== again)) return;
+    if (deck.pausedLoop) return resumeReview(deck);
+    beginRound(deck, cards, again);
+  }
+
+  // A paused round stores the review card. While it is active the bookmark
+  // points the other way, to the untouched card in the first pass.
+  function resumeReview(deck) {
+    const { resume, resumeBack, ...round } = deck.pausedLoop;
+    deck.loop = { ...round, resume: deck.current, resumeBack: deck.back, manual: !!deck.current };
+    deck.current = resume;
+    deck.back = resumeBack;
+    delete deck.pausedLoop;
+  }
+
+  function startSaved(deck, cards) {
+    if (deck.loop || !deck.current || deck.marks[deck.current]) return;
+    const { again } = count(deck, cards);
+    if (!again) return;
+    if (deck.pausedLoop) return resumeReview(deck);
+    deck.loop = { manual: true, resume: deck.current, resumeBack: deck.back };
+    beginRound(deck, cards, again);
+  }
+
+  function leaveReview(deck, cards) {
+    if (!deck.loop?.manual) return;
+    const { resume, resumeBack } = deck.loop;
+    const { again } = count(deck, cards);
+    if (again) {
+      // Bookmark the next round too, but don't show it until requested.
+      if (!deck.current) beginRound(deck, cards, again);
+      deck.pausedLoop = { ...deck.loop, resume: deck.current, resumeBack: deck.back };
+    }
+    delete deck.loop;
+    deck.current = resume;
+    deck.back = resumeBack;
   }
 
   function firstMisses(deck, cards) {
@@ -50,9 +90,10 @@ const Review = (() => {
 
   function canUndo(deck) {
     if (deck.beforeRestart) return true;
-    // A swipe made in the main deck cannot be undone from inside review.
+    // Undo stays in the current view, even after a round trip to review.
     const last = deck.history.at(-1);
-    return !!last && (!deck.loop || (!!last.loop && (deck.loop.round > 1 || deck.loop.index > 0)));
+    if (!last || !!last.loop !== !!deck.loop) return false;
+    return !deck.loop || (deck.loop.round > 1 || deck.loop.index > 0);
   }
 
   function mark(deck, cards, result) {
@@ -63,7 +104,18 @@ const Review = (() => {
     // selection even after the active review queue gets smaller.
     if (loop ? previous?.result !== 'again' : previous) return;
     delete deck.beforeRestart;
-    deck.history.push({ id, previous, back: deck.back, loop: loop || null });
+    const entry = { id, previous, back: deck.back, loop: loop || null };
+    if (deck.pausedLoop) {
+      entry.pausedLoop = deck.pausedLoop;
+      if (result === 'again') {
+        const paused = deck.pausedLoop;
+        // New misses go to the end of the queue. If a card there was
+        // already deferred, respect the round break before showing it.
+        const deferred = count(deck, cards).again > paused.size - paused.index;
+        deck.pausedLoop = { ...paused, initial: paused.initial + 1, size: paused.size + (deferred ? 0 : 1) };
+      }
+    }
+    deck.history.push(entry);
     if (deck.history.length > 30) deck.history.shift();
     deck.turn++;
     deck.marks[id] = { result, due: deck.turn + orderOffset };
@@ -80,14 +132,18 @@ const Review = (() => {
     if (deck.beforeRestart) {
       const previous = deck.beforeRestart;
       delete deck.beforeRestart;
-      for (const field of [...Object.keys(empty()), 'loop']) {
+      for (const field of [...Object.keys(empty()), 'loop', 'pausedLoop']) {
         if (Object.hasOwn(previous, field)) deck[field] = previous[field];
       }
       return;
     }
     const last = deck.history.pop();
-    if (last.loop) deck.loop = last.loop;
-    else delete deck.loop;
+    if (last.pausedLoop) deck.pausedLoop = last.pausedLoop;
+    else delete deck.pausedLoop;
+    if (last.loop) {
+      // The first-pass card may have been flipped since the last review grade.
+      deck.loop = { ...last.loop, resume: deck.loop.resume, resumeBack: deck.loop.resumeBack };
+    } else delete deck.loop;
     if (last.previous) deck.marks[last.id] = last.previous;
     else delete deck.marks[last.id];
     deck.turn--;
@@ -113,6 +169,7 @@ const Review = (() => {
       [loop.initial, loop.round, loop.size, loop.index].every(Number.isSafeInteger) &&
       loop.round > 0 && loop.initial >= loop.size && loop.size > 0 &&
       loop.index >= 0 && loop.index <= loop.size &&
+      (loop.manual === undefined || typeof loop.manual === 'boolean') &&
       (loop.resume === null || typeof loop.resume === 'string') && typeof loop.resumeBack === 'boolean');
   }
 
@@ -140,15 +197,17 @@ const Review = (() => {
       // v18 allowed entering Review missed early. Restore the unseen
       // bookmark and roll back only identifiable early retries. The saved
       // history contains up to 30 actions, so never infer a miss from age.
-      if (deck.loop) {
+      if (deck.loop && !deck.loop.manual) {
         deck.current = deck.loop.resume;
         deck.back = deck.loop.resumeBack;
         delete deck.loop;
       }
-      delete deck.pausedLoop;
+      if (!deck.pausedLoop?.manual) delete deck.pausedLoop;
       for (let i = deck.history.length - 1; i >= 0; i--) {
         const h = deck.history[i];
-        delete h.pausedLoop;
+        // v20 marks intentional practice. Do not roll it back on reload.
+        if (h.loop?.manual) continue;
+        if (!h.pausedLoop?.manual) delete h.pausedLoop;
         if (!h.previous && !h.loop) continue;
         const mark = deck.marks[h.id];
         if (h.previous?.result === 'again' && mark && !mark.firstMiss) {
@@ -168,12 +227,23 @@ const Review = (() => {
         const mark = deck.marks[h.id];
         if (h.previous?.result === 'again' && mark?.result === 'known') mark.firstMiss = true;
       }
-      if (deck.pausedLoop) {
+      if (deck.pausedLoop && !deck.pausedLoop.manual) {
         deck.current = deck.pausedLoop.resume;
         deck.back = deck.pausedLoop.resumeBack;
         deck.loop = { ...deck.pausedLoop, resume: null, resumeBack: false };
         delete deck.pausedLoop;
       }
+    }
+    if (deck.pausedLoop && (!ids.has(deck.pausedLoop.resume) ||
+        deck.marks[deck.pausedLoop.resume]?.result !== 'again')) delete deck.pausedLoop;
+    if (deck.loop?.manual && (!ids.has(deck.loop.resume) || deck.marks[deck.loop.resume])) {
+      if (unfinished) {
+        deck.loop.resume = cards.find(c => !deck.marks[c.id]).id;
+      } else {
+        deck.loop.manual = false;
+        deck.loop.resume = null;
+      }
+      deck.loop.resumeBack = false;
     }
     if (deck.loop) {
       const { again } = count(deck, cards);
@@ -183,7 +253,7 @@ const Review = (() => {
         deck.back = false;
         return;
       }
-      if (again > size || again < size - index || !ids.has(deck.current) ||
+      if (again > deck.loop.initial || again < size - index || !ids.has(deck.current) ||
           deck.marks[deck.current]?.result !== 'again') {
         delete deck.loop;
         deck.current = null;
@@ -231,6 +301,6 @@ const Review = (() => {
     }
     return state;
   }
-  return { mark, undo, count, open, startLoop, firstMisses, canUndo, restarted };
+  return { mark, undo, count, open, startLoop, startSaved, leaveReview, firstMisses, canUndo, restarted };
 })();
 if (typeof module !== 'undefined') module.exports = Review;

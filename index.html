@@ -41,7 +41,7 @@
     </nav>
     <div class="counts">
       <span id="mastered" role="status"></span>
-      <span id="left" role="status"></span>
+      <button type="button" id="left" disabled></button>
     </div>
     <div class="track"><div id="fill"></div></div>
     <div id="notice" role="alert" hidden></div>
@@ -78,6 +78,15 @@
     </div>
   </section>
 </main>
+<dialog id="reviewDialog" aria-labelledby="reviewTitle" aria-describedby="reviewNote">
+  <div class="dialog-head">
+    <h2 id="reviewTitle"></h2>
+    <button id="closeReview"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <p id="reviewNote"></p>
+  <ul id="pendingWords"></ul>
+  <button id="startReview"></button>
+</dialog>
 <dialog id="backup" aria-labelledby="backupTitle">
   <div class="dialog-head"><h2 id="backupTitle"></h2><button id="closeBtn"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
   <p id="savedText"></p>

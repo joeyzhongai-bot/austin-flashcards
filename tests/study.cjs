@@ -280,6 +280,74 @@ function checkReviewLoop() {
   console.log('PASS locked first pass, explicit review rounds 10 → 4 → 1 → 1 → 0, original list, undo and reopen');
 }
 
+function checkManualReview() {
+  for (const lang of ['en','zh']) {
+    const cards=({en,zh})[lang].slice(0,6);
+    const lists={en,zh,[lang]:cards};
+    const state=Review.open(lists,null);
+    const d=state[lang];
+    const reload=()=>assert.deepEqual(Review.open(lists,structuredClone(state)),state);
+    Review.startSaved(d,cards);
+    assert(!d.loop);
+    for(let i=0;i<3;i++) Review.mark(d,cards,'again');
+    d.back=true;
+    Review.startSaved(d,cards);
+    assert(!Review.canUndo(d));
+    assert.equal(d.current,cards[0].id);
+    Review.mark(d,cards,'known');
+    Review.mark(d,cards,'again');
+    d.back=true;
+    reload();
+    Review.leaveReview(d,cards);
+    assert.equal(d.current,cards[3].id);
+    assert(d.back);
+    reload();
+    const saved=structuredClone(d);
+    const restarted=Review.restarted(d,cards);
+    Review.undo(restarted);
+    assert.deepEqual(restarted,saved);
+    Review.mark(d,cards,'again');
+    assert.equal(Review.count(d,cards).again,3);
+    const enlarged=structuredClone(d);
+    Review.startSaved(enlarged,cards);
+    assert.equal(enlarged.current,cards[2].id);
+    assert(enlarged.back);
+    Review.mark(enlarged,cards,'known');
+    assert(!enlarged.current);
+    Review.startLoop(enlarged,cards);
+    assert.equal(enlarged.current,cards[1].id);
+    Review.mark(enlarged,cards,'known');
+    assert.equal(enlarged.current,cards[3].id);
+    Review.leaveReview(enlarged,cards);
+    assert.equal(enlarged.current,cards[4].id);
+    Review.undo(d);
+    assert.deepEqual(d,saved);
+    Review.mark(d,cards,'known');
+    Review.startSaved(d,cards);
+    assert.equal(d.current,cards[2].id);
+    assert(d.back);
+    Review.mark(d,cards,'known');
+    assert(!d.current);
+    reload();
+    Review.leaveReview(d,cards);
+    assert.equal(d.current,cards[4].id);
+    assert(!d.back);
+    Review.mark(d,cards,'known');
+    Review.mark(d,cards,'known');
+    reload();
+    assert(!d.current && !d.loop);
+    Review.startLoop(d,cards);
+    assert.equal(d.loop.round,2);
+    assert(!d.loop.manual);
+    assert.equal(d.current,cards[1].id);
+    Review.mark(d,cards,'known');
+    assert.equal(Review.count(d,cards).known,6);
+    assert.deepEqual(Review.firstMisses(d,cards),cards.slice(0,3));
+    reload();
+  }
+  console.log('PASS on-demand review, pause, restart/undo, saved progress through first-pass finish');
+}
+
 // Simulate reaching the end of a full-size deck without shortening the app's word lists.
 async function finishNewCards(page,lang,remaining=0) {
   const state=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
@@ -356,6 +424,8 @@ async function checkStudy(browser) {
   assert.equal(await page.textContent('#left'),'1 to review');
   assert.equal(await page.locator('#reviewBtn').count(),0);
   await tap('left');
+  assert.equal(await page.textContent('#pendingWords'),en[0].front);
+  await tap('closeReview');
   assert.equal(await term(),en[5].front);
   await tap('goodBtn');
   assert.equal(await page.textContent('#left'),'1 to review');
@@ -471,6 +541,75 @@ async function reloadStudy(page) {
   await page.locator('#study').waitFor();
 }
 
+async function checkReviewButton(browser) {
+  const page=await browser.newPage({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+  page.setDefaultTimeout(5000);
+  await page.route('**/*',localAsset);
+  await page.goto(origin);
+  const tap=id=>page.tap('#'+id);
+  const word=()=>page.textContent('#term');
+  const read=()=>page.evaluate(k=>localStorage.getItem(k),key);
+  for (const lang of ['en','zh']) {
+    const cards=({en,zh})[lang];
+    await page.tap('[data-lang='+lang+']');
+    assert(await page.isDisabled('#left'));
+    for(let i=0;i<3;i++) await tap('againBtn');
+    await tap('flipBtn');
+    const before=await read();
+    await tap('left');
+    assert.deepEqual(await page.locator('#pendingWords li').allTextContents(),cards.slice(0,3).map(c=>c.front));
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Escape');
+    assert.equal(await read(),before);
+    await tap('left');
+    await tap('startReview');
+    assert.equal(await word(),cards[0].front);
+    assert.match(await page.textContent('#left'),/Back to all|返回全部/);
+    await tap('goodBtn');
+    await tap('againBtn');
+    assert.equal(await word(),cards[2].front);
+    await tap('flipBtn');
+    await reloadStudy(page);
+    assert.equal(await word(),cards[2].front);
+    assert(await page.isVisible('#answer'));
+    await tap('left');
+    assert.equal(await word(),cards[3].front);
+    assert(await page.isVisible('#answer'));
+    await reloadStudy(page);
+    await tap('left');
+    assert.match(await page.textContent('#startReview'),/Resume review|继续复习/);
+    assert.deepEqual(await page.locator('#pendingWords li').allTextContents(),[cards[2].front,cards[1].front]);
+    await tap('startReview');
+    assert.equal(await word(),cards[2].front);
+    assert(await page.isVisible('#answer'));
+    await tap('goodBtn');
+    await reloadStudy(page);
+    assert(!await page.isVisible('#card'));
+    assert.match(await page.textContent('#continueBtn'),/Start round 2|开始第 2 轮/);
+    await tap('continueBtn');
+    assert.equal(await word(),cards[1].front);
+    await tap('goodBtn');
+    await reloadStudy(page);
+    assert.match(await page.textContent('#doneTitle'),/Review complete|这组复习完了/);
+    assert.match(await page.textContent('#left'),/Done|已完成/);
+    await tap('undoBtn');
+    assert.equal(await word(),cards[1].front);
+    await tap('goodBtn');
+    await tap('continueBtn');
+    assert.equal(await word(),cards[3].front);
+    assert(await page.isVisible('#answer'));
+    assert(await page.isDisabled('#left'));
+    await tap('moreBtn');
+    await tap('savedCount');
+    assert.equal(await page.locator('#savedWords .known').count(),3);
+    await tap('closeBtn');
+    await tap('goodBtn');
+    assert.equal(await word(),cards[4].front);
+  }
+  await page.close();
+  console.log('PASS both review buttons, preview without changes, resume each side, repeat only missed, retain first list');
+}
+
 async function checkFirstPassScreen(browser) {
   const lists={en,zh};
   const page=await browser.newPage({isMobile:true,hasTouch:true,serviceWorkers:'block'});
@@ -545,6 +684,14 @@ async function checkLayout(browser) {
       assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth &&
         document.querySelector('#againLabel').offsetHeight<30));
       await p.tap('#left');
+      assert(await p.isVisible('#reviewDialog'));
+      assert(await p.evaluate(()=>{
+        const rect=sel=>document.querySelector(sel).getBoundingClientRect();
+        const button=rect('#startReview');
+        return rect('#left').height>=44 && button.height>=44 && button.bottom<=innerHeight &&
+          rect('#closeReview').top>=0 && rect('#pendingWords').bottom<button.top;
+      }),lang+' review '+width+'x'+height);
+      await p.tap('#closeReview');
       assert(!await p.isVisible('#continueBtn'));
       await p.tap('#goodBtn');
       assert.match(await p.textContent('#left'),/to review|待复习/);
@@ -567,6 +714,10 @@ async function checkOffline(browser) {
   await p.goto(origin+'index.html?offline=1');
   await p.locator('#study').waitFor();
   assert.equal(await p.textContent('#term'),zh[1].front);
+  await p.click('#left');
+  await p.click('#startReview');
+  await reloadStudy(p);
+  assert.equal(await p.textContent('#term'),zh[0].front);
   await p.click('#left');
   assert.equal(await p.textContent('#term'),zh[1].front);
   await finishNewCards(p,'zh');
@@ -612,12 +763,13 @@ async function checkOffline(browser) {
 }
 
 (async()=>{
-  checkContent();checkWords();checkQueue();checkOldRetries();checkReviewLoop();
+  checkContent();checkWords();checkQueue();checkOldRetries();checkReviewLoop();checkManualReview();
   const browser=await chromium.launch(process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   try {
     await checkStudy(browser);
     await checkFirstPassScreen(browser);
+    await checkReviewButton(browser);
     await checkLayout(browser);
     await checkOffline(browser);
   } finally {await browser.close();}

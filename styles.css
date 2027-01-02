@@ -20,7 +20,7 @@ button {
 }
 button:focus-visible { outline: 3px solid #7795fa; outline-offset: 2px; }
 button:disabled { opacity: .42; cursor: default; }
-button:not(:disabled,#flipBtn):active { transform: scale(.97); }
+button:not(:disabled,#flipBtn,#left):active { transform: scale(.97); }
 svg:not(.logo) {
   height: 21px; width: 21px; fill: none; stroke: currentColor;
   stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
@@ -50,8 +50,16 @@ nav { display: flex; padding: 4px; background: #e5eaf3; border-radius: 17px; fle
 nav button { flex: 1; color: #53647e; font-weight: 670; font-size: 16px; }
 nav [aria-pressed=true] { color: var(--accent); background: white; box-shadow: 0 2px 6px #293e5c14; }
 .counts { margin: max(4px, var(--space) - 12px) 2px 5px; min-height: 44px; gap: 4px; flex-wrap: wrap; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
-#left { margin-left: auto; }
-#continueBtn {
+#left { margin-left: auto; white-space: nowrap; }
+#left:disabled { opacity: 1; }
+#left:enabled { padding: 0 13px; background: white; border: 1px solid var(--line); color: var(--accent); font-weight: 650; }
+#left:enabled:active { background: var(--soft); }
+#left[aria-haspopup]::after,#left:enabled:not([aria-haspopup])::before {
+  content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+#left:enabled:not([aria-haspopup])::before { transform: rotate(-135deg); }
+#continueBtn,#startReview {
   margin-top: 18px; padding: 0 22px;
   background: #087962; color: white; font-size: 16px; font-weight: 680;
 }
@@ -137,6 +145,14 @@ mark { color: var(--accent); background: none; border-bottom: .05em solid; }
 dialog { color: inherit; padding: 18px 22px 22px; width: min(92vw,420px); border-radius: 22px; border: none; }
 dialog::backdrop { background: #11234a59; }
 .dialog-head h2 { margin: 0; font-size: 20px; }
+#reviewNote { color: var(--muted); margin: 5px 0 15px; line-height: 1.45; font-size: 15px; }
+#pendingWords {
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none;
+  max-height: 38vh; max-height: clamp(60px,100dvh - 230px,38vh); overflow-y: auto; overscroll-behavior: contain;
+}
+#pendingWords li { padding: 6px 11px; border-radius: 10px; background: var(--soft); overflow-wrap: anywhere; font-weight: 560; }
+#pendingWords:lang(zh) { font-size: 20px; }
+#startReview { width: 100%; min-height: 50px; }
 #summary { line-height: 1.8; margin-bottom: 12px; }
 #savedText,#importNotice { color: var(--muted); line-height: 1.5; }
 #importNotice:empty { display: none; }
@@ -161,6 +177,7 @@ dialog::backdrop { background: #11234a59; }
   .logo { width: 29px; }
   .tools { gap: 0; }
   .counts,#source { font-size: 12px; }
+  #left:enabled { padding: 0 8px; }
   #savedText { font-size: 14px; margin: 8px 0; }
   .actions button { font-size: 16px; gap: 6px; }
 }

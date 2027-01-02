@@ -11,6 +11,7 @@
   const flip = $('flipBtn');
   const surface = $('card');
   const dialog = $('backup');
+  const reviewDialog = $('reviewDialog');
   const tabs = document.querySelectorAll('nav button');
   let drag = null, ignoreTap = false, speechError = false;
 
@@ -91,6 +92,14 @@
   }
   const measure = document.createElement('canvas').getContext('2d');
 
+  const backToAll = () => label('Back to all', '返回全部');
+  function reviewAction() {
+    const { pausedLoop, loop, current } = deck();
+    if (pausedLoop || (loop && current)) return label('Resume review', '继续复习');
+    return loop ? label('Start round ' + (loop.round + 1), '开始第 ' + (loop.round + 1) + ' 轮')
+      : label('Start review', '开始复习');
+  }
+
   function render() {
     cancelDrag();
     speech?.cancel();
@@ -109,27 +118,39 @@
     const total = lists[lang].length;
     text('againLabel', loop ? label('Next round', '下轮再练') : label('Review later', '稍后复习'));
     text('goodLabel', label('Got it', '会了'));
-    text('mastered', loop
-      ? label('Review · Round ' + loop.round, '复习 · 第 ' + loop.round + ' 轮')
-      : label('Mastered ' + known + ' / ' + total, '已掌握 ' + known + ' / ' + total));
-    text('left', again ? label(again + ' to review', '待复习 ' + again + ' 张')
-      : known === total ? label('Done', '已完成')
-      : label((total - known) + ' left', '剩 ' + (total - known) + ' 张'));
+    const left = $('left');
+    left.disabled = !again;
+    if (again && !loop?.manual) left.setAttribute('aria-haspopup', 'dialog');
+    else left.removeAttribute('aria-haspopup');
+    if (loop?.manual) {
+      text('mastered', label('Round ' + loop.round + ' · ' + again + ' left',
+        '第 ' + loop.round + ' 轮 · 剩 ' + again + ' 张'));
+      text('left', again ? backToAll() : label('Done', '已完成'));
+    } else {
+      text('mastered', loop
+        ? label('Review · Round ' + loop.round, '复习 · 第 ' + loop.round + ' 轮')
+        : label('Mastered ' + known + ' / ' + total, '已掌握 ' + known + ' / ' + total));
+      text('left', again ? label(again + ' to review', '待复习 ' + again + ' 张')
+        : known === total ? label('Done', '已完成')
+        : label((total - known) + ' left', '剩 ' + (total - known) + ' 张'));
+    }
     $('fill').style.width = (loop ? (loop.initial - again) / loop.initial : known / total) * 100 + '%';
     const card = current();
     $('card').hidden = $('actions').hidden = !card;
     $('complete').hidden = Boolean(card);
     if (!card) {
-      $('continueBtn').hidden = !again;
+      $('continueBtn').hidden = !again && !loop?.manual;
       if (again) {
         text('doneTitle', loop
           ? label('Round ' + loop.round + ' complete', '第 ' + loop.round + ' 轮复习完成')
           : label('First pass complete', '第一遍过完了'));
         text('doneText', label(again + (again === 1 ? ' card' : ' cards') + ' saved for review.',
           '接下来只练这 ' + again + ' 张。'));
-        text('continueBtn', loop
-          ? label('Start round ' + (loop.round + 1), '开始第 ' + (loop.round + 1) + ' 轮')
-          : label('Start review', '开始复习'));
+        text('continueBtn', reviewAction());
+      } else if (loop?.manual) {
+        text('doneTitle', label('Review complete!', '这组复习完了！'));
+        text('doneText', label('Pick up where you left off.', '返回后，接着看刚才那张卡。'));
+        text('continueBtn', backToAll());
       } else {
         text('doneTitle', label('All words mastered!', '这组字词都会了！'));
         text('doneText', label('Switch decks or undo your last swipe.', '可以切换到英语，也可以撤回上一次操作。'));
@@ -186,7 +207,47 @@
     save();
     render();
   };
+  function returnToDeck() {
+    Review.leaveReview(deck(), lists[state.lang]);
+    save();
+    render();
+  }
+
+  $('left').onclick = () => {
+    const d = deck();
+    if (d.loop?.manual) return returnToDeck();
+    const cards = lists[state.lang];
+    const pending = cards.filter(c => d.marks[c.id]?.result === 'again')
+      .sort((a,b) => d.marks[a.id].due - d.marks[b.id].due);
+    if (!pending.length) return;
+    cancelDrag();
+    const position = cards.findIndex(c => c.id === d.current) + 1;
+    text('reviewTitle', $('left').textContent);
+    text('reviewNote', !d.loop && position
+      ? label('Practice these cards and return to card ' + position + ' anytime.',
+          '只练这些字词，随时可以回到第 ' + position + ' 张。')
+      : label('Only these cards are left to review.', '只剩这些字词需要复习。'));
+    $('pendingWords').replaceChildren(...pending.map(card => {
+      const item = document.createElement('li');
+      item.textContent = card.front;
+      return item;
+    }));
+    $('closeReview').setAttribute('aria-label', label('Close', '关闭'));
+    text('startReview', reviewAction());
+    reviewDialog.showModal();
+    $('pendingWords').scrollTop = 0;
+  };
+  $('closeReview').onclick = () => reviewDialog.close();
+  $('startReview').onclick = () => {
+    reviewDialog.close();
+    if (deck().loop && deck().current) return;
+    if (deck().current) Review.startSaved(deck(), lists[state.lang]);
+    else Review.startLoop(deck(), lists[state.lang]);
+    save();
+    render();
+  };
   $('continueBtn').onclick = () => {
+    if (deck().loop?.manual && !Review.count(deck(), lists[state.lang]).again) return returnToDeck();
     Review.startLoop(deck(), lists[state.lang]);
     save();
     render();
@@ -266,11 +327,12 @@
     try {
       state = Review.open(lists, JSON.parse(localStorage.getItem(key)));
       if (dialog.open) dialog.close();
+      if (reviewDialog.open) reviewDialog.close();
       render();
     } catch { locked = true; notice(); }
   });
   document.addEventListener('keydown', e => {
-    if (!state || dialog.open || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (!state || dialog.open || reviewDialog.open || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     if (e.key === 'ArrowLeft') grade('again');
     else if (e.key === 'ArrowRight') grade('known');
     else if (e.key.toLowerCase() === 'z') $('undoBtn').click();
@@ -280,7 +342,7 @@
   });
 
   $('moreBtn').onclick = () => {
-    text('backupTitle', label('Progress', '学习进度') + ' · v19');
+    text('backupTitle', label('Progress', '学习进度') + ' · v20');
     text('savedText', failed || locked ? $('notice').textContent : label(
       'Saved in this browser. Export a backup to switch devices.',
       '进度自动保存在当前浏览器里。换设备前请先导出备份。'));
@@ -366,7 +428,7 @@
     const workers = navigator.serviceWorker;
     if (workers.controller) {
       workers.addEventListener('controllerchange', () => {
-        if (!failed && !locked && !drag && !dialog.open) location.reload();
+        if (!failed && !locked && !drag && !dialog.open && !reviewDialog.open) location.reload();
       }, { once: true });
     }
     workers.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
